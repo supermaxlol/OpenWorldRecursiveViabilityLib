@@ -14,3 +14,7 @@
   (likely essential). No bug, no code change. Dev outcomes seen (R0 p 6e-26, R1 .011, R2 .96, R3 .004);
   hypotheses unchanged.
 - Script frozen before confirm: 0baad4582ea41d51fda061a4999605b62478542ac16c4750251f8cea49bf7be7  rch2_tests.py
+
+## Replication in Marino and Phaeo (PREREG_repl_2026-11-29.md; prereg and both scripts frozen before dev, FROZEN_repl.sha256)
+- Dev runs: no errors, no code change. Marino dev: R0 pass, R1 .36, R2 .077, R3 .84. Phaeo dev: R0 pass, R1 .020,
+  R2 .23, R3 .14. Confirm run next with the frozen scripts unchanged.

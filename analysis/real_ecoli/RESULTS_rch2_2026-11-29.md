@@ -1,5 +1,9 @@
 # Results: *P. stutzeri* RCH2 retest, curated SEED mapping, confirm half (2026-11-29)
 
+> **Update, same day:** R3 did **not** replicate in the pre-registered test in *Marinobacter* and *Phaeobacter*
+> (p 0.42, 0.054), and R2 failed in both. See `RESULTS_repl_2026-11-29.md`. The reading below is kept as
+> written before the replication.
+
 Label: **real system, mapped capacities.** Prereg `PREREG_rch2_2026-11-29.md` (frozen; `FROZEN_rch2.sha256`);
 script hash in `DEVLOG_ecoli.md`; raw output `rch2_confirm.json`.
 

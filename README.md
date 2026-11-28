@@ -35,8 +35,8 @@ into one organ (a relabelling; survival is unchanged), and the Watcher gets its 
 
 Docstrings occasionally cite experiment notes (e.g. "S126", `notes/`). Those refer to a private
 working folder that is not part of this repository; they are motivation only, and no theorem
-depends on them. The pre-registered simulations for the coupled, stochastic and co-evolution
-modules **are** public, in `analysis/` (see below).
+depends on them. All pre-registered simulations and real-system tests are public, in `analysis/`
+(see below).
 
 ## Modules
 
@@ -233,7 +233,7 @@ theory on a real organism, firm or institution. For the real-system tests, see t
 
 ## Tests on real systems (mapped capacities)
 
-Four pre-registered tests map model capacities onto measured quantities in real systems. Each
+Five pre-registered tests map model capacities onto measured quantities in real systems. Each
 pre-registration was frozen (`chmod 444`, SHA-256) before the outcome data were read. Each used a
 dev/confirm split, and its script was hashed before the confirm run. Timestamps are local only. **A
 fail falsifies the prediction under that mapping. It does not say whether the mapping or the theory
@@ -244,11 +244,14 @@ is at fault.** "Lean-verified" never applies to these results.
 | US banks, FDIC 2001–2026 | `analysis/real_banks/` | pass | **all 6 fail** (B1, B1c, B2, B3a, B3b, B4). The Brake U-shape is inverted: the middle brake-gain tercile fails most. The time-to-death slope is 0.19, not 1 |
 | US listed firms (Lombardo et al. 2022) | `analysis/real_firms/` | pass | **both fail** (F1, F2) |
 | *E. coli* Keio, keyword mapping (Fitness Browser) | `analysis/real_ecoli/` | **fail** | E1 pass (close to known biology); E2 and E3 fail. The instrument failed its sanity check, so none of these count |
-| *P. stutzeri* RCH2, curated SEED mapping (unseen organism) | `analysis/real_ecoli/` (`*_rch2_*`) | pass | R3 **passes** (p = 0.017: cell-wall genes are needed more than regulation genes under persistent stress). R1 passes marginally (p = 0.0498). R2 **fails** again: regulation and sensing genes matter more for nutrient switching than for stress, which replicates E2 |
+| *P. stutzeri* RCH2, curated SEED mapping (unseen organism) | `analysis/real_ecoli/` (`*_rch2_*`) | pass | R3 **passes** (p = 0.017: cell-wall genes are needed more than regulation genes under persistent stress). R1 passes marginally (p = 0.0498). R2 **fails** again: regulation and sensing genes matter more for nutrient switching than for stress, which replicates E2. R3 did **not** replicate (next row) |
+| *Marinobacter* HP15 and *Phaeobacter* DSM 17395, same curated mapping, pre-registered replication | `analysis/real_ecoli/` (`*_repl_*`) | pass, pass | **R3 fails to replicate** (p = 0.42, 0.054). **R2 fails in both**, so it is refuted in all four organisms. R1 is mixed (0.034, 0.084) |
 
-Net, counting only tests whose sanity check passed: one prediction passed clearly (R3, one organism),
-one passed marginally and close to known biology (R1), and nine failed (banks 6, firms 2, RCH2 R2). The Brake and Watcher predictions, as mapped here, are refuted in banks, firms and
-bacteria. The theory does **not** yet predict which capacities real systems need. Data: FDIC data and
+Net, counting only tests whose sanity check passed: R3 passed in RCH2 but **failed its
+pre-registered replication** in two further organisms. R1, which is close to known biology, passed in
+two of three organisms. Every other prediction failed (banks 6, firms 2, and R2 in three curated
+organisms). **No non-trivial real-system prediction survives.** The Brake and Watcher predictions, as
+mapped here, are refuted in banks, firms and bacteria. The theory does **not** yet predict which capacities real systems need. Data: FDIC data and
 the firm CSVs are included (`data/SHA256SUMS`). The Fitness Browser database (`feba.db`, figshare
 34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`.
 
