@@ -1,0 +1,217 @@
+{
+ "loss": 0.32225761413574217,
+ "train_sec": 94.8,
+ "env": {
+  "base": {
+   "intact": {
+    "surv": 1.0,
+    "eaten": 19.64583396911621
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.15625
+   },
+   "noself": {
+    "surv": 0.0,
+    "eaten": 0.02083333395421505
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.0
+   },
+   "nosim": {
+    "surv": 1.0,
+    "eaten": 20.63541603088379
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.1770833283662796
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.0729166641831398
+   }
+  },
+  "drift": {
+   "intact": {
+    "surv": 1.0,
+    "eaten": 16.72916603088379
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.625
+   },
+   "noself": {
+    "surv": 0.0,
+    "eaten": 0.010416666977107525
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.0
+   },
+   "nosim": {
+    "surv": 1.0,
+    "eaten": 18.61458396911621
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.125
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.3854166567325592
+   }
+  },
+  "occl": {
+   "intact": {
+    "surv": 0.90625,
+    "eaten": 8.916666984558105
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.15625
+   },
+   "noself": {
+    "surv": 0.0,
+    "eaten": 0.3020833432674408
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.1041666641831398
+   },
+   "nosim": {
+    "surv": 0.90625,
+    "eaten": 9.03125
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.1979166716337204
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.0729166641831398
+   }
+  },
+  "body": {
+   "intact": {
+    "surv": 1.0,
+    "eaten": 17.03125
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.28125
+   },
+   "noself": {
+    "surv": 0.15625,
+    "eaten": 2.5208332538604736
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.0520833320915699
+   },
+   "nosim": {
+    "surv": 1.0,
+    "eaten": 17.61458396911621
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.1666666716337204
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.0520833320915699
+   }
+  },
+  "driftoccl": {
+   "intact": {
+    "surv": 0.5416666865348816,
+    "eaten": 6.041666507720947
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.625
+   },
+   "noself": {
+    "surv": 0.0,
+    "eaten": 0.2916666567325592
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.09375
+   },
+   "nosim": {
+    "surv": 0.6041666865348816,
+    "eaten": 6.59375
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.1875
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.3854166567325592
+   }
+  },
+  "inert": {
+   "intact": {
+    "surv": 1.0,
+    "eaten": 9.4375
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.25
+   },
+   "noself": {
+    "surv": 0.0,
+    "eaten": 0.02083333395421505
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.02083333395421505
+   },
+   "nosim": {
+    "surv": 0.78125,
+    "eaten": 6.90625
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.1875
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.0729166641831398
+   }
+  },
+  "all": {
+   "intact": {
+    "surv": 0.3541666567325592,
+    "eaten": 5.041666507720947
+   },
+   "nocorrect": {
+    "surv": 0.0,
+    "eaten": 0.7916666865348816
+   },
+   "noself": {
+    "surv": 0.010416666977107525,
+    "eaten": 1.15625
+   },
+   "noself_x": {
+    "surv": 0.0,
+    "eaten": 0.1770833283662796
+   },
+   "nosim": {
+    "surv": 0.4166666567325592,
+    "eaten": 5.291666507720947
+   },
+   "badvalue": {
+    "surv": 0.0,
+    "eaten": 0.4479166567325592
+   },
+   "noact": {
+    "surv": 0.0,
+    "eaten": 0.28125
+   }
+  }
+ },
+ "sec": 191.9
+}

@@ -1,0 +1,11 @@
+B1 {'seeds': 8, 'passed': True}
+B2 {'seeds': 8, 'passed': True}
+B3 {'seeds': 8, 'passed': True}
+B4 {'seeds': 8, 'passed': True}
+B5 {'seeds': 8, 'passed': True}
+B6 {'seeds': 8, 'passed': True}
+B7 {'seeds': 1, 'passed': False}
+B8 {'seeds': 8, 'passed': True}
+w 2 {'T1': 0.816, 'T2': 0.813, 'T3': 0.751, 'R': 0.753, 'U': 0.902} probe h1/z 0.728 0.129 follow {'R': 0.964, 'T1': 0.979, 'T2': 0.979, 'T3': 0.938} lesion {'T3': 0.126, 'U': 0.903, 'R': 0.128} M 0.839 Mswap 0.5 ledger 0.93
+w 4 {'T1': 0.851, 'T2': 0.85, 'T3': 0.816, 'R': 0.817, 'U': 0.903} probe h1/z 0.747 0.122 follow {'R': 0.984, 'T1': 0.985, 'T2': 0.987, 'T3': 0.969} lesion {'T3': 0.127, 'U': 0.902, 'R': 0.122} M 0.833 Mswap 0.499 ledger 0.972
+w 16 {'T1': 0.857, 'T2': 0.853, 'T3': 0.828, 'R': 0.832, 'U': 0.904} probe h1/z 0.723 0.195 follow {'R': 0.983, 'T1': 0.983, 'T2': 0.983, 'T3': 0.963} lesion {'T3': 0.124, 'U': 0.897, 'R': 0.123} M 0.815 Mswap 0.501 ledger 0.976

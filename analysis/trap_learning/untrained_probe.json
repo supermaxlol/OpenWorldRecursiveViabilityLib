@@ -1,0 +1,44 @@
+[
+ {
+  "know": 0.9,
+  "know_forced": 0.9,
+  "act_gain_forced": 0.491,
+  "pre": 0.496,
+  "post": 0.501
+ },
+ {
+  "know": 0.882,
+  "know_forced": 0.882,
+  "act_gain_forced": 0.47,
+  "pre": 0.495,
+  "post": 0.496
+ },
+ {
+  "know": 0.917,
+  "know_forced": 0.917,
+  "act_gain_forced": 0.491,
+  "pre": 0.501,
+  "post": 0.503
+ },
+ {
+  "know": 0.911,
+  "know_forced": 0.911,
+  "act_gain_forced": 0.496,
+  "pre": 0.498,
+  "post": 0.501
+ },
+ {
+  "know": 0.917,
+  "know_forced": 0.917,
+  "act_gain_forced": 0.503,
+  "pre": 0.5,
+  "post": 0.5
+ },
+ {
+  "know": 0.894,
+  "know_forced": 0.894,
+  "act_gain_forced": 0.462,
+  "pre": 0.505,
+  "post": 0.502
+ }
+]

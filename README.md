@@ -6,7 +6,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**754 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**900 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `FiveOrgans/Audit.lean`).
 
@@ -121,6 +121,21 @@ GrowthValue.lean        growth with side information ≤ blind growth + mutual i
 KnownStart.lean         with disturbance d > 0, knowing the start does not lower the threshold (`known_start_iff`)
 Scrambling.lean         adversarial message scrambling survivable iff |a|r + d ≤ r (`scramble_iff`); random scrambling with rate η: counting survives w.p. ≥ (1−η)^(k+1), while if blind survival is impossible every strategy can be held to ≤ 1−η (`separation`)
 DataRate.lean           scalar data-rate theorem, noise-free: uniform stabilisation with M messages iff |a| < M (`stabilise_iff`; lower bound by volume, upper bound by zooming)
+RecursiveViability.lean  viability kernel of a general agent–environment system: a history-dependent strategy survives every admissible future iff the state is in the kernel (recursive_iff); memoryless feedback suffices when the state is observed; a safe move that leaves the kernel cannot be repaired (leave_doomed)
+ResourceEcology.lean    chosen consumption and restoration of a regenerating stock: viable iff (1+γ)q₀ + γS₀ ≥ (1+γ)m(1+β/γ) (sustain_iff); tipping and rescue
+ModelRevision.lean      candidate-model elimination: < card errors if the truth is in the class, ≤ log₂ card with majority vote; an empty class proves inadequacy (inadequacy_detected), but inadequacy can stay undetectable up to any horizon; no universal predictor; unrestricted novelty kills
+MultiAgentEvolution.lean other agents as world moves: an individual guarantee gives a joint one, the converse fails (cooperation_needed); agreements never shrink the kernel
+GenerativeSelf.lean     belief-set world–self model: corrected belief is sound and exact; with imperfect observation, viability ⇔ the prior is in the belief system's kernel (viable_iff_belief_kern); sensory correction and a joint world–body belief can each be necessary
+EvolutionaryTrap.lean   learning only by approaching: hot stove (an agent that stops approaching cannot notice change); escaping every trap ⇔ approaching forever in the always-bad world; no free escape without income
+AdaptiveCompression.lean accounting for kept features: when tracking pays (full_breakeven), when revising one feature beats tracking all
+ViabilityUndecidable.lean viability of computable finite-description systems is undecidable and not even r.e. (viability_not_re); failure is r.e.; finite systems are decidable
+PriceFisher.lean        Price equation; Fisher's fundamental theorem (w̄(w̄′−w̄) = Var w, mean fitness never falls); replicator = Bayes update
+Consensus.lean          averaging with a stochastic matrix (all weights ≥ δ): spread contracts by 1−2δ per step, so opinions converge (consensus)
+Allocation.lean         allocating a scarce budget across outcomes: Gibbs/Kelly, betting q = p maximises log growth (kelly); Jensen for log
+Homeostasis.lean        set-point control: proportional control leaves a steady offset; integral control removes it, error (1−k)^t e₀, converges iff |1−k| < 1, over-gain fails
+Variety.lean            Ashby's law of requisite variety: |D| ≤ |R|·|outcomes|; perfect regulation needs as many responses as disturbances
+ErrorThreshold.lean     Eigen error threshold for a master sequence: σq < 1 ⇒ extinction; σq > 1 ⇒ persistence at x* = (σq−1)/(σ−1); maximum genome length
+SystemsMath.lean        connects the classical results to the viability kernel: a regulator with band B survives disturbance δ iff δ ≤ B (band_kern, unregulable_empty); integral control and consensus as viable trajectories; master-sequence viability above and below the error threshold
 Audit.lean        #print axioms for every theorem
 ```
 
@@ -203,9 +218,39 @@ confirm). Pinned versions are in `analysis/requirements.txt`.
   * No arm reorganised within a lifetime after the sign flipped, so recognising that a
     representation is inadequate was **not** tested. See `RESULTS_emergence_2026-11-26.md`.
 
-Limits: every model is low-dimensional and linear with stated noise. The real-data test uses real
-disturbance paths but a simulated agent. Nothing here validates the theory on a real organism,
-firm or institution.
+* `analysis/open_ended/`, `generative_self/`, `trap_learning/`, `adaptive_compression/`,
+  `access_battery/`: toy-world experiments for the newer modules.
+  * Open-ended recursive viability: **6 of 12** passed (no dev run). Parameter learning alone did
+    not cope, monitoring never paid for a reviser, Watcher × reviser interfered, and a generalist
+    configuration existed.
+  * Learned world–self model: 8 of 9 (G3 failed). Evolutionary traps: 12 of 13 (T8 failed). Access
+    battery: 7 of 8 (B7 failed). Adaptive compression: 9 of 9.
+  * Those last four had thresholds set after dev runs, so they are replications, and several rows
+    hold by construction. See each `RESULTS_*.md`.
+
+Limits: every model is low-dimensional with stated noise. Nothing in the simulations validates the
+theory on a real organism, firm or institution. For the real-system tests, see the next section.
+
+## Tests on real systems (mapped capacities)
+
+Four pre-registered tests map model capacities onto measured quantities in real systems. Each
+pre-registration was frozen (`chmod 444`, SHA-256) before the outcome data were read. Each used a
+dev/confirm split, and its script was hashed before the confirm run. Timestamps are local only. **A
+fail falsifies the prediction under that mapping. It does not say whether the mapping or the theory
+is at fault.** "Lean-verified" never applies to these results.
+
+| System | Directory | Sanity check | Theory predictions |
+|---|---|---|---|
+| US banks, FDIC 2001–2026 | `analysis/real_banks/` | pass | **all 6 fail** (B1, B1c, B2, B3a, B3b, B4). The Brake U-shape is inverted: the middle brake-gain tercile fails most. The time-to-death slope is 0.19, not 1 |
+| US listed firms (Lombardo et al. 2022) | `analysis/real_firms/` | pass | **both fail** (F1, F2) |
+| *E. coli* Keio, keyword mapping (Fitness Browser) | `analysis/real_ecoli/` | **fail** | E1 pass (close to known biology); E2 and E3 fail. The instrument failed its sanity check, so none of these count |
+| *P. stutzeri* RCH2, curated SEED mapping (unseen organism) | `analysis/real_ecoli/` (`*_rch2_*`) | pass | R3 **passes** (p = 0.017: cell-wall genes are needed more than regulation genes under persistent stress). R1 passes marginally (p = 0.0498). R2 **fails** again: regulation and sensing genes matter more for nutrient switching than for stress, which replicates E2 |
+
+Net, counting only tests whose sanity check passed: one prediction passed clearly (R3, one organism),
+one passed marginally and close to known biology (R1), and nine failed (banks 6, firms 2, RCH2 R2). The Brake and Watcher predictions, as mapped here, are refuted in banks, firms and
+bacteria. The theory does **not** yet predict which capacities real systems need. Data: FDIC data and
+the firm CSVs are included (`data/SHA256SUMS`). The Fitness Browser database (`feba.db`, figshare
+34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`.
 
 ## Choosing a difference test
 
@@ -235,7 +280,8 @@ scripts/audit.sh        # rebuilds and regenerates AXIOM_AUDIT.txt
 ```
 
 The audit in this repository was produced by compiling each file with Lean 4.35.0 against
-Mathlib v4.35.0.
+Mathlib v4.35.0. The 2026-11-29 audit was compiled against the same Mathlib, Aesop and Batteries
+revisions as `lake-manifest.json` (Mathlib 56a0058), using a separate local build of those packages.
 
 ## License
 

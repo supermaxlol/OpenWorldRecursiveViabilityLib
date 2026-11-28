@@ -1,0 +1,2 @@
+# Extra versions for generative_self/ and trap_learning/ (Python 3.12.4)
+torch==2.15.0

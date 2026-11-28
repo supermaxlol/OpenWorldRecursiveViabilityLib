@@ -10,7 +10,8 @@ set -e
 cd "$(dirname "$0")"
 PY=${PYTHON:-python3}
 echo "== frozen-file hashes"
-for d in coupled_stochastic coevolution sensing emergence; do
+for d in coupled_stochastic coevolution sensing emergence open_ended generative_self trap_learning \
+         adaptive_compression access_battery real_banks real_firms real_ecoli; do
   (cd "$d" && grep -E '^[0-9a-f]{64} ' FROZEN_*.sha256 | shasum -a 256 -c -)
 done
 echo "== self-tests"

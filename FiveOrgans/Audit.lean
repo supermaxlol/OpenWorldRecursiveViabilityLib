@@ -72,12 +72,27 @@ import FiveOrgans.CoupledRoles
 import FiveOrgans.CoupledPartial
 import FiveOrgans.CoupledStochastic
 import FiveOrgans.CoupledEndogenous
+import FiveOrgans.EvolutionaryTrap
+import FiveOrgans.AdaptiveCompression
+import FiveOrgans.GenerativeSelf
+import FiveOrgans.MultiAgentEvolution
+import FiveOrgans.ModelRevision
+import FiveOrgans.ResourceEcology
+import FiveOrgans.RecursiveViability
 import FiveOrgans.SensingRate
 import FiveOrgans.ControlEntropy
 import FiveOrgans.GrowthValue
 import FiveOrgans.KnownStart
 import FiveOrgans.Scrambling
 import FiveOrgans.DataRate
+import FiveOrgans.ViabilityUndecidable
+import FiveOrgans.PriceFisher
+import FiveOrgans.Consensus
+import FiveOrgans.Allocation
+import FiveOrgans.Homeostasis
+import FiveOrgans.Variety
+import FiveOrgans.ErrorThreshold
+import FiveOrgans.SystemsMath
 
 open FiveOrgans
 
@@ -769,6 +784,93 @@ open FiveOrgans
 #print axioms FiveOrgans.CoupledStochastic.nobrake_var_unbounded
 #print axioms FiveOrgans.CoupledStochastic.worst_vs_average
 #print axioms FiveOrgans.CoupledStochastic.sustainable_count
+#print axioms FiveOrgans.RecursiveViability.kern_inv
+#print axioms FiveOrgans.RecursiveViability.strategy_preserves
+#print axioms FiveOrgans.RecursiveViability.recursive_sub_kern
+#print axioms FiveOrgans.RecursiveViability.reach_append
+#print axioms FiveOrgans.RecursiveViability.toStrat_after
+#print axioms FiveOrgans.RecursiveViability.feedback_suffices
+#print axioms FiveOrgans.RecursiveViability.recursive_iff
+#print axioms FiveOrgans.RecursiveViability.leave_doomed
+#print axioms FiveOrgans.RecursiveViability.valence_iff
+#print axioms FiveOrgans.RecursiveViability.kern_mono
+#print axioms FiveOrgans.RecursiveViability.unrestricted_empty
+#print axioms FiveOrgans.RecursiveViability.kern_sub_kernN
+#print axioms FiveOrgans.RecursiveViability.kernN_succ_sub
+#print axioms FiveOrgans.RecursiveViability.kernN_anti
+#print axioms FiveOrgans.RecursiveViability.kern_eq_iInter
+#print axioms FiveOrgans.RecursiveViability.countdown_kernN
+#print axioms FiveOrgans.RecursiveViability.countdown_kern_empty
+#print axioms FiveOrgans.RecursiveViability.finite_horizon_not_recursive
+#print axioms FiveOrgans.ResourceEcology.index_step
+#print axioms FiveOrgans.ResourceEcology.tipping
+#print axioms FiveOrgans.ResourceEcology.sustain_iff
+#print axioms FiveOrgans.ResourceEcology.rescue
+#print axioms FiveOrgans.ResourceEcology.entrant_kills
+#print axioms FiveOrgans.ModelRevision.errs_succ
+#print axioms FiveOrgans.ModelRevision.mem_surv
+#print axioms FiveOrgans.ModelRevision.surv_succ
+#print axioms FiveOrgans.ModelRevision.surv_sub
+#print axioms FiveOrgans.ModelRevision.true_mem
+#print axioms FiveOrgans.ModelRevision.inadequacy_detected
+#print axioms FiveOrgans.ModelRevision.errors_add_card
+#print axioms FiveOrgans.ModelRevision.errors_lt_card
+#print axioms FiveOrgans.ModelRevision.reserve_survives
+#print axioms FiveOrgans.ModelRevision.halving_errors
+#print axioms FiveOrgans.ModelRevision.inadequacy_undetectable
+#print axioms FiveOrgans.ModelRevision.hist_foil
+#print axioms FiveOrgans.ModelRevision.no_universal_predictor
+#print axioms FiveOrgans.ModelRevision.novelty_kills
+#print axioms FiveOrgans.ModelRevision.alias_fatal
+#print axioms FiveOrgans.MultiAgentEvolution.joint_of_guarantee
+#print axioms FiveOrgans.MultiAgentEvolution.cooperation_needed
+#print axioms FiveOrgans.MultiAgentEvolution.agreement_helps
+#print axioms FiveOrgans.MultiAgentEvolution.agreement_is_necessary
+#print axioms FiveOrgans.GenerativeSelf.belief_iff
+#print axioms FiveOrgans.GenerativeSelf.belief_sound
+#print axioms FiveOrgans.GenerativeSelf.belief_exact
+#print axioms FiveOrgans.GenerativeSelf.correct_sub_predict
+#print axioms FiveOrgans.GenerativeSelf.predict_mono
+#print axioms FiveOrgans.GenerativeSelf.imagine_mono
+#print axioms FiveOrgans.GenerativeSelf.imagination_grows
+#print axioms FiveOrgans.GenerativeSelf.hsafe_iff
+#print axioms FiveOrgans.GenerativeSelf.viable_iff_belief_kern
+#print axioms FiveOrgans.GenerativeSelf.belief_policy_suffices
+#print axioms FiveOrgans.GenerativeSelf.belief_kern_anti
+#print axioms FiveOrgans.GenerativeSelf.correction_needed
+#print axioms FiveOrgans.GenerativeSelf.joint_needed
+#print axioms FiveOrgans.GenerativeSelf.post_eq
+#print axioms FiveOrgans.GenerativeSelf.gain_opt
+#print axioms FiveOrgans.GenerativeSelf.extremes_worse
+#print axioms FiveOrgans.GenerativeSelf.uncorrected_unbounded
+#print axioms FiveOrgans.GenerativeSelf.corrected_bounded
+#print axioms FiveOrgans.GenerativeSelf.sim_sound
+#print axioms FiveOrgans.GenerativeSelf.sim_unsound
+#print axioms FiveOrgans.GenerativeSelf.selfmodel_unsound
+#print axioms FiveOrgans.GenerativeSelf.sensor_valuation_fatal
+#print axioms FiveOrgans.EvolutionaryTrap.hist_length
+#print axioms FiveOrgans.EvolutionaryTrap.same_hist
+#print axioms FiveOrgans.EvolutionaryTrap.hot_stove
+#print axioms FiveOrgans.EvolutionaryTrap.escape_iff_explores
+#print axioms FiveOrgans.EvolutionaryTrap.cnt_succ
+#print axioms FiveOrgans.EvolutionaryTrap.cnt_mono
+#print axioms FiveOrgans.EvolutionaryTrap.cnt_unbounded
+#print axioms FiveOrgans.EvolutionaryTrap.no_free_escape
+#print axioms FiveOrgans.EvolutionaryTrap.lethal_first
+#print axioms FiveOrgans.EvolutionaryTrap.rate_bound
+#print axioms FiveOrgans.EvolutionaryTrap.act_periodic
+#print axioms FiveOrgans.EvolutionaryTrap.cnt_periodic
+#print axioms FiveOrgans.EvolutionaryTrap.explore_sustainable
+#print axioms FiveOrgans.EvolutionaryTrap.blind_fails
+#print axioms FiveOrgans.AdaptiveCompression.irrelevant_code
+#print axioms FiveOrgans.AdaptiveCompression.relevant_code
+#print axioms FiveOrgans.AdaptiveCompression.predictable_not_valuable
+#print axioms FiveOrgans.AdaptiveCompression.full_breakeven
+#print axioms FiveOrgans.AdaptiveCompression.revise_beats_full
+#print axioms FiveOrgans.AdaptiveCompression.free_tracking_wins
+#print axioms FiveOrgans.AdaptiveCompression.rate_threshold
+#print axioms FiveOrgans.AdaptiveCompression.threshold_mono
+#print axioms FiveOrgans.AdaptiveCompression.revise_only_viable
 #print axioms FiveOrgans.SensingRate.exists_cell
 #print axioms FiveOrgans.SensingRate.cell_spec
 #print axioms FiveOrgans.SensingRate.cell_safe
@@ -841,3 +943,62 @@ open FiveOrgans
 #print axioms FiveOrgans.DataRate.R_pos
 #print axioms FiveOrgans.DataRate.zoom
 #print axioms FiveOrgans.DataRate.stabilise_iff
+#print axioms FiveOrgans.ViabilityUndecidable.haltSys_iterate
+#print axioms FiveOrgans.ViabilityUndecidable.haltSys_fail_primrec
+#print axioms FiveOrgans.ViabilityUndecidable.haltSys_viable_iff
+#print axioms FiveOrgans.ViabilityUndecidable.viability_undecidable
+#print axioms FiveOrgans.ViabilityUndecidable.viability_not_re
+#print axioms FiveOrgans.ViabilityUndecidable.failure_re
+#print axioms FiveOrgans.ViabilityUndecidable.horizon_decidable
+#print axioms FiveOrgans.ViabilityUndecidable.visited_early
+#print axioms FiveOrgans.ViabilityUndecidable.finite_viable_iff
+#print axioms FiveOrgans.ViabilityUndecidable.finite_decidable
+#print axioms FiveOrgans.PriceFisher.centred
+#print axioms FiveOrgans.PriceFisher.price
+#print axioms FiveOrgans.PriceFisher.fisher_eq
+#print axioms FiveOrgans.PriceFisher.var_nonneg
+#print axioms FiveOrgans.PriceFisher.fisher
+#print axioms FiveOrgans.PriceFisher.rep_sum
+#print axioms FiveOrgans.PriceFisher.rep_mean_up
+#print axioms FiveOrgans.Consensus.le_hi
+#print axioms FiveOrgans.Consensus.lo_le
+#print axioms FiveOrgans.Consensus.spread_nonneg
+#print axioms FiveOrgans.Consensus.sum_gap_hi
+#print axioms FiveOrgans.Consensus.sum_gap_lo
+#print axioms FiveOrgans.Consensus.step_le_hi
+#print axioms FiveOrgans.Consensus.lo_le_step
+#print axioms FiveOrgans.Consensus.hi_step_le
+#print axioms FiveOrgans.Consensus.lo_le_lo_step
+#print axioms FiveOrgans.Consensus.step_le_mix
+#print axioms FiveOrgans.Consensus.mix_le_step
+#print axioms FiveOrgans.Consensus.spread_step
+#print axioms FiveOrgans.Consensus.spread_iter
+#print axioms FiveOrgans.Consensus.consensus
+#print axioms FiveOrgans.Allocation.gibbs
+#print axioms FiveOrgans.Allocation.kelly
+#print axioms FiveOrgans.Allocation.jensen_log
+#print axioms FiveOrgans.Homeostasis.prop_offset
+#print axioms FiveOrgans.Homeostasis.prop_offset_ne
+#print axioms FiveOrgans.Homeostasis.integral_fixed
+#print axioms FiveOrgans.Homeostasis.integral_error
+#print axioms FiveOrgans.Homeostasis.integral_converges
+#print axioms FiveOrgans.Homeostasis.overgain_no_converge
+#print axioms FiveOrgans.Variety.requisite_variety
+#print axioms FiveOrgans.Variety.perfect_needs
+#print axioms FiveOrgans.ErrorThreshold.den_ge
+#print axioms FiveOrgans.ErrorThreshold.step_nonneg
+#print axioms FiveOrgans.ErrorThreshold.step_le
+#print axioms FiveOrgans.ErrorThreshold.extinct
+#print axioms FiveOrgans.ErrorThreshold.fixed
+#print axioms FiveOrgans.ErrorThreshold.xstar_pos_iff
+#print axioms FiveOrgans.ErrorThreshold.xstar_le_one
+#print axioms FiveOrgans.ErrorThreshold.step_mono
+#print axioms FiveOrgans.ErrorThreshold.grows_below
+#print axioms FiveOrgans.ErrorThreshold.persist
+#print axioms FiveOrgans.ErrorThreshold.threshold_len
+#print axioms FiveOrgans.SystemsMath.band_kern
+#print axioms FiveOrgans.SystemsMath.integral_kern
+#print axioms FiveOrgans.SystemsMath.unregulable_empty
+#print axioms FiveOrgans.SystemsMath.consensus_viable
+#print axioms FiveOrgans.SystemsMath.master_viable
+#print axioms FiveOrgans.SystemsMath.master_not_viable
