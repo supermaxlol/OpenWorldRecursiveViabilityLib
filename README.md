@@ -285,6 +285,8 @@ scripts/audit.sh        # rebuilds and regenerates AXIOM_AUDIT.txt
 The audit in this repository was produced by compiling each file with Lean 4.35.0 against
 Mathlib v4.35.0. The 2026-11-29 audit was compiled against the same Mathlib, Aesop and Batteries
 revisions as `lake-manifest.json` (Mathlib 56a0058), using a separate local build of those packages.
+It was then recompiled inside this repository's own `.lake` tree, and the axiom report was identical line
+for line (900 statements, 0 `sorryAx`).
 
 ## License
 
