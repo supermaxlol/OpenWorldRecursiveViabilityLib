@@ -1,0 +1,48 @@
+{
+ "half": "dev",
+ "default_columns": [
+  "glucose ammonium01",
+  "glucose ammonium02",
+  "glucose ammonium03",
+  "glucose ammonium04",
+  "glucose ammonium05",
+  "glucose ammonium06"
+ ],
+ "n_wt": {
+  "glucose ammonium01": 681,
+  "glucose ammonium02": 700,
+  "glucose ammonium03": 698,
+  "glucose ammonium04": 700,
+  "glucose ammonium05": 701,
+  "glucose ammonium06": 701
+ },
+ "Y0": {
+  "n_a": 61,
+  "n_b": 1997,
+  "p": 0.02108435454933545,
+  "rank_biserial": 0.13820731096644967,
+  "mean_a": 0.08568726355611601,
+  "mean_b": 0.06296074952348837
+ },
+ "Y1": {
+  "n_a": 161,
+  "n_b": 1997,
+  "p": 0.3491024602306203,
+  "rank_biserial": 0.016611874333239074,
+  "mean_a": 0.05413259125160362,
+  "mean_b": 0.06296074952348837
+ },
+ "YC": {
+  "n_a": 160,
+  "n_b": 1996,
+  "p": 0.3877630568121188,
+  "rank_biserial": 0.013533316633266512,
+  "mean_a": 0.9897443059115969,
+  "mean_b": 0.9935703152136455
+ },
+ "verdict": {
+  "Y0": "pass",
+  "Y1": "fail",
+  "YC": "fail"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "half": "confirm",
+ "default_columns": [
+  "glucose ammonium01",
+  "glucose ammonium02",
+  "glucose ammonium03",
+  "glucose ammonium04",
+  "glucose ammonium05",
+  "glucose ammonium06"
+ ],
+ "n_wt": {
+  "glucose ammonium01": 681,
+  "glucose ammonium02": 700,
+  "glucose ammonium03": 698,
+  "glucose ammonium04": 700,
+  "glucose ammonium05": 701,
+  "glucose ammonium06": 701
+ },
+ "Y0": {
+  "n_a": 61,
+  "n_b": 2114,
+  "p": 0.3312739884177594,
+  "rank_biserial": 0.029754796283946172,
+  "mean_a": 0.07838654012079378,
+  "mean_b": 0.0661154470814968
+ },
+ "Y1": {
+  "n_a": 136,
+  "n_b": 2114,
+  "p": 0.777086112045969,
+  "rank_biserial": -0.035342116979242055,
+  "mean_a": 0.05518207282913165,
+  "mean_b": 0.0661154470814968
+ },
+ "YC": {
+  "n_a": 136,
+  "n_b": 2113,
+  "p": 0.2639442680063846,
+  "rank_biserial": 0.03225132930597696,
+  "mean_a": 0.9833269995301479,
+  "mean_b": 0.988935637534046
+ },
+ "verdict": {
+  "Y0": "fail",
+  "Y1": "invalid",
+  "YC": "fail"
+ }
+}
