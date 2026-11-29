@@ -93,6 +93,7 @@ import FiveOrgans.Homeostasis
 import FiveOrgans.Variety
 import FiveOrgans.ErrorThreshold
 import FiveOrgans.SystemsMath
+import FiveOrgans.OpenWorldViability
 
 open FiveOrgans
 
@@ -1002,3 +1003,23 @@ open FiveOrgans
 #print axioms FiveOrgans.SystemsMath.consensus_viable
 #print axioms FiveOrgans.SystemsMath.master_viable
 #print axioms FiveOrgans.SystemsMath.master_not_viable
+#print axioms FiveOrgans.OpenWorldViability.uviable_iff
+#print axioms FiveOrgans.OpenWorldViability.uviable_known
+#print axioms FiveOrgans.OpenWorldViability.switching_uviable
+#print axioms FiveOrgans.OpenWorldViability.sandwich
+#print axioms FiveOrgans.OpenWorldViability.novelty_unviable
+#print axioms FiveOrgans.OpenWorldViability.repeat_switching
+#print axioms FiveOrgans.OpenWorldViability.repeat_unknown
+#print axioms FiveOrgans.OpenWorldViability.blind_known
+#print axioms FiveOrgans.OpenWorldViability.blind_unknown
+#print axioms FiveOrgans.OpenWorldViability.gaps_strict
+#print axioms FiveOrgans.OpenWorldViability.necessary_up
+#print axioms FiveOrgans.OpenWorldViability.sufficient_down
+#print axioms FiveOrgans.OpenWorldViability.not_necessary_iff
+#print axioms FiveOrgans.OpenWorldViability.benign_kern
+#print axioms FiveOrgans.OpenWorldViability.benign_necessary_iff
+#print axioms FiveOrgans.OpenWorldViability.hostile_sufficient_iff
+#print axioms FiveOrgans.OpenWorldViability.fiveOrgan_iff
+#print axioms FiveOrgans.OpenWorldViability.fiveOrgan_refuted
+#print axioms FiveOrgans.OpenWorldViability.fiveOrgan_up
+#print axioms FiveOrgans.OpenWorldViability.kern_action_mono

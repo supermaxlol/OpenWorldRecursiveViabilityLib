@@ -6,7 +6,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**900 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**920 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `FiveOrgans/Audit.lean`).
 
@@ -38,10 +38,33 @@ working folder that is not part of this repository; they are motivation only, an
 depends on them. All pre-registered simulations and real-system tests are public, in `analysis/`
 (see below).
 
+## Framework: Open-World Recursive Viability
+
+The library is organised around one question: when does an agent stay viable in a class of worlds it does
+not fully know? The state is z = (x, e, B, R, C): physical state, environment, belief, resources and
+capacities. The world class is a hidden coordinate. The **five-organ architecture is one testable hypothesis
+inside this framework, not its assumption.** `OpenWorldViability.lean` proves:
+
+* not knowing the world class is the same as hidden state, so the belief-kernel result applies
+  (`uviable_iff`);
+* a world that may switch class every step ⊆ a fixed unknown class ⊆ a known class, and both inclusions are
+  strict (`sandwich`, `gaps_strict`). The first gap is where memory pays (a stationary world can be
+  learned), the second where sensing before commitment pays;
+* necessity of an architecture transfers from milder to harsher worlds, sufficiency only the other way
+  (`necessary_up`, `sufficient_down`); in a benign world nothing non-trivial is necessary, in a hostile one
+  nothing is sufficient;
+* `FiveOrgan S organ` (each of five capacities, read off the state, is necessary in world `S`) is refuted by
+  one viable state lacking one organ (`fiveOrgan_refuted`). The real-system tests below are tests of this
+  hypothesis under hand-mapped capacities.
+
+Not yet in Lean: that the environment-drift (`CoupledEndogenous.rate_iff`) and resource
+(`ResourceEcology.sustain_iff`) results are kernels of the same kind of system, the cost of capacities inside
+the dynamics, and a stochastic version of the sandwich.
+
 ## What can be claimed (status 2026-11-29)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 900 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 920 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, and information limits.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
@@ -143,6 +166,7 @@ CoupledEndogenous.lean  co-evolving environment: a viable policy exists iff drif
 CoupledPartial.lean     heterogeneous units: any mixture of viable configs transfers (partial_viable), one unbraked unit breaks the aggregate (partial_unstable); adaptation time = Watcher latency (adapt_exact); feedback tolerance δ < k (resist_iff), the Brake cuts it without delay (brake_resistance_nodelay)
 CrossScaleLongRun.lean  non-contracting macro (L=1): per-step error η gives drift nη; no margin licenses a lifetime verdict
 OpenWorld.lean          "exactly five" is not a theorem: no finite organ list is complete for an open world class; relative completeness in a closed one
+OpenWorldViability.lean framework: unknown world class as hidden state (uviable_iff); switching ⊆ fixed-unknown ⊆ known class, both strict (sandwich, gaps_strict); novelty_unviable; architectures as predicates: necessity transfers to harsher worlds, sufficiency to milder (necessary_up, sufficient_down); FiveOrgan hypothesis and its refutation (fiveOrgan_refuted)
 SpotlightEntropy.lean   entropy information cost: softmax optimal, payoff loss ≤ λ log n, never a perfect spotlight; random error costs ≤ 2C·E[e]
 SkinStochastic.lean     random disturbances: in-window exit ≤ tail P(|d|>D); summable tails viable forever; fixed unbounded noise kills every skin
 WatcherDiscernSpill.lean  discerning compliance q₊/q₋ + spillover s; sham gain = s(1−p) − q₋p, honest gain = q₊(1−p) − sp; reproduces all four v6 arm gains exactly
@@ -338,7 +362,8 @@ The audit in this repository was produced by compiling each file with Lean 4.35.
 Mathlib v4.35.0. The 2026-11-29 audit was compiled against the same Mathlib, Aesop and Batteries
 revisions as `lake-manifest.json` (Mathlib 56a0058), using a separate local build of those packages.
 It was then recompiled inside this repository's own `.lake` tree, and the axiom report was identical line
-for line (900 statements, 0 `sorryAx`).
+for line (900 statements, 0 `sorryAx`). `OpenWorldViability.lean` (20 statements) was added afterwards and the
+report regenerated in this repository's `.lake` tree (920 statements, 0 `sorryAx`; the earlier 900 lines unchanged).
 
 Experiments:
 

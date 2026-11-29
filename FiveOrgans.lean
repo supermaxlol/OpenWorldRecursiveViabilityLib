@@ -94,4 +94,5 @@ import FiveOrgans.Homeostasis
 import FiveOrgans.Variety
 import FiveOrgans.ErrorThreshold
 import FiveOrgans.SystemsMath
+import FiveOrgans.OpenWorldViability
 import FiveOrgans.Audit
