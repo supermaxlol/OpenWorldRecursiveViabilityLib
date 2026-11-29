@@ -233,7 +233,7 @@ theory on a real organism, firm or institution. For the real-system tests, see t
 
 ## Tests on real systems (mapped capacities)
 
-Eight pre-registered tests map model capacities onto measured quantities in real systems. Each
+Nine pre-registered tests map model capacities onto measured quantities in real systems. Each
 pre-registration was frozen (`chmod 444`, SHA-256) before the outcome data were read. Each used a
 dev/confirm split, and its script was hashed before the confirm run. Timestamps are local only. **A
 fail falsifies the prediction under that mapping. It does not say whether the mapping or the theory
@@ -249,6 +249,7 @@ is at fault.** "Lean-verified" never applies to these results.
 | 16 further bacteria, held out, revised predictions (chosen post hoc on the four organisms above) | `analysis/real_ecoli/` (`*_multi_*`) | pass in all 15 eligible | **H1 passes**: regulation genes are needed more on new carbon or nitrogen sources than other genes (12 of 15 organisms, sign p = 0.018; small effects, 5 of 15 pass alone). **H2** (cell-wall genes stress-specific, 7/15) and **H3** (crossover, 10/15) **fail** |
 | 20 bacteria, capacity cost (knockout grows better where the capacity is not needed) | `analysis/real_ecoli/` (`*_cost_*`) | pass in 9 of 15 | **C1 and C2 fail** (7 of 9 each, sign p = 0.090). The flagella sanity check failed in 6 organisms, so the proxy is weak |
 | Yeast deletion collection, growth rates in 28 nutrient conditions (VanderSluis et al. 2014), GO slim mapping | `analysis/real_yeast/` | **fail** (confirm half) | H1 transfer **invalid** under the frozen rule, and it leaned the wrong way (rank-biserial −0.04). The Watcher cost on measured growth rate (YC) **fails** (p = 0.26) |
+| *E. coli* CRISPRi titration of about 90 essential genes, glucose and glycerol (Mathis et al. 2021), partial capacity loss | `analysis/real_crispri/` | pass | **F1 passes** (failure response): the same partial knockdown costs less growth where demand is lower (glycerol), 25 of 37 held-out genes, sign p = 0.024, median +0.045. The dev half leaned the same way (p = 0.13). Close to bacterial growth laws |
 
 Net, counting only tests whose sanity check passed: R3 passed in RCH2 but **failed its
 pre-registered replication** in two further organisms. R1, which is close to known biology, passed in
@@ -258,10 +259,11 @@ mapped here, are refuted in banks, firms and bacteria. One revised prediction, c
 **passed in 15 held-out bacteria**: the Watcher (regulation) is needed when the cell must switch mode (new carbon or
 nitrogen source). The effect is small and close to known physiology, and it did not transfer to yeast (the yeast
 test's sanity check failed, and H1 leaned the wrong way). Cost predictions fail, both under a weak knockout proxy in
-bacteria and on measured growth rates in yeast; failure response is untested on real systems. So the theory predicts
+bacteria and on measured growth rates in yeast. One failure-response prediction passed: partial loss of an essential
+function costs less growth where demand is lower (E. coli CRISPRi, modest effect, close to growth laws). So the theory predicts
 one capacity-condition pairing in bacteria, and **not** in general which capacities real systems need, at what cost. Data: FDIC data and
 the firm CSVs are included (`data/SHA256SUMS`). The Fitness Browser database (`feba.db`, figshare
-34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`. The yeast data (CC BY 4.0, about 3 MB) are included in `analysis/real_yeast/data/`.
+34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`. The yeast data (CC BY 4.0, about 3 MB) and the CRISPRi tables (CC BY 4.0, about 1.7 MB) are included in `analysis/real_yeast/data/` and `analysis/real_crispri/data/`.
 
 ## Choosing a difference test
 
