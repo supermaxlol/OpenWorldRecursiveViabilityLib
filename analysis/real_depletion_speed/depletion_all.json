@@ -1,0 +1,316 @@
+{
+ "half": "all",
+ "label": "real system, mapped capacities",
+ "counts": {
+  "Skin": 61,
+  "Watcher": 23,
+  "Both": 0,
+  "Rest": 481
+ },
+ "D1": {
+  "trial": "t1",
+  "a": "Skin",
+  "b": "Rest",
+  "n_a": 61,
+  "n_b": 481,
+  "median_a": 4.9639392242744,
+  "median_b": 4.05750590959176,
+  "p_a_greater": 1.3726201152100516e-08,
+  "p_a_less": 0.999999986341855,
+  "rank_biserial_a_higher": 0.4364881905865512,
+  "verdict": "pass",
+  "reported_secondary": {
+   "trial": "t2",
+   "a": "Skin",
+   "b": "Rest",
+   "n_a": 61,
+   "n_b": 481,
+   "median_a": 4.76781769111011,
+   "median_b": 3.71619268159618,
+   "p_a_greater": 1.3547884299624935e-06,
+   "p_a_less": 0.9999986509480359,
+   "rank_biserial_a_higher": 0.3685286800040899
+  }
+ },
+ "D2": {
+  "trial": "t1",
+  "a": "Skin",
+  "b": "Watcher",
+  "n_a": 61,
+  "n_b": 23,
+  "median_a": 4.9639392242744,
+  "median_b": 5.33122601280463,
+  "p_a_greater": 0.7770804592206688,
+  "p_a_less": 0.22592360348567408,
+  "rank_biserial_a_higher": -0.10762651461154671,
+  "verdict": "fail",
+  "reported_secondary": {
+   "trial": "t2",
+   "a": "Skin",
+   "b": "Watcher",
+   "n_a": 61,
+   "n_b": 23,
+   "median_a": 4.76781769111011,
+   "median_b": 5.17189916626226,
+   "p_a_greater": 0.7649282110981093,
+   "p_a_less": 0.23816604965354188,
+   "rank_biserial_a_higher": -0.1019244476122595
+  }
+ },
+ "reported_watcher_vs_rest": {
+  "t1": {
+   "trial": "t1",
+   "a": "Watcher",
+   "b": "Rest",
+   "n_a": 23,
+   "n_b": 481,
+   "median_a": 5.33122601280463,
+   "median_b": 4.05750590959176,
+   "p_a_greater": 1.7016641179216896e-05,
+   "p_a_less": 0.9999830918557704,
+   "rank_biserial_a_higher": 0.5113441200397721
+  },
+  "t2": {
+   "trial": "t2",
+   "a": "Watcher",
+   "b": "Rest",
+   "n_a": 23,
+   "n_b": 481,
+   "median_a": 5.17189916626226,
+   "median_b": 3.71619268159618,
+   "p_a_greater": 0.0009449114346477563,
+   "p_a_less": 0.9990597624755643,
+   "rank_biserial_a_higher": 0.38334990508903544
+  }
+ },
+ "median_t1_by_category": {
+  "ATP synthase": [
+   9,
+   2.36152105613001
+  ],
+  "Succinate dehydrogenase, TCA Cycle": [
+   5,
+   2.69011379234774
+  ],
+  "Cytochrome oxidase": [
+   5,
+   2.70490612999081
+  ],
+  "Ribosomal proteins": [
+   53,
+   2.88775103655875
+  ],
+  "Other AA synthesis, Pyrimidine synthesis": [
+   2,
+   3.006301848752635
+  ],
+  "dNTP synthesis": [
+   5,
+   3.13113022922932
+  ],
+  "NADH dehydrogenase": [
+   13,
+   3.193182947167
+  ],
+  "ATP synthase, Purine synthesis": [
+   2,
+   3.212258442543645
+  ],
+  "Pentose Phos. Shunt": [
+   3,
+   3.21746060553872
+  ],
+  "Histidine synthesis": [
+   9,
+   3.21880706368442
+  ],
+  "Pyrimidine synthesis": [
+   9,
+   3.23505509336171
+  ],
+  "AA-tRNA Synthetases": [
+   21,
+   3.32886589970384
+  ],
+  "Ile, Leu, Val synthesis": [
+   10,
+   3.39991509327704
+  ],
+  "Tryptophan synthesis": [
+   12,
+   3.401613502081535
+  ],
+  "Purine synthesis": [
+   14,
+   3.407655571311485
+  ],
+  "Other AA synthesis": [
+   22,
+   3.4564122479811
+  ],
+  "Methionine synthesis, Unknown function": [
+   1,
+   3.51401753308553
+  ],
+  "Fe-S cluster synthesis": [
+   7,
+   3.57693040384269
+  ],
+  "Redox factors": [
+   8,
+   3.63825507967651
+  ],
+  "Gluconeogenesis": [
+   12,
+   3.721140419456045
+  ],
+  "Other energy production": [
+   4,
+   3.744702616997715
+  ],
+  "TCA Cycle": [
+   10,
+   3.85678672415836
+  ],
+  "Isoprenoid synthesis": [
+   10,
+   4.0911113511043595
+  ],
+  "Protein secretion": [
+   9,
+   4.15006729659868
+  ],
+  "Arginine synthesis": [
+   8,
+   4.22963554373206
+  ],
+  "Methionine synthesis": [
+   5,
+   4.33585384298441
+  ],
+  "DNA replication": [
+   21,
+   4.42767546689459
+  ],
+  "Transcription": [
+   9,
+   4.43145304128761
+  ],
+  "Riboflavin synthesis": [
+   5,
+   4.49018759847903
+  ],
+  "General regulators, Transcription": [
+   2,
+   4.554248913165745
+  ],
+  "tRNA modification": [
+   12,
+   4.62692910014966
+  ],
+  "PG synthesis": [
+   16,
+   4.65761490366559
+  ],
+  "Chaperones": [
+   6,
+   4.78553666110828
+  ],
+  "Translation factors": [
+   21,
+   4.78757677774913
+  ],
+  "LPS transport": [
+   7,
+   4.81905443877527
+  ],
+  "Other cofactor synthesis": [
+   2,
+   4.851478239797951
+  ],
+  "Sodium efflux": [
+   6,
+   4.868473989159424
+  ],
+  "Fatty acid synthesis": [
+   10,
+   4.88966765702866
+  ],
+  "Nicotinamide synthesis": [
+   6,
+   4.897279711789579
+  ],
+  "": [
+   26,
+   4.9522613264584106
+  ],
+  "LPS synthesis": [
+   19,
+   4.9639392242744
+  ],
+  "Phospholipid synthesis": [
+   6,
+   5.01033542386777
+  ],
+  "Heme synthesis": [
+   9,
+   5.12409952478378
+  ],
+  "LPS synthesis, PG synthesis": [
+   3,
+   5.26256307380039
+  ],
+  "Isoprenoid synthesis, Ubiqinone synthesis": [
+   6,
+   5.323656730698205
+  ],
+  "General regulators": [
+   21,
+   5.33122601280463
+  ],
+  "Unknown function": [
+   24,
+   5.378072291360764
+  ],
+  "Biotin synthesis": [
+   7,
+   5.45106340860631
+  ],
+  "CRISPR": [
+   4,
+   5.477716261301835
+  ],
+  "Thiamine synthesis": [
+   6,
+   5.4931954661725
+  ],
+  "Folate synthesis": [
+   8,
+   5.938406107619166
+  ],
+  "Coenzyme A synthesis": [
+   7,
+   6.17141098841399
+  ],
+  "Pyridoxine synthesis": [
+   4,
+   6.271626899409405
+  ],
+  "Lipoprotein production": [
+   6,
+   6.331393842278035
+  ],
+  "Cell division": [
+   13,
+   6.42877797780935
+  ],
+  "Thiamine synthesis, Translation factors": [
+   1,
+   6.51546733300063
+  ],
+  "OMP localization": [
+   4,
+   6.851309177722205
+  ]
+ }
+}

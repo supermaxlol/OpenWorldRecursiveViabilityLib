@@ -233,7 +233,7 @@ theory on a real organism, firm or institution. For the real-system tests, see t
 
 ## Tests on real systems (mapped capacities)
 
-Eleven pre-registered tests map model capacities onto measured quantities in real systems. Each
+Twelve pre-registered tests map model capacities onto measured quantities in real systems. Each
 pre-registration was frozen (`chmod 444`, SHA-256) before the outcome data were read. Each used a
 dev/confirm split, and its script was hashed before the confirm run. Timestamps are local only. **A
 fail falsifies the prediction under that mapping. It does not say whether the mapping or the theory
@@ -252,6 +252,7 @@ is at fault.** "Lean-verified" never applies to these results.
 | *E. coli* CRISPRi titration of about 90 essential genes, glucose and glycerol (Mathis et al. 2021), partial capacity loss | `analysis/real_crispri/` | pass | **F1 passes** (failure response): the same partial knockdown costs less growth where demand is lower (glycerol), 25 of 37 held-out genes, sign p = 0.024, median +0.045. The dev half leaned the same way (p = 0.13). Close to bacterial growth laws |
 | *E. coli* and *B. subtilis* mismatch-CRISPRi of about 250 essential genes each (Hawkins et al. 2020), shape and timing of the response | `analysis/real_crispri_hawkins/` | pass, pass | **Threshold shape splits**: "flat, then drop" **fails** in *E. coli* (24 of 86 genes; 73% near linear) and **passes** in *B. subtilis* (81 of 120, p = 8e-5). **Delayed onset passes** (K2): a knockdown costs more after the first 10 doublings than during them (p = 8e-28), but dCas9 build-up after induction predicts the same direction, so this is consistent with the buffer reading, not evidence for it. The authors' text already described the shapes |
 | *E. coli* Keio collection, measured growth rate of about 3,900 single-gene deletions in LB and M63 (Lao and Ying 2026), cost of capacities a medium does not need | `analysis/real_keio_growth/` | pass | **Cost fails again.** Amino-acid biosynthesis deletions grow much slower in M63, where the capacity is needed (p = 3e-15), but not faster in LB, where it is not (p = 0.45). Motility deletions grow slightly faster in LB (p = 0.056 in confirm, 0.010 in dev; not significant as pre-registered); regulator and cell-wall deletions show no gain. The data fit a cell that switches unneeded capacities off, not fixed upkeep |
+| *Acinetobacter baylyi* knockouts of about 520 essential genes followed 2-16 h (Gallagher et al. 2020), time to death after a capacity is lost | `analysis/real_depletion_speed/` | n/a | **Splits.** Envelope (Skin) knockouts die later than other essential knockouts, as the model's failure-response table predicts (4.96 vs 4.13 h, p = 4e-5, both halves and trials). The model's order Watcher before Skin is **reversed**: regulator knockouts die later (6.18 h, p = 0.98). Brake, Memory and Spotlight have no essential-gene counterpart, so the claim that Brake loss kills fastest is untested |
 
 Net, counting only tests whose sanity check passed: R3 passed in RCH2 but **failed its
 pre-registered replication** in two further organisms. R1, which is close to known biology, passed in
@@ -263,10 +264,10 @@ nitrogen source). The effect is small and close to known physiology, and it did 
 test's sanity check failed, and H1 leaned the wrong way). Cost predictions fail under a weak knockout proxy in
 bacteria, on measured growth rates in yeast, and on measured Keio growth rates in *E. coli* (deleting a capacity the
 medium does not need gives no gain). A post hoc revision ("a capacity costs only while forced on": repressor deletions should grow slower) also fails (`analysis/real_keio_repressor/`). One failure-response prediction passed: partial loss of an essential
-function costs less growth where demand is lower (E. coli CRISPRi, modest effect, close to growth laws). The predicted threshold shape held in *B. subtilis* but not *E. coli*, and delayed onset after loss held but has a simpler explanation. So the theory predicts
+function costs less growth where demand is lower (E. coli CRISPRi, modest effect, close to growth laws). The predicted threshold shape held in *B. subtilis* but not *E. coli*, and delayed onset after loss held but has a simpler explanation. On measured time to death after a gene knockout (*A. baylyi*), the barrier (Skin) fails late as predicted, but the predicted Watcher-before-Skin order is reversed. So the theory predicts
 one capacity-condition pairing in bacteria, and **not** in general which capacities real systems need, at what cost. Data: FDIC data and
 the firm CSVs are included (`data/SHA256SUMS`). The Fitness Browser database (`feba.db`, figshare
-34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`. The yeast data (CC BY 4.0, about 3 MB) and the CRISPRi tables (CC BY 4.0, about 1.7 MB) are included in `analysis/real_yeast/data/` and `analysis/real_crispri/data/`. The Keio growth parameters (Lao and Ying 2026, CC BY 4.0) and UniProt keyword lists (CC BY 4.0) are included in `analysis/real_keio_growth/data/`. The Hawkins et al. 2020 tables have no open licence and are not included; `analysis/real_crispri_hawkins/fetch_data.sh` downloads them and checks their hashes.
+34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`. The yeast data (CC BY 4.0, about 3 MB) and the CRISPRi tables (CC BY 4.0, about 1.7 MB) are included in `analysis/real_yeast/data/` and `analysis/real_crispri/data/`. The Keio growth parameters (Lao and Ying 2026, CC BY 4.0) and UniProt keyword lists (CC BY 4.0) are included in `analysis/real_keio_growth/data/`. The Hawkins et al. 2020 tables have no open licence and are not included; `analysis/real_crispri_hawkins/fetch_data.sh` downloads them and checks their hashes. The same holds for Gallagher et al. 2020 Dataset S1 (`analysis/real_depletion_speed/fetch_data.sh`).
 
 ## Choosing a difference test
 
