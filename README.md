@@ -38,6 +38,44 @@ working folder that is not part of this repository; they are motivation only, an
 depends on them. All pre-registered simulations and real-system tests are public, in `analysis/`
 (see below).
 
+## What can be claimed (status 2026-11-29)
+
+**Proved or reproduced (statements about the model):**
+1. A coupled five-capacity viability model with 900 Lean-checked statements, 0 `sorry`, covering worst-case
+   necessity in all 32 configurations, probabilistic survival and confidence bounds, and information limits.
+2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
+   not even semi-decidable; it is decidable over a finite horizon or a finite state space
+   (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
+3. Worst-case and practical necessity come apart: in 600 held-out random environments, 53.7% of worst-case-necessary
+   (configuration, capacity) pairs are not necessary on average, and 627 pairs go the other way
+   (`analysis/coupled_stochastic`, pre-registered).
+4. In the model, the Brake helps under delayed feedback with gain ≥ 1 and hurts without delay; the boundary is near
+   gain 1 (simulation only; as mapped, this fails in banks, firms and bacteria).
+5. Reproducible: code, frozen pre-registrations, data hashes and a clean-clone rerun (including the 26 h
+   stochastic run) reproduce byte for byte.
+
+**Narrow empirical claims (real systems, mapped capacities):**
+6. Regulation is needed when a cell must switch carbon or nitrogen source (revised prediction, passed in 15
+   held-out bacteria; small, close to known physiology, did not transfer to yeast).
+7. Partial loss of an essential function costs less growth where demand is lower (*E. coli* CRISPRi; modest,
+   close to growth laws).
+8. Envelope (Skin) knockouts die later than other essential knockouts, as the model orders them (*A. baylyi*).
+
+**Negative results:**
+9. Fixed upkeep cost of capacities is not observed: six pre-registered cost tests in bacteria and yeast fail; the
+   data fit cells that switch unneeded capacities off.
+10. The Brake and stress-Watcher predictions, as mapped, are refuted in banks, firms and bacteria.
+11. The predicted failure order of the two capacities that could be mapped (Watcher before Skin) is reversed.
+
+**Cannot be claimed:** that the theory predicts in general which capacities real systems need or at what cost;
+that "Lean-verified" says anything about a real system; that Brake loss kills fastest in a real system (never
+tested: no real counterpart was found); that the intervention predictions are calibrated (none are); any universal
+"five organs" law (`OpenWorld.lean` proves there is none).
+
+In one sentence: a formally verified, reproducible viability model that proves general limits on prediction and
+separates worst-case from practical necessity; its real-world content is narrow (context-dependent need), and its
+fixed-cost assumption is falsified by real data.
+
 ## Modules
 
 ```
