@@ -15,11 +15,14 @@ jobs:
           use-mathlib-cache: true
           build: true
       - name: Axiom audit matches the committed AXIOM_AUDIT.txt, 0 sorry
+        shell: bash
         run: |
           lake env lean FiveOrgans/Audit.lean > audit_ci.txt
           echo "theorems: $(grep -cE 'depends on axioms|does not depend' audit_ci.txt)"
           ! grep -q sorryAx audit_ci.txt
-          diff AXIOM_AUDIT.txt audit_ci.txt
+          # compare the theorem lines only (the committed file also has a header and an OK line)
+          pat="depends on axioms|does not depend"
+          diff <(grep -E "$pat" AXIOM_AUDIT.txt) <(grep -E "$pat" audit_ci.txt | sed -E 's/^info: [^ ]+ //')
 
   analysis:
     runs-on: ubuntu-latest
