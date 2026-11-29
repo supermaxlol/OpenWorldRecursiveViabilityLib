@@ -1,0 +1,219 @@
+{
+ "half": "dev",
+ "label": "real system, mapped capacities",
+ "n_strains": {
+  "M63": {
+   "r": 1963,
+   "K": 1964
+  },
+  "LB": {
+   "r": 1963,
+   "K": 1964
+  }
+ },
+ "G0": {
+  "medium": "M63",
+  "param": "r",
+  "class": "AA",
+  "n_class": 46,
+  "n_other": 1707,
+  "median_class": 0.5545177444479563,
+  "median_other": 0.6745682959301125,
+  "p": 2.1085634077713556e-07,
+  "rank_biserial_class_higher": -0.43654007793994043,
+  "median_diff": -0.12005055148215615,
+  "verdict": "pass",
+  "reported": {
+   "other_medium_r": {
+    "medium": "LB",
+    "param": "r",
+    "class": "AA",
+    "n_class": 46,
+    "n_other": 1707,
+    "median_class": 1.4055216355576876,
+    "median_other": 1.539260371533494,
+    "p": 1.7582059271533781e-06,
+    "rank_biserial_class_higher": -0.400231782175696,
+    "median_diff": -0.13373873597580643,
+    "verdict": "pass"
+   },
+   "same_medium_K": {
+    "medium": "M63",
+    "param": "K",
+    "class": "AA",
+    "n_class": 47,
+    "n_other": 1707,
+    "median_class": 0.005666666666666667,
+    "median_other": 0.9530000000000001,
+    "p": 6.997436515018047e-13,
+    "rank_biserial_class_higher": -0.6049308853407123,
+    "median_diff": -0.9473333333333334,
+    "verdict": "pass"
+   }
+  }
+ },
+ "G1": {
+  "medium": "LB",
+  "param": "r",
+  "class": "AA",
+  "n_class": 46,
+  "n_other": 1707,
+  "median_class": 1.4055216355576876,
+  "median_other": 1.539260371533494,
+  "p": 0.9999982443027509,
+  "rank_biserial_class_higher": -0.400231782175696,
+  "median_diff": -0.13373873597580643,
+  "verdict": "fail",
+  "reported": {
+   "other_medium_r": {
+    "medium": "M63",
+    "param": "r",
+    "class": "AA",
+    "n_class": 46,
+    "n_other": 1707,
+    "median_class": 0.5545177444479563,
+    "median_other": 0.6745682959301125,
+    "p": 0.9999997894697694,
+    "rank_biserial_class_higher": -0.43654007793994043,
+    "median_diff": -0.12005055148215615,
+    "verdict": "fail"
+   },
+   "same_medium_K": {
+    "medium": "LB",
+    "param": "K",
+    "class": "AA",
+    "n_class": 47,
+    "n_other": 1707,
+    "median_class": 1.141,
+    "median_other": 1.1434,
+    "p": 0.8062018379214209,
+    "rank_biserial_class_higher": -0.07376385097657956,
+    "median_diff": -0.0023999999999999577,
+    "verdict": "fail"
+   }
+  }
+ },
+ "G2": {
+  "medium": "LB",
+  "param": "r",
+  "class": "Motility",
+  "n_class": 36,
+  "n_other": 1707,
+  "median_class": 1.6075732469419235,
+  "median_other": 1.539260371533494,
+  "p": 0.010318693825335994,
+  "rank_biserial_class_higher": 0.2251350647659962,
+  "median_diff": 0.06831287540842945,
+  "verdict": "pass",
+  "reported": {
+   "other_medium_r": {
+    "medium": "M63",
+    "param": "r",
+    "class": "Motility",
+    "n_class": 36,
+    "n_other": 1707,
+    "median_class": 0.684558819022336,
+    "median_other": 0.6745682959301125,
+    "p": 0.16650879828207732,
+    "rank_biserial_class_higher": 0.0941710603397774,
+    "median_diff": 0.00999052309222348,
+    "verdict": "fail"
+   },
+   "same_medium_K": {
+    "medium": "LB",
+    "param": "K",
+    "class": "Motility",
+    "n_class": 36,
+    "n_other": 1707,
+    "median_class": 1.1231,
+    "median_other": 1.1434,
+    "p": 0.9984544713544136,
+    "rank_biserial_class_higher": -0.28773677016207777,
+    "median_diff": -0.020299999999999985,
+    "verdict": "fail"
+   }
+  }
+ },
+ "G3": {
+  "medium": "M63",
+  "param": "r",
+  "class": "Watcher",
+  "n_class": 151,
+  "n_other": 1707,
+  "median_class": 0.680795787919738,
+  "median_other": 0.6745682959301125,
+  "p": 0.28785718318443293,
+  "rank_biserial_class_higher": 0.02744445349689828,
+  "median_diff": 0.006227491989625578,
+  "verdict": "fail",
+  "reported": {
+   "other_medium_r": {
+    "medium": "LB",
+    "param": "r",
+    "class": "Watcher",
+    "n_class": 151,
+    "n_other": 1707,
+    "median_class": 1.529276716688612,
+    "median_other": 1.539260371533494,
+    "p": 0.6921283282890411,
+    "rank_biserial_class_higher": -0.024604569420035194,
+    "median_diff": -0.00998365484488195,
+    "verdict": "fail"
+   },
+   "same_medium_K": {
+    "medium": "M63",
+    "param": "K",
+    "class": "Watcher",
+    "n_class": 151,
+    "n_other": 1707,
+    "median_class": 0.967,
+    "median_other": 0.9530000000000001,
+    "p": 0.5552216124783397,
+    "rank_biserial_class_higher": -0.006804858839915107,
+    "median_diff": 0.013999999999999901,
+    "verdict": "fail"
+   }
+  }
+ },
+ "G4": {
+  "medium": "LB",
+  "param": "r",
+  "class": "Skin",
+  "n_class": 27,
+  "n_other": 1707,
+  "median_class": 1.472099425965865,
+  "median_other": 1.539260371533494,
+  "p": 0.8915092784660017,
+  "rank_biserial_class_higher": -0.13827594436850443,
+  "median_diff": -0.06716094556762897,
+  "verdict": "fail",
+  "reported": {
+   "other_medium_r": {
+    "medium": "M63",
+    "param": "r",
+    "class": "Skin",
+    "n_class": 27,
+    "n_other": 1707,
+    "median_class": 0.6836202865206935,
+    "median_other": 0.6745682959301125,
+    "p": 0.35917822634742047,
+    "rank_biserial_class_higher": 0.040421792618629215,
+    "median_diff": 0.009051990590581038,
+    "verdict": "fail"
+   },
+   "same_medium_K": {
+    "medium": "LB",
+    "param": "K",
+    "class": "Skin",
+    "n_class": 27,
+    "n_other": 1707,
+    "median_class": 1.1702,
+    "median_other": 1.1434,
+    "p": 0.00275648323660769,
+    "rank_biserial_class_higher": 0.31092017618086754,
+    "median_diff": 0.026799999999999935,
+    "verdict": "pass"
+   }
+  }
+ }
+}

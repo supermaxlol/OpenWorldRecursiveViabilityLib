@@ -1,0 +1,106 @@
+Entry	Gene Names	Keywords
+P00561	thrA thrA1 thrA2 b0002 JW0001	3D-structure;Allosteric enzyme;Amino-acid biosynthesis;ATP-binding;Direct protein sequencing;Kinase;Lysine biosynthesis;Metal-binding;Methionine biosynthesis;Multifunctional enzyme;NAD;NADP;Nucleotide-binding;Oxidoreductase;Reference proteome;Repeat;Sodium;Threonine biosynthesis;Transferase
+P00562	metL metM b3940 JW3911	Amino-acid biosynthesis;ATP-binding;Direct protein sequencing;Kinase;Lysine biosynthesis;Metal-binding;Methionine biosynthesis;Multifunctional enzyme;NAD;NADP;Nucleotide-binding;Oxidoreductase;Reference proteome;Sodium;Threonine biosynthesis;Transferase
+P00861	lysA b2838 JW2806	3D-structure;Amino-acid biosynthesis;Decarboxylase;Lyase;Lysine biosynthesis;Pyridoxal phosphate;Reference proteome
+P00893	ilvI b0077 JW0076	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Direct protein sequencing;FAD;Flavoprotein;Magnesium;Metal-binding;Reference proteome;Thiamine pyrophosphate;Transferase
+P00894	ilvH brnP b0078 JW0077	3D-structure;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Reference proteome;Transferase
+P00904	trpGD trpD b1263 JW1255	Allosteric enzyme;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;Glutamine amidotransferase;Glycosyltransferase;Lyase;Multifunctional enzyme;Reference proteome;Transferase;Tryptophan biosynthesis
+P00935	metB b3939 JW3910	3D-structure;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;Methionine biosynthesis;Pyridoxal phosphate;Reference proteome;Transferase
+P00963	asnA b3744 JW3722	3D-structure;Amino-acid biosynthesis;Asparagine biosynthesis;ATP-binding;Cytoplasm;Direct protein sequencing;Ligase;Nucleotide-binding;Reference proteome
+P00968	carB pyrA b0033 JW0031	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;ATP-binding;Direct protein sequencing;Ligase;Magnesium;Manganese;Metal-binding;Nucleotide-binding;Pyrimidine biosynthesis;Reference proteome;Repeat
+P04036	dapB b0031 JW0029	3D-structure;Amino-acid biosynthesis;Cytoplasm;Diaminopimelate biosynthesis;Direct protein sequencing;Lysine biosynthesis;NAD;NADP;Oxidoreductase;Reference proteome
+P04391	argI b4254 JW4211	3D-structure;Allosteric enzyme;Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;Direct protein sequencing;Metal-binding;Reference proteome;Transferase;Zinc
+P04693	tyrB b4054 JW4014	3D-structure;Amino-acid biosynthesis;Aminotransferase;Aromatic amino acid biosynthesis;Cytoplasm;Pyridoxal phosphate;Reference proteome;Transferase
+P04968	ilvA b3772 JW3745	3D-structure;Allosteric enzyme;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Isoleucine biosynthesis;Lyase;Pyridoxal phosphate;Reference proteome;Repeat
+P05194	aroD b1693 JW1683	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;Lyase;Reference proteome;Schiff base
+P05791	ilvD b3771 JW5605	2Fe-2S;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Direct protein sequencing;Iron;Iron-sulfur;Lyase;Magnesium;Metal-binding;Reference proteome
+P05793	ilvC b3774 JW3747	3D-structure;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Cytoplasm;Direct protein sequencing;Magnesium;Metal-binding;NADP;Oxidoreductase;Reference proteome;Repeat
+P06721	metC b3008 JW2975	3D-structure;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;Lyase;Methionine biosynthesis;Pyridoxal phosphate;Reference proteome
+P06988	hisD b2020 JW2002	3D-structure;Amino-acid biosynthesis;Direct protein sequencing;Histidine biosynthesis;Metal-binding;NAD;Oxidoreductase;Reference proteome;Zinc
+P07004	proA b0243 JW0233	3D-structure;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;NADP;Oxidoreductase;Proline biosynthesis;Reference proteome
+P07623	metAS metA b4013 JW3973	3D-structure;Acyltransferase;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;Methionine biosynthesis;Reference proteome;Transferase
+P07639	aroB b3389 JW3352	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cobalt;Cytoplasm;Lyase;Metal-binding;NAD;Nucleotide-binding;Reference proteome;Zinc
+P08660	lysC apk b4024 JW3984	3D-structure;Allosteric enzyme;Amino-acid biosynthesis;ATP-binding;Direct protein sequencing;Kinase;Lysine biosynthesis;Nucleotide-binding;Reference proteome;Transferase
+P09831	gltB aspB b3212 JW3179	3Fe-4S;Amino-acid biosynthesis;Direct protein sequencing;FAD;Flavoprotein;FMN;Glutamate biosynthesis;Glutamine amidotransferase;Iron;Iron-sulfur;Metal-binding;NADP;Oxidoreductase;Reference proteome;Zymogen
+P09832	gltD aspB b3213 JW3180	4Fe-4S;Amino-acid biosynthesis;Direct protein sequencing;Glutamate biosynthesis;Iron;Iron-sulfur;Metal-binding;NADP;Oxidoreductase;Reference proteome
+P0A6C8	argB b3959 JW5553	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;ATP-binding;Cytoplasm;Direct protein sequencing;Kinase;Nucleotide-binding;Reference proteome;Transferase
+P0A6D0	argR xerA b3237 JW3206	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;DNA recombination;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A6D3	aroA b0908 JW0891	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cytoplasm;Reference proteome;Transferase
+P0A6D5	ydiB b1692 JW1682	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;NAD;NADP;Oxidoreductase;Reference proteome
+P0A6D7	aroK b3390 JW5947	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;ATP-binding;Cytoplasm;Direct protein sequencing;Kinase;Magnesium;Metal-binding;Nucleotide-binding;Reference proteome;Transferase
+P0A6E1	aroL b0388 JW0379	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;ATP-binding;Cytoplasm;Direct protein sequencing;Kinase;Magnesium;Metal-binding;Nucleotide-binding;Reference proteome;Transferase
+P0A6E4	argG b3172 JW3140	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;ATP-binding;Cytoplasm;Direct protein sequencing;Ligase;Nucleotide-binding;Reference proteome
+P0A6F1	carA pyrA b0032 JW0030	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;ATP-binding;Direct protein sequencing;Glutamine amidotransferase;Ligase;Nucleotide-binding;Pyrimidine biosynthesis;Reference proteome
+P0A6J3	cysZ b2413 JW2406	Amino-acid biosynthesis;Cell inner membrane;Cell membrane;Cysteine biosynthesis;Membrane;Reference proteome;Sulfate transport;Transmembrane;Transmembrane helix;Transport
+P0A6K1	dapF b3809 JW5592	3D-structure;Amino-acid biosynthesis;Cytoplasm;Isomerase;Lysine biosynthesis;Reference proteome
+P0A6L2	dapA b2478 JW2463	3D-structure;Allosteric enzyme;Amino-acid biosynthesis;Cytoplasm;Diaminopimelate biosynthesis;Direct protein sequencing;Lyase;Lysine biosynthesis;Reference proteome;Schiff base
+P0A7B5	proB b0242 JW0232	3D-structure;Amino-acid biosynthesis;ATP-binding;Cytoplasm;Direct protein sequencing;Kinase;Nucleotide-binding;Proline biosynthesis;Reference proteome;Transferase
+P0A825	glyA b2551 JW2535	3D-structure;Acetylation;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;One-carbon metabolism;Pyridoxal phosphate;Reference proteome;Transferase
+P0A879	trpB b1261 JW1253	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;Lyase;Pyridoxal phosphate;Reference proteome;Tryptophan biosynthesis
+P0A959	alaA yfbQ b2290 JW2287	3D-structure;Amino-acid biosynthesis;Aminotransferase;Cytoplasm;Pyridoxal phosphate;Reference proteome;Transferase
+P0A9D8	dapD b0166 JW0161	Acyltransferase;Amino-acid biosynthesis;Cytoplasm;Diaminopimelate biosynthesis;Direct protein sequencing;Lysine biosynthesis;Reference proteome;Repeat;Transferase
+P0A9J8	pheA b2599 JW2580	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cytoplasm;Isomerase;Lyase;Multifunctional enzyme;Phenylalanine biosynthesis;Reference proteome
+P0A9Q9	asd hom b3433 JW3396	3D-structure;Amino-acid biosynthesis;Diaminopimelate biosynthesis;Direct protein sequencing;Lysine biosynthesis;Methionine biosynthesis;NADP;Oxidoreductase;Reference proteome;Threonine biosynthesis
+P0A9T0	serA b2913 JW2880	3D-structure;Amino-acid biosynthesis;Direct protein sequencing;NAD;Oxidoreductase;Reference proteome;Serine biosynthesis
+P0AB80	ilvE b3770 JW5606	3D-structure;Amino-acid biosynthesis;Aminotransferase;Branched-chain amino acid biosynthesis;Pyridoxal phosphate;Reference proteome;Transferase
+P0AB91	aroG b0754 JW0737	3D-structure;Acetylation;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cytoplasm;Direct protein sequencing;Reference proteome;Transferase
+P0ABK5	cysK cysZ b2414 JW2407	3D-structure;Allosteric enzyme;Amino-acid biosynthesis;Cysteine biosynthesis;Direct protein sequencing;Lyase;Pyridoxal phosphate;Reference proteome;Transferase
+P0AED7	dapE msgB b2472 JW2456	Amino-acid biosynthesis;Cobalt;Diaminopimelate biosynthesis;Hydrolase;Lysine biosynthesis;Metal-binding;Reference proteome;Zinc
+P0AEZ1	metF b3941 JW3913	3D-structure;Amino-acid biosynthesis;FAD;Flavoprotein;Methionine biosynthesis;NAD;Oxidoreductase;Reference proteome
+P0AF12	mtnN mtn pfs yadA b0159 JW0155	3D-structure;Amino-acid biosynthesis;Hydrolase;Methionine biosynthesis;Reference proteome
+P0AF93	ridA yjgF b4243 JW5755	3D-structure;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Cytoplasm;Detoxification;Direct protein sequencing;Hydrolase;Isoleucine biosynthesis;Reference proteome
+P0AGB0	serB b4388 JW4351	Amino-acid biosynthesis;Hydrolase;Magnesium;Metal-binding;Reference proteome;Serine biosynthesis
+P12008	aroC b2329 JW2326	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;FAD;Flavoprotein;FMN;Lyase;NADP;Reference proteome
+P13009	metH b4019 JW3979	3D-structure;Amino-acid biosynthesis;Cobalamin;Cobalt;Direct protein sequencing;Metal-binding;Methionine biosynthesis;Methyltransferase;Reference proteome;Repeat;S-adenosyl-L-methionine;Transferase;Zinc
+P15770	aroE b3281 JW3242	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;NADP;Oxidoreductase;Reference proteome
+P16703	cysM b2421 JW2414	3D-structure;Amino-acid biosynthesis;Cysteine biosynthesis;Pyridoxal phosphate;Reference proteome;Transferase
+P17846	cysI b2763 JW2733	3D-structure;4Fe-4S;Amino-acid biosynthesis;Cysteine biosynthesis;Direct protein sequencing;Heme;Iron;Iron-sulfur;Metal-binding;NADP;Oxidoreductase;Reference proteome
+P18335	argD dapC dtu b3359 JW3322	Amino-acid biosynthesis;Aminotransferase;Arginine biosynthesis;Cytoplasm;Direct protein sequencing;Lysine biosynthesis;Pyridoxal phosphate;Reference proteome;Transferase
+P22106	asnB b0674 JW0660	3D-structure;Amino-acid biosynthesis;Asparagine biosynthesis;ATP-binding;Direct protein sequencing;Glutamine amidotransferase;Ligase;Nucleotide-binding;Reference proteome
+P23256	malY b1622 JW1614	3D-structure;Amino-acid biosynthesis;Lyase;Methionine biosynthesis;Pyridoxal phosphate;Reference proteome;Repressor;Transcription;Transcription regulation
+P23721	serC pdxC pdxF b0907 JW0890	3D-structure;Amino-acid biosynthesis;Aminotransferase;Cytoplasm;Direct protein sequencing;Pyridoxal phosphate;Pyridoxine biosynthesis;Reference proteome;Serine biosynthesis;Transferase
+P23908	argE b3957 JW3929	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;Cobalt;Cytoplasm;Hydrolase;Metal-binding;Reference proteome;Zinc
+P24186	folD ads b0529 JW0518	3D-structure;Amino-acid biosynthesis;Direct protein sequencing;Histidine biosynthesis;Hydrolase;Methionine biosynthesis;Multifunctional enzyme;NADP;One-carbon metabolism;Oxidoreductase;Purine biosynthesis;Reference proteome
+P25665	metE b3829 JW3805	Amino-acid biosynthesis;Direct protein sequencing;Metal-binding;Methionine biosynthesis;Methyltransferase;Reference proteome;Repeat;Transferase;Zinc
+P30125	leuB b0073 JW5807	3D-structure;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Cytoplasm;Direct protein sequencing;Leucine biosynthesis;Magnesium;Manganese;Metal-binding;NAD;Oxidoreductase;Reference proteome
+P38038	cysJ b2764 JW2734	3D-structure;Amino-acid biosynthesis;Cysteine biosynthesis;Direct protein sequencing;Electron transport;FAD;Flavoprotein;FMN;NADP;Oxidoreductase;Reference proteome;Transport
+P60595	hisH b2023 JW2005	Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;Glutamine amidotransferase;Histidine biosynthesis;Hydrolase;Lyase;Reference proteome
+P60664	hisF b2025 JW2007	Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;Histidine biosynthesis;Lyase;Reference proteome
+P77434	alaC yfdZ b2379 JW2376	Amino-acid biosynthesis;Aminotransferase;Cytoplasm;Pyridoxal phosphate;Reference proteome;Transferase
+P00547	thrB b0003 JW0002	Amino-acid biosynthesis;ATP-binding;Cytoplasm;Kinase;Nucleotide-binding;Reference proteome;Threonine biosynthesis;Transferase
+P00887	aroH b1704 JW1694	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cytoplasm;Reference proteome;Transferase
+P00888	aroF b2601 JW2582	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cytoplasm;Direct protein sequencing;Reference proteome;Transferase
+P00895	trpE b1264 JW1256	Allosteric enzyme;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;Lyase;Magnesium;Metal-binding;Reference proteome;Tryptophan biosynthesis
+P00909	trpC trpF b1262 JW1254	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Decarboxylase;Direct protein sequencing;Isomerase;Lyase;Multifunctional enzyme;Reference proteome;Tryptophan biosynthesis
+P00934	thrC b0004 JW0003	3D-structure;Amino-acid biosynthesis;Direct protein sequencing;Lyase;Pyridoxal phosphate;Reference proteome;Threonine biosynthesis
+P06960	argF b0273 JW0266	Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;Direct protein sequencing;Metal-binding;Reference proteome;Transferase;Zinc
+P06986	hisC b2021 JW2003	3D-structure;Amino-acid biosynthesis;Aminotransferase;Histidine biosynthesis;Pyridoxal phosphate;Reference proteome;Transferase
+P06987	hisB b2022 JW2004	Amino-acid biosynthesis;Cytoplasm;Histidine biosynthesis;Hydrolase;Lyase;Magnesium;Metal-binding;Multifunctional enzyme;Reference proteome;Zinc
+P06989	hisI hisIE b2026 JW2008	Amino-acid biosynthesis;ATP-binding;Cytoplasm;Histidine biosynthesis;Hydrolase;Multifunctional enzyme;Nucleotide-binding;Reference proteome
+P07023	tyrA b2600 JW2581	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Cytoplasm;Isomerase;Multifunctional enzyme;NAD;Oxidoreductase;Reference proteome;Tyrosine biosynthesis
+P08142	ilvB b3671 JW3646	3D-structure;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;FAD;Flavoprotein;Magnesium;Metal-binding;Reference proteome;Thiamine pyrophosphate;Transferase
+P09151	leuA b0074 JW0073	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Cytoplasm;Direct protein sequencing;Leucine biosynthesis;Manganese;Metal-binding;Reference proteome;Transferase
+P0A6A6	leuC b0072 JW0071	4Fe-4S;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Direct protein sequencing;Iron;Iron-sulfur;Leucine biosynthesis;Lyase;Metal-binding;Reference proteome
+P0A6C5	argA b2818 JW2786	Acyltransferase;Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;Reference proteome;Transferase
+P0A877	trpA b1260 JW1252	3D-structure;Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Direct protein sequencing;Lyase;Reference proteome;Tryptophan biosynthesis
+P0A8U6	metJ b3938 JW3909	3D-structure;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;DNA-binding;Methionine biosynthesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9D4	cysE b3607 JW3582	3D-structure;Acyltransferase;Amino-acid biosynthesis;Cysteine biosynthesis;Cytoplasm;Reference proteome;Repeat;Transferase
+P0A9F3	cysB b1275 JW1267	Activator;Amino-acid biosynthesis;Cysteine biosynthesis;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9L8	proC b0386 JW0377	Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;NADP;Oxidoreductase;Proline biosynthesis;Reference proteome
+P0ADF8	ilvN b3670 JW3645	3D-structure;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Reference proteome;Transferase
+P0ADG1	ilvM b3769 JW3742	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Direct protein sequencing;Magnesium;Reference proteome;Thiamine pyrophosphate;Transferase
+P30126	leuD b0071 JW0070	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Direct protein sequencing;Leucine biosynthesis;Lyase;Reference proteome
+P60757	hisG b2019 JW2001	3D-structure;Amino-acid biosynthesis;ATP-binding;Cytoplasm;Glycosyltransferase;Histidine biosynthesis;Magnesium;Metal-binding;Nucleotide-binding;Reference proteome;Transferase
+Q47690	mmuM yagD b0261 JW0253	3D-structure;Amino-acid biosynthesis;Metal-binding;Methionine biosynthesis;Methyltransferase;Reference proteome;S-adenosyl-L-methionine;Transferase;Zinc
+P05827	ilvY b3773 JW3746	Activator;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9F9	metR b3828 JW3804	3D-structure;Activator;Amino-acid biosynthesis;Cytoplasm;DNA-binding;Methionine biosynthesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P0DP89	ilvG b4488 b3767	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;FAD;Flavoprotein;Reference proteome
+P10371	hisA b2024 JW2006	Amino-acid biosynthesis;Cytoplasm;Histidine biosynthesis;Isomerase;Reference proteome
+P11446	argC b3958 JW3930	Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;NADP;Oxidoreductase;Reference proteome
+P03061	ivbL b3672 JW3647	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Leader peptide;Reference proteome
+P0AD79	leuL leuLP b0075 JW0074	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Leader peptide;Leucine biosynthesis;Reference proteome
+P0AD86	thrL b0001 JW4367	Amino-acid biosynthesis;Leader peptide;Reference proteome;Threonine biosynthesis
+P0AD92	trpL trpEE b1265 JW1257	Amino-acid biosynthesis;Aromatic amino acid biosynthesis;Leader peptide;Reference proteome;Tryptophan biosynthesis
+P11447	argH b3960 JW3932	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;Lyase;Reference proteome
+P60995	hisL b2018 JW2000	Amino-acid biosynthesis;Histidine biosynthesis;Leader peptide;Reference proteome
+P62522	ilvL b3766 JW3739	Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Leader peptide;Reference proteome

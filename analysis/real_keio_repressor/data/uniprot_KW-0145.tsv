@@ -1,0 +1,23 @@
+Entry	Gene Names	Keywords
+P02925	rbsB prlB rbsP b3751 JW3730	3D-structure;Chemotaxis;Direct protein sequencing;Periplasm;Reference proteome;Signal;Sugar transport;Transport
+P02942	tsr cheD b4355 JW4318	3D-structure;Cell inner membrane;Cell membrane;Chemotaxis;Direct protein sequencing;Membrane;Methylation;Reference proteome;Transducer;Transmembrane;Transmembrane helix
+P05704	trg b1421 JW1417	Cell inner membrane;Cell membrane;Chemotaxis;Membrane;Methylation;Reference proteome;Transducer;Transmembrane;Transmembrane helix
+P06974	fliM cheC2 fla AII fla QII b1945 JW1929	3D-structure;Bacterial flagellum;Cell inner membrane;Cell membrane;Chemotaxis;Flagellar rotation;Membrane;Reference proteome
+P07017	tar cheM b1886 JW1875	3D-structure;Cell inner membrane;Cell membrane;Chemotaxis;Membrane;Methylation;Reference proteome;Transducer;Transmembrane;Transmembrane helix
+P07330	cheB b1883 JW1872	Chemotaxis;Cytoplasm;Hydrolase;Phosphoprotein;Reference proteome
+P07363	cheA b1888 JW1877	3D-structure;Alternative initiation;ATP-binding;Chemotaxis;Cytoplasm;Kinase;Nucleotide-binding;Phosphoprotein;Reference proteome;Transferase;Two-component regulatory system
+P09348	motA flaJ b1890 JW1879	Cell inner membrane;Cell membrane;Chemotaxis;Flagellar rotation;Hydrogen ion transport;Ion transport;Membrane;Reference proteome;Transmembrane;Transmembrane helix;Transport
+P0A964	cheW b1887 JW1876	3D-structure;Chemotaxis;Cytoplasm;Reference proteome
+P0A9H9	cheZ b1881 JW1870	3D-structure;Chemotaxis;Cytoplasm;Flagellar rotation;Hydrolase;Protein phosphatase;Reference proteome
+P0ABZ1	fliG fla AII.2 fla BII b1939 JW1923	Bacterial flagellum;Cell inner membrane;Cell membrane;Chemotaxis;Flagellar rotation;Membrane;Reference proteome
+P0AE67	cheY b1882 JW1871	3D-structure;Acetylation;Chemotaxis;Cytoplasm;Direct protein sequencing;Flagellar rotation;Magnesium;Metal-binding;Phosphoprotein;Reference proteome;Two-component regulatory system
+P0AEE5	mglB b2150 JW2137	3D-structure;Calcium;Chemotaxis;Direct protein sequencing;Metal-binding;Periplasm;Reference proteome;Signal;Sugar transport;Transport
+P0AF06	motB b1889 JW1878	3D-structure;Cell inner membrane;Cell membrane;Chemotaxis;Flagellar rotation;Membrane;Reference proteome;Signal-anchor;Transmembrane;Transmembrane helix
+P23847	dppA b3544 JW3513	3D-structure;Chemotaxis;Direct protein sequencing;Disulfide bond;Peptide transport;Periplasm;Protein transport;Reference proteome;Signal;Transport
+P07018	tap b1885 JW1874	Cell inner membrane;Cell membrane;Chemotaxis;Membrane;Methylation;Reference proteome;Transducer;Transmembrane;Transmembrane helix
+P07364	cheR cheX b1884 JW1873	Chemotaxis;Methyltransferase;Reference proteome;S-adenosyl-L-methionine;Transferase
+P50466	aer air yqjJ b3072 JW3043	3D-structure;Cell inner membrane;Cell membrane;Chemotaxis;FAD;Flavoprotein;Membrane;Methylation;Reference proteome;Transducer;Transmembrane;Transmembrane helix
+P0ABX8	fliL cheC1 fla AI fla QI b1944 JW1928	Cell inner membrane;Cell membrane;Chemotaxis;Flagellar rotation;Membrane;Reference proteome;Transmembrane;Transmembrane helix
+P15070	fliN flaN motD b1946 JW1930	Bacterial flagellum;Cell inner membrane;Cell membrane;Chemotaxis;Flagellar rotation;Membrane;Reference proteome
+P22586	fliO flaP flbD b1947 JW5316	Bacterial flagellum;Cell membrane;Chemotaxis;Flagellar rotation;Membrane;Reference proteome;Transmembrane;Transmembrane helix
+P52613	fliJ flaO flaS b1942 JW1926	Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cell membrane;Chemotaxis;Membrane;Protein transport;Reference proteome;Transport

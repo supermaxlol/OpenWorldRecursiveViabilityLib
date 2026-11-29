@@ -1,0 +1,18 @@
+Entry	Gene Names	Keywords
+P0A8S9	flhD flbB b1892 JW1881	3D-structure;Activator;Bacterial flagellum biogenesis;Cytoplasm;Disulfide bond;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ABY7	flhC flaI b1891 JW1880	3D-structure;Activator;Bacterial flagellum biogenesis;Cytoplasm;DNA-binding;Metal-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Zinc
+P52612	fliI fla AIII flaC b1941 JW1925	ATP synthesis;ATP-binding;Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cytoplasm;Hydrogen ion transport;Ion transport;Nucleotide-binding;Protein transport;Reference proteome;Translocase;Transport
+P0AC05	fliP flaR b1948 JW1932	Bacterial flagellum;Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cell inner membrane;Cell membrane;Membrane;Protein transport;Reference proteome;Signal;Transmembrane;Transmembrane helix;Transport
+P0AEM4	flgM b1071 JW1058	Bacterial flagellum biogenesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P31068	fliH fla AII.3 fla BIII b1940 JW1924	Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cytoplasm;Protein transport;Reference proteome;Transport
+P52613	fliJ flaO flaS b1942 JW1926	Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cell membrane;Chemotaxis;Membrane;Protein transport;Reference proteome;Transport
+P52614	fliK flaE flaR b1943 JW1927	Bacterial flagellum biogenesis;Reference proteome
+P75942	flgJ fla FX flaZ b1081 JW1068	Bacterial flagellum biogenesis;Cell wall biogenesis/degradation;Glycosidase;Hydrolase;Periplasm;Reference proteome
+P76298	flhA b1879 JW1868	Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cell inner membrane;Cell membrane;Membrane;Protein transport;Reference proteome;Transmembrane;Transmembrane helix;Transport
+P76299	flhB yecQ b1880 JW1869	Bacterial flagellum biogenesis;Bacterial flagellum protein export;Cell inner membrane;Cell membrane;Membrane;Protein transport;Reference proteome;Transmembrane;Transmembrane helix;Transport
+P0ABY2	fliT b1926 JW1911	Bacterial flagellum biogenesis;Chaperone;Cytoplasm;Reference proteome;Repressor;Transcription;Transcription regulation
+P26608	fliS b1925 JW1910	Bacterial flagellum biogenesis;Chaperone;Cytoplasm;Reference proteome
+P43533	flgN b1070 JW1057	Bacterial flagellum biogenesis;Cytoplasm;Reference proteome
+P75933	flgA b1072 JW1059	Bacterial flagellum biogenesis;Periplasm;Reference proteome;Signal
+P75936	flgD fla FIV flaV b1075 JW1062	Bacterial flagellum biogenesis;Reference proteome
+P76297	flhE b1878 JW1867	Bacterial flagellum biogenesis;Reference proteome;Signal

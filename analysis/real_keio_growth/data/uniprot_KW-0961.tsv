@@ -1,0 +1,68 @@
+Entry	Gene Names	Keywords
+P02918	mrcA ponA b3396 JW3359	Antibiotic resistance;Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Glycosyltransferase;Hydrolase;Membrane;Multifunctional enzyme;Peptidoglycan synthesis;Protease;Reference proteome;Signal-anchor;Transferase;Transmembrane;Transmembrane helix
+P02919	mrcB pbpF ponB b0149 JW0145	3D-structure;Alternative initiation;Antibiotic resistance;Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Glycosyltransferase;Hydrolase;Membrane;Multifunctional enzyme;Peptidoglycan synthesis;Protease;Reference proteome;Signal-anchor;Transferase;Transmembrane;Transmembrane helix
+P07862	ddlB ddl b0092 JW0090	3D-structure;ATP-binding;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Direct protein sequencing;Ligase;Magnesium;Manganese;Metal-binding;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome
+P08373	murB yijB b3972 JW3940	3D-structure;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;FAD;Flavoprotein;NADP;Oxidoreductase;Peptidoglycan synthesis;Reference proteome
+P08506	dacC b0839 JW0823	3D-structure;Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Hydrolase;Membrane;Peptidoglycan synthesis;Protease;Reference proteome;Signal
+P0A6B4	alr b4053 JW4013	3D-structure;Cell shape;Cell wall biogenesis/degradation;Isomerase;Peptidoglycan synthesis;Pyridoxal phosphate;Reference proteome
+P0A6W3	mraY murX b0087 JW0085	3D-structure;Cell cycle;Cell division;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Magnesium;Membrane;Metal-binding;Peptidoglycan synthesis;Reference proteome;Transferase;Transmembrane;Transmembrane helix
+P0A749	murA murZ b3189 JW3156	3D-structure;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Direct protein sequencing;Peptidoglycan synthesis;Pyruvate;Reference proteome;Transferase
+P0A935	mltA mlt ygdM b2813 JW2784	3D-structure;Cell outer membrane;Cell wall biogenesis/degradation;Direct protein sequencing;Lipoprotein;Lyase;Membrane;Palmitate;Reference proteome;Signal
+P0AA99	dpaA ldtF yafK b0224 JW0214	3D-structure;Carboxypeptidase;Cell wall biogenesis/degradation;Hydrolase;Protease;Reference proteome;Signal
+P0AAX8	ybiS b0819 JW0803	Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Glycosyltransferase;Hydrolase;Peptidoglycan synthesis;Periplasm;Reference proteome;Signal;Transferase
+P0AB06	mepK ycbK b0926 JW0909	Cell wall biogenesis/degradation;Hydrolase;Metal-binding;Metalloprotease;Protease;Reference proteome;Signal;Zinc
+P0ABG4	ftsW b0089 JW0087	Cell cycle;Cell division;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Membrane;Peptidoglycan synthesis;Reference proteome;Transferase;Transmembrane;Transmembrane helix
+P0ABG7	mrdB rodA b0634 JW0629	3D-structure;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Membrane;Peptidoglycan synthesis;Reference proteome;Transferase;Transmembrane;Transmembrane helix
+P0ACC7	glmU yieA b3730 JW3708	3D-structure;Acyltransferase;Cell shape;Cell wall biogenesis/degradation;Cobalt;Cytoplasm;Magnesium;Metal-binding;Multifunctional enzyme;Nucleotidyltransferase;Peptidoglycan synthesis;Reference proteome;Repeat;Transferase
+P0ACV6	mpaA ycjI b1326 JW1319	Carboxypeptidase;Cell wall biogenesis/degradation;Cytoplasm;Hydrolase;Metal-binding;Metalloprotease;Protease;Reference proteome;Zinc
+P0AD65	mrdA pbpA b0635 JW0630	3D-structure;Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Hydrolase;Membrane;Peptidoglycan synthesis;Protease;Reference proteome;Transmembrane;Transmembrane helix
+P0AD68	ftsI pbpB b0084 JW0082	3D-structure;Carboxypeptidase;Cell cycle;Cell division;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Hydrolase;Membrane;Peptidoglycan synthesis;Protease;Reference proteome;Septation;Transmembrane;Transmembrane helix
+P0AD70	ampH yaiH b0376 JW5052	Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Hydrolase;Membrane;Protease;Reference proteome;Signal
+P0AE16	ampG b0433 JW0423	3D-structure;Cell inner membrane;Cell membrane;Cell wall biogenesis/degradation;Membrane;Reference proteome;Symport;Transmembrane;Transmembrane helix;Transport
+P0AEB2	dacA pfv b0632 JW0627	3D-structure;Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Hydrolase;Membrane;Peptidoglycan synthesis;Protease;Reference proteome;Signal
+P0AF16	murJ mviN yceN b1069 JW1056	3D-structure;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Membrane;Peptidoglycan synthesis;Reference proteome;Transmembrane;Transmembrane helix;Transport
+P0AFS9	mepM yebA b1856 JW5304	Cell inner membrane;Cell membrane;Cell wall biogenesis/degradation;Hydrolase;Membrane;Metal-binding;Metalloprotease;Protease;Reference proteome;Transmembrane;Transmembrane helix;Zinc
+P0AFV4	mepS spr yeiV b2175 JW2163	3D-structure;Cell outer membrane;Cell wall biogenesis/degradation;Hydrolase;Lipoprotein;Membrane;Palmitate;Protease;Reference proteome;Signal;Thiol protease
+P0AGC3	slt sltY b4392 JW4355	3D-structure;Cell wall biogenesis/degradation;Direct protein sequencing;Disulfide bond;Lyase;Periplasm;Reference proteome;Signal
+P11880	murF mra b0086 JW0084	3D-structure;ATP-binding;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Direct protein sequencing;Ligase;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome
+P14900	murD b0088 JW0086	3D-structure;ATP-binding;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Direct protein sequencing;Ligase;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome
+P17443	murG b0090 JW0088	3D-structure;Cell cycle;Cell division;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Glycosyltransferase;Membrane;Peptidoglycan synthesis;Reference proteome;Transferase
+P17952	murC b0091 JW0089	3D-structure;ATP-binding;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Direct protein sequencing;Ligase;Magnesium;Metal-binding;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome
+P22188	murE b0085 JW0083	3D-structure;ATP-binding;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Direct protein sequencing;Ligase;Magnesium;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome
+P22525	ycbB b0925 JW0908	3D-structure;Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Hydrolase;Membrane;Peptidoglycan synthesis;Reference proteome;Transferase;Transmembrane;Transmembrane helix
+P22634	murI dga glr yijA b3967 JW5550	3D-structure;Cell shape;Cell wall biogenesis/degradation;Isomerase;Peptidoglycan synthesis;Reference proteome
+P24228	dacB b3182 JW3149	3D-structure;Antibiotic resistance;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Hydrolase;Peptidoglycan synthesis;Periplasm;Reference proteome;Signal
+P28306	mltG yceG b1097 JW1083	3D-structure;Cell inner membrane;Cell membrane;Cell wall biogenesis/degradation;Lyase;Membrane;Reference proteome;Transmembrane;Transmembrane helix
+P33013	dacD phsE yeeC b2010 JW5329	3D-structure;Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Hydrolase;Membrane;Peptidoglycan synthesis;Protease;Reference proteome;Signal
+P33644	pgeF yfiH b2593 JW2575	3D-structure;Cell wall biogenesis/degradation;Copper;Cytoplasm;Hydrolase;Metal-binding;Oxidoreductase;Reference proteome;Transferase;Zinc
+P36548	amiA yfeE b2435 JW2428	3D-structure;Cell wall biogenesis/degradation;Hydrolase;Periplasm;Reference proteome;Signal
+P37773	mpl yjfG b4233 JW4192	ATP-binding;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Ligase;Magnesium;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome;Secreted
+P39176	erfK yeeG yzzT b1990 JW1968	Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Glycosyltransferase;Hydrolase;Peptidoglycan synthesis;Periplasm;Reference proteome;Signal;Transferase
+P41052	mltB b2701 JW2671	3D-structure;Cell outer membrane;Cell wall biogenesis/degradation;Lipoprotein;Lyase;Membrane;Palmitate;Reference proteome;Signal
+P46022	mtgA mgt yrbM b3208 JW3175	Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Membrane;Peptidoglycan synthesis;Reference proteome;Transferase;Transmembrane;Transmembrane helix
+P60472	ispU rth uppS yaeS b0174 JW0169	3D-structure;Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Magnesium;Metal-binding;Peptidoglycan synthesis;Reference proteome;Transferase
+P63883	amiC ygdN b2817 JW5449	3D-structure;Cell wall biogenesis/degradation;Hydrolase;Periplasm;Reference proteome;Signal
+P75820	amiD ybjR b0867 JW0851	3D-structure;Cell outer membrane;Cell wall biogenesis/degradation;Hydrolase;Lipoprotein;Membrane;Metal-binding;Palmitate;Reference proteome;Signal;Zinc
+P75949	nagZ ycfO b1107 JW1093	Cell cycle;Cell division;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Glycosidase;Hydrolase;Peptidoglycan synthesis;Reference proteome
+P76008	ldcA ycgQ b1192 JW1181	3D-structure;Carboxypeptidase;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Hydrolase;Peptidoglycan synthesis;Protease;Reference proteome;Serine protease
+P76193	ynhG b1678 JW1668	Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Hydrolase;Peptidoglycan synthesis;Periplasm;Reference proteome;Signal;Transferase
+P76577	pbpC yfgN b2519 JW2503	Carboxypeptidase;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Hydrolase;Membrane;Multifunctional enzyme;Peptidoglycan synthesis;Protease;Reference proteome;Signal-anchor;Transferase;Transmembrane;Transmembrane helix
+P0A6J8	ddlA b0381 JW0372	ATP-binding;Cell shape;Cell wall biogenesis/degradation;Cytoplasm;Ligase;Magnesium;Manganese;Metal-binding;Nucleotide-binding;Peptidoglycan synthesis;Reference proteome
+P0AB01	elyC ycbC b0920 JW0903	Cell inner membrane;Cell membrane;Cell wall biogenesis/degradation;Membrane;Reference proteome;Transmembrane;Transmembrane helix
+P0AEZ7	mltD dniR yafG b0211 JW5018	3D-structure;Cell membrane;Cell wall biogenesis/degradation;Lipoprotein;Lyase;Membrane;Palmitate;Reference proteome;Repeat;Signal
+P0AFI5	pbpG yohB b2134 JW5355	Cell shape;Cell wall biogenesis/degradation;Direct protein sequencing;Hydrolase;Peptidoglycan synthesis;Periplasm;Reference proteome;Signal
+P0AFY2	sanA yeiF b2144 JW2132	Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Membrane;Peptidoglycan synthesis;Reference proteome;Transmembrane;Transmembrane helix
+P0AGC5	mltF yfhD b2558 JW2542	Cell outer membrane;Cell wall biogenesis/degradation;Lyase;Membrane;Reference proteome;Signal
+P0C066	mltC yggZ b2963 JW5481	3D-structure;Cell outer membrane;Cell wall biogenesis/degradation;Lipoprotein;Lyase;Membrane;Palmitate;Reference proteome;Signal
+P0C960	emtA mltE sltZ ycgP b1193 JW5821	3D-structure;Cell outer membrane;Cell wall biogenesis/degradation;Lipoprotein;Lyase;Membrane;Palmitate;Reference proteome;Signal
+P10100	rlpA b0633 JW0628	Cell membrane;Cell wall biogenesis/degradation;Lipoprotein;Lyase;Membrane;Palmitate;Reference proteome;Signal
+P13016	ampD b0110 JW0106	Cell wall biogenesis/degradation;Cytoplasm;Hydrolase;Metal-binding;Reference proteome;Zinc
+P26365	amiB yjeD b4169 JW4127	Cell wall biogenesis/degradation;Hydrolase;Periplasm;Reference proteome;Signal
+P51981	ycjG ycjH b1325 JW1318	3D-structure;Cell wall biogenesis/degradation;Isomerase;Magnesium;Metal-binding;Reference proteome
+P60932	uppP bacA upk b3057 JW3029	3D-structure;Antibiotic resistance;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Hydrolase;Membrane;Peptidoglycan synthesis;Reference proteome;Transmembrane;Transmembrane helix
+P64426	digH yddW b1491 JW1486	Cell outer membrane;Cell wall biogenesis/degradation;Glycosidase;Hydrolase;Lipoprotein;Membrane;Palmitate;Reference proteome;Signal
+P75954	ycfS b1113 JW5820	Cell shape;Cell wall biogenesis/degradation;Glycosyltransferase;Hydrolase;Peptidoglycan synthesis;Periplasm;Reference proteome;Signal;Transferase
+P76190	mepH ydhO b1655 JW5270	Cell wall biogenesis/degradation;Hydrolase;Protease;Reference proteome;Signal;Thiol protease
+P77790	ddpX vanX yddT b1488 JW1483	Cell wall biogenesis/degradation;Cytoplasm;Dipeptidase;Hydrolase;Metal-binding;Metalloprotease;Protease;Reference proteome;Zinc
+P75806	ybjG b0841 JW5112	Antibiotic resistance;Cell inner membrane;Cell membrane;Cell shape;Cell wall biogenesis/degradation;Hydrolase;Membrane;Peptidoglycan synthesis;Reference proteome;Transmembrane;Transmembrane helix
+P75942	flgJ fla FX flaZ b1081 JW1068	Bacterial flagellum biogenesis;Cell wall biogenesis/degradation;Glycosidase;Hydrolase;Periplasm;Reference proteome

@@ -1,0 +1,351 @@
+Entry	Gene Names	Keywords
+P00579	rpoD alt b3067 JW3039	3D-structure;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Sigma factor;Transcription;Transcription regulation
+P03004	dnaA b3702 JW3679	3D-structure;Acetylation;ATP-binding;Cell inner membrane;Cell membrane;Cytoplasm;DNA replication;DNA-binding;Hydrolase;Lipid-binding;Membrane;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P03023	lacI b0345 JW0336	3D-structure;Direct protein sequencing;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P06134	ada b2213 JW2201	3D-structure;Activator;Direct protein sequencing;DNA damage;DNA repair;DNA-binding;Metal-binding;Methyltransferase;Multifunctional enzyme;Reference proteome;Transcription;Transcription regulation;Transferase;Zinc
+P06709	birA bioR dhbB b3973 JW3941	3D-structure;ATP-binding;Biotin;DNA-binding;Ligase;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P06993	malT malA b3418 JW3381	3D-structure;Activator;ATP-binding;Carbohydrate metabolism;DNA-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation
+P07026	sdiA b1916 JW1901	3D-structure;Activator;Cell cycle;Cell division;Disulfide bond;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P07604	tyrR b1323 JW1316	3D-structure;Activator;Aromatic hydrocarbons catabolism;ATP-binding;Cytoplasm;Direct protein sequencing;DNA-binding;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P09377	rhaS rhaC2 b3905 JW3876	Activator;Cytoplasm;DNA-binding;Reference proteome;Repeat;Rhamnose metabolism;Transcription;Transcription regulation
+P09546	putA poaA b1014 JW0999	3D-structure;Cell membrane;Direct protein sequencing;DNA-binding;FAD;Flavoprotein;Membrane;Multifunctional enzyme;NAD;Oxidoreductase;Proline metabolism;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A6D0	argR xerA b3237 JW3206	3D-structure;Amino-acid biosynthesis;Arginine biosynthesis;Cytoplasm;DNA recombination;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A6R3	fis b3261 JW3229	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A6X7	ihfA hid himA b1712 JW1702	3D-structure;Conjugation;Cytoplasm;Direct protein sequencing;DNA recombination;DNA replication;DNA-binding;Reference proteome;Transcription;Transcription regulation;Translation regulation
+P0A6Y1	ihfB himD hip b0912 JW0895	3D-structure;Conjugation;Cytoplasm;Direct protein sequencing;DNA recombination;DNA replication;DNA-binding;Reference proteome;Transcription;Transcription regulation;Translation regulation
+P0A6Z6	nikR yhhG b3481 JW3446	3D-structure;Direct protein sequencing;DNA-binding;Metal-binding;Nickel;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A7C2	lexA exrA spr tsl umuA b4043 JW4003	3D-structure;Autocatalytic cleavage;DNA damage;DNA repair;DNA replication;DNA-binding;Hydrolase;Reference proteome;Repressor;SOS response;Transcription;Transcription regulation
+P0A7R5	rpsJ nusE b3321 JW3283	3D-structure;Direct protein sequencing;Reference proteome;Ribonucleoprotein;Ribosomal protein;Ribosome biogenesis;RNA-binding;Transcription;Transcription antitermination;Transcription regulation
+P0A7V8	rpsD ramA b3296 JW3258	3D-structure;Antibiotic resistance;Direct protein sequencing;Reference proteome;Repressor;Ribonucleoprotein;Ribosomal protein;Ribosome biogenesis;RNA-binding;rRNA-binding;Transcription;Transcription antitermination;Transcription regulation;Transcription termination;Translation regulation
+P0A8I1	yqgF b2949 JW2916	3D-structure;ATP-binding;Cytoplasm;DNA-binding;Endonuclease;Exonuclease;Hydrolase;Nuclease;Nucleotide-binding;Reference proteome;Ribosome biogenesis;RNA-binding;Transcription;Transcription regulation
+P0A8S1	argP iciA b2916 JW2883	Activator;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A8S9	flhD flbB b1892 JW1881	3D-structure;Activator;Bacterial flagellum biogenesis;Cytoplasm;Disulfide bond;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A8V6	fadR oleR thdB b1187 JW1176	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Fatty acid metabolism;Lipid metabolism;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A8W0	nanR yhcK b3226 JW3195	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A972	cspE gicA msmC b0623 JW0618	Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9A9	fur b0683 JW0669	3D-structure;Cytoplasm;Direct protein sequencing;DNA-binding;Iron;Metal-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Zinc
+P0A9E0	araC b0064 JW0063	3D-structure;Activator;Arabinose catabolism;Carbohydrate metabolism;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9E5	fnr nirR b1334 JW1328	4Fe-4S;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Iron;Iron-sulfur;Metal-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9G4	cueR copR ybbI b0487 JW0476	3D-structure;Activator;Copper;Cytoplasm;DNA-binding;Metal-binding;Reference proteome;Transcription;Transcription regulation
+P0A9G8	modE modR b0761 JW0744	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Metal-binding;Molybdenum;Reference proteome;Repeat;Repressor;Transcription;Transcription regulation;Transport
+P0A9Q1	arcA cpxC dye fexA msp seg sfrA b4401 JW4364	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P0A9X9	cspA cspS b3556 JW3525	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Stress response;Transcription;Transcription regulation
+P0A9Y6	cspC msmB b1823 JW1812	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9Z1	glnB b2553 JW2537	3D-structure;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation
+P0AA16	ompR kmt ompB b3405 JW3368	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Phosphoprotein;Reference proteome;Repressor;Stress response;Transcription;Transcription regulation;Two-component regulatory system
+P0AA89	dosC dgcO yddV b1490 JW5241	3D-structure;GTP-binding;Heme;Iron;Magnesium;Metal-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation;Transferase
+P0AAP3	frmR yaiN b0357 JW0348	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ABY7	flhC flaI b1891 JW1880	3D-structure;Activator;Bacterial flagellum biogenesis;Cytoplasm;DNA-binding;Metal-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Zinc
+P0ACE3	hha b0460 JW0449	3D-structure;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACF8	hns bglY cur drdX h-ns hnsA msyA osmZ pilG topS b1237 JW1225	3D-structure;Coiled coil;Cytoplasm;Direct protein sequencing;DNA-binding;Hydroxylation;Reference proteome;Repressor;RNA-binding;Stress response;Transcription;Transcription regulation;Translation regulation
+P0ACG1	stpA hnsB b2669 JW2644	3D-structure;Chaperone;Cytoplasm;DNA-binding;Reference proteome;RNA-binding;Transcription;Transcription regulation
+P0ACJ0	lrp alsB ihb livR oppI b0889 JW0872	3D-structure;Activator;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACJ8	crp cap csm b3357 JW5702	3D-structure;Acetylation;Activator;cAMP;cAMP-binding;Direct protein sequencing;DNA-binding;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACN4	allR glxA3 ybbU b0506 JW0494	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACN7	cytR b3934 JW3905	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACP7	purR b1658 JW1650	3D-structure;Direct protein sequencing;DNA-binding;Purine biosynthesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACQ4	oxyR momR mor b3961 JW3933	3D-structure;Activator;Direct protein sequencing;Disulfide bond;DNA-binding;Glutathionylation;Oxidation;Reference proteome;Repressor;S-nitrosylation;Stress response;Transcription;Transcription regulation
+P0ACR9	mprA emrR b2684 JW2659	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACS9	acrR ybaH b0464 JW0453	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACZ4	evgA b2369 JW2366	3D-structure;Activator;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0ADG4	suhB ssyA b2533 JW2517	3D-structure;Chaperone;Cytoplasm;Hydrolase;Magnesium;Metal-binding;Reference proteome;Ribosome biogenesis;RNA-binding;Transcription;Transcription antitermination;Transcription regulation
+P0AE70	mazF chpA chpAK b2782 JW2753	3D-structure;ADP-ribosylation;Antiviral defense;DNA-binding;Endonuclease;Hydrolase;Nuclease;Quorum sensing;Reference proteome;Repressor;RNA-binding;Stress response;Toxin-antitoxin system;Transcription;Transcription regulation;Translation regulation
+P0AE72	mazE chpAI chpR b2783 JW2754	3D-structure;DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P0AE88	cpxR yiiA b3912 JW3883	3D-structure;Activator;Cell adhesion;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Stress response;Transcription;Transcription regulation;Two-component regulatory system
+P0AEC3	arcB b3210 JW5536	3D-structure;ATP-binding;Cell inner membrane;Cell membrane;Kinase;Membrane;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Transferase;Transmembrane;Transmembrane helix;Two-component regulatory system
+P0AEC5	barA b2786 JW2757	ATP-binding;Cell inner membrane;Cell membrane;Kinase;Membrane;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Transferase;Transmembrane;Transmembrane helix;Two-component regulatory system
+P0AEL8	fimZ ybcA b0535 JW5073	Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation
+P0AEM6	fliA flaD rpoF b1922 JW1907	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Sigma factor;Transcription;Transcription regulation
+P0AF28	narL frdR b1221 JW1212	3D-structure;Activator;ATP-binding;DNA-binding;Nitrate assimilation;Nucleotide-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P0AF61	ghoS arT yjdK b4128 JW4089	3D-structure;Endonuclease;Hydrolase;Nuclease;Reference proteome;Toxin-antitoxin system;Transcription;Transcription regulation
+P0AFB8	glnG glnT ntrC b3868 JW3839	Activator;ATP-binding;Cytoplasm;DNA-binding;Nitrogen fixation;Nucleotide-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P0AFF6	nusA b3169 JW3138	3D-structure;Cytoplasm;Direct protein sequencing;Host-virus interaction;Reference proteome;Repeat;Ribosome biogenesis;RNA-binding;Stress response;Transcription;Transcription antitermination;Transcription regulation;Transcription termination
+P0AFG0	nusG b3982 JW3945	3D-structure;Direct protein sequencing;Reference proteome;Ribosome biogenesis;RNA-binding;Transcription;Transcription antitermination;Transcription regulation;Transcription termination
+P0AFU4	glrR yfhA b2554 JW2538	ATP-binding;Cytoplasm;DNA-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AFW0	rfaH hlyT sfrB b3842 JW3818	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription antitermination;Transcription regulation
+P0AFX7	rseA mclA yfiJ b2572 JW2556	3D-structure;Cell inner membrane;Cell membrane;Coiled coil;Direct protein sequencing;Membrane;Reference proteome;Signal-anchor;Transcription;Transcription regulation;Transmembrane;Transmembrane helix
+P0AFX9	rseB b2571 JW2555	3D-structure;Lipid-binding;Periplasm;Reference proteome;Signal;Transcription;Transcription regulation
+P0AG30	rho nitA psuA rnsC sbaA tsu b3783 JW3756	3D-structure;ATP-binding;Cytoplasm;Direct protein sequencing;Helicase;Hydrolase;Isomerase;Magnesium;Metal-binding;Nucleotide-binding;Reference proteome;RNA-binding;Transcription;Transcription regulation;Transcription termination
+P0AGB3	rpoH fam hin htpR b3461 JW3426	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Sigma factor;Stress response;Transcription;Transcription regulation
+P0AGB6	rpoE sigE b2573 JW2557	3D-structure;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Sigma factor;Stress response;Transcription;Transcription regulation
+P0C077	relE b1563 JW1555	3D-structure;Antibiotic resistance;Endonuclease;Hydrolase;Nuclease;Reference proteome;Repressor;RNA-binding;rRNA-binding;Stress response;Toxin-antitoxin system;Transcription;Transcription regulation
+P0C079	relB b1564 JW1556	3D-structure;DNA-binding;Reference proteome;Repressor;Stress response;Toxin-antitoxin system;Transcription;Transcription regulation
+P0DMC7	rcsB b2217 JW2205	3D-structure;Activator;Capsule biogenesis/degradation;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0DTV7	speFL b4803	3D-structure;Leader peptide;Reference proteome;RNA-binding;rRNA-binding;Transcription;Transcription regulation;Translation regulation
+P13445	rpoS appR katF nur otsX sigS b2741 JW5437	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Sigma factor;Stress response;Transcription;Transcription regulation
+P14375	zraR hydG b4004 JW3968	Activator;ATP-binding;Cytoplasm;Direct protein sequencing;DNA-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Stress response;Transcription;Transcription regulation;Two-component regulatory system
+P15373	prlF sohA b3129 JW3098	Cytoplasm;DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P16528	iclR b4018 JW3978	3D-structure;DNA-binding;Glyoxylate bypass;Reference proteome;Repressor;Transcription;Transcription regulation
+P21514	pdeL yahA b0315 JW0307	3D-structure;c-di-GMP;DNA-binding;Hydrolase;Magnesium;Manganese;Metal-binding;Reference proteome;Transcription;Transcription regulation
+P23256	malY b1622 JW1614	3D-structure;Amino-acid biosynthesis;Lyase;Methionine biosynthesis;Pyridoxal phosphate;Reference proteome;Repressor;Transcription;Transcription regulation
+P23836	phoP b1130 JW1116	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P23873	hipB b1508 JW1501	3D-structure;Direct protein sequencing;DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P23890	cadC b4133 JW4094	3D-structure;Activator;Cell inner membrane;Cell membrane;Disulfide bond;DNA-binding;Membrane;Reference proteome;Transcription;Transcription regulation;Transmembrane;Transmembrane helix
+P27278	nadR nadI b4390 JW5800	3D-structure;ATP-binding;Cell membrane;Cytoplasm;DNA-binding;Kinase;Membrane;Multifunctional enzyme;NAD;Nucleotide-binding;Pyridine nucleotide biosynthesis;Reference proteome;Repressor;Transcription;Transcription regulation;Transferase
+P31460	dgoR yidW b4479 JW5627	3D-structure;DNA-binding;Metal-binding;Reference proteome;Repressor;Transcription;Transcription regulation;Zinc
+P33234	adiY b4116 JW4077	Activator;Cytoplasm;DNA-binding;Reference proteome;Stress response;Transcription;Transcription regulation
+P37013	norR ygaA b2709 JW5843	ATP-binding;DNA-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation
+P37344	pspF ycjB b1303 JW1296	3D-structure;Activator;ATP-binding;Cytoplasm;DNA-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P50456	mlc dgsA b1594 JW1586	3D-structure;Carbohydrate metabolism;Cytoplasm;DNA-binding;Metal-binding;Reference proteome;Transcription;Transcription regulation;Zinc
+P52106	csgD b1040 JW1023	Cell inner membrane;Cell membrane;DNA-binding;Membrane;Reference proteome;Transcription;Transcription regulation
+P60240	rapA hepA yabA b0059 JW0058	3D-structure;Activator;ATP-binding;Direct protein sequencing;DNA-binding;Hydrolase;Nucleotide-binding;Reference proteome;RNA-binding;Transcription;Transcription regulation
+P60723	rplD eryA b3319 JW3281	3D-structure;Antibiotic resistance;Direct protein sequencing;Reference proteome;Repressor;Ribonucleoprotein;Ribosomal protein;RNA-binding;rRNA-binding;Transcription;Transcription regulation;Transcription termination;Translation regulation
+P64467	cnu ydgT b1625 JW1617	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P64512	mgrB yobG b1826 JW1815	Cell inner membrane;Cell membrane;Membrane;Reference proteome;Repressor;Transcription;Transcription regulation;Transmembrane;Transmembrane helix
+P64588	yqjI b3071 JW3042	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P64594	yhaV b3130 JW3099	Endonuclease;Hydrolase;Nuclease;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P67430	nemR ydhM b1649 JW5874	3D-structure;Disulfide bond;DNA-binding;Reference proteome;Repressor;Stress response;Transcription;Transcription regulation
+P69228	baeR b2079 JW2064	3D-structure;Activator;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Stress response;Transcription;Transcription regulation;Two-component regulatory system
+P69346	yefM b2017 JW5835	3D-structure;DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P69348	yoeB b4539 JW5331	3D-structure;Endonuclease;Hydrolase;Nuclease;Reference proteome;Repressor;RNA-binding;Toxin-antitoxin system;Transcription;Transcription regulation
+P76129	dosP dos pdeO yddU b1489 JW1484	3D-structure;c-di-GMP;Heme;Hydrolase;Iron;Magnesium;Metal-binding;Reference proteome;Repeat;Sensory transduction;Transcription;Transcription regulation
+P76141	lsrR ydeW b1512 JW1505	3D-structure;Activator;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+Q06065	atoC az b2220 JW2214	Activator;ATP-binding;Cytoplasm;DNA-binding;Nucleotide-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+Q46864	mqsA ygiT b3021 JW2989	3D-structure;DNA-binding;Metal-binding;Reference proteome;Repressor;Stress response;Toxin-antitoxin system;Transcription;Transcription regulation;Zinc
+Q46865	mqsR ygiU b3022 JW2990	3D-structure;Endonuclease;Hydrolase;Nuclease;Quorum sensing;Reference proteome;Stress response;Toxin-antitoxin system;Transcription;Transcription regulation
+Q47149	yafQ b0225 JW0215	3D-structure;DNA-binding;Endonuclease;Hydrolase;Nuclease;Reference proteome;Repressor;RNA-binding;Toxin-antitoxin system;Transcription;Transcription regulation
+Q47150	dinJ b0226 JW0216	3D-structure;DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P03024	galR b2837 JW2805	Carbohydrate metabolism;DNA-binding;Galactose metabolism;Reference proteome;Repressor;Transcription;Transcription regulation
+P08365	chpS chpBI yjfB b4224 JW5750	DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P08368	creB yjjE b4398 JW4361	Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P09378	rhaR rhaC1 b3906 JW3877	3D-structure;Activator;Cytoplasm;DNA-binding;Reference proteome;Repeat;Rhamnose metabolism;Transcription;Transcription regulation
+P0A780	nusB groNB ssyB b0416 JW0406	3D-structure;Direct protein sequencing;Reference proteome;Ribosome biogenesis;RNA-binding;Transcription;Transcription antitermination;Transcription regulation
+P0A881	trpR rtrY b4393 JW4356	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A8U6	metJ b3938 JW3909	3D-structure;Amino-acid biosynthesis;Cytoplasm;Direct protein sequencing;DNA-binding;Methionine biosynthesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A8W2	slyA b1642 JW5267	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation;Virulence
+P0A9E2	soxS b4062 JW4023	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9F1	mntR ybiQ b0817 JW0801	3D-structure;Activator;Cytoplasm;DNA-binding;Manganese;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9F3	cysB b1275 JW1267	Activator;Amino-acid biosynthesis;Cysteine biosynthesis;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9W0	ulaR yjfQ b4191 JW4149	Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0AC51	zur yjbK b4046 JW5714	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation;Zinc
+P0ACH5	marA b1531 JW5249	3D-structure;Activator;Antibiotic resistance;DNA-binding;Reference proteome;Repeat;Transcription;Transcription regulation
+P0ACI6	asnC b3743 JW3721	3D-structure;Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACL5	glcC yghN b2980 JW2947	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACL7	lldR lctR b3604 JW3579	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACP1	cra fruC fruR shl b0080 JW0078	3D-structure;Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACQ0	rbsR b3753 JW3732	3D-structure;Direct protein sequencing;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACS2	soxR marC b4063 JW4024	2Fe-2S;3D-structure;Activator;DNA-binding;Iron;Iron-sulfur;Metal-binding;Reference proteome;Transcription;Transcription regulation
+P0ACS5	zntR yhdM b3292 JW3254	3D-structure;DNA-binding;Metal-binding;Reference proteome;Transcription;Transcription regulation;Zinc
+P0ACU0	cecR ybiH b0796 JW0780	3D-structure;Activator;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACU2	rutR ycdC b1013 JW0998	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACU5	fabR yijC b3963 JW3935	Cytoplasm;DNA-binding;Fatty acid biosynthesis;Fatty acid metabolism;Lipid biosynthesis;Lipid metabolism;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACZ8	cusR ylcA b0571 JW0560	Activator;Copper;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AD01	dcuR yjdG b4124 JW4085	Activator;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AED5	uvrY yecB b1914 JW1899	Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AEF4	dpiA citB criR mpdA b0620 JW0612	Activator;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AFJ5	phoB b0399 JW0389	3D-structure;Activator;Cytoplasm;DNA-binding;Phosphate transport;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Transport;Two-component regulatory system
+P0AFT5	btsR yehT b2125 JW5352	DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AFX4	rsd b3995 JW3959	3D-structure;Cytoplasm;Reference proteome;Transcription;Transcription regulation
+P0AGA6	uhpA b3669 JW3644	Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AGK8	iscR yfhP b2531 JW2515	2Fe-2S;3D-structure;Activator;DNA-binding;Iron;Iron-sulfur;Metal-binding;Reference proteome;Repressor;Stress response;Transcription;Transcription regulation
+P0DMC9	rcsA b1951 JW1935	Activator;Capsule biogenesis/degradation;Direct protein sequencing;DNA-binding;Reference proteome;Sensory transduction;Transcription;Transcription regulation
+P0DW56	spfP b4837	Reference proteome;Transcription;Transcription regulation
+P10151	leuO b0076 JW0075	3D-structure;Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P13669	mngR farR g30 ybgB b0730 JW0719	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P17446	betI b0313 JW0305	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P19323	fhlA b2731 JW2701	Activator;ATP-binding;DNA-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P21866	kdpE b0694 JW5096	3D-structure;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P22186	mraZ yabB b0081 JW0079	Cytoplasm;DNA-binding;Reference proteome;Repeat;Repressor;Transcription;Transcription regulation
+P23484	fecI b4293 JW4253	Direct protein sequencing;DNA-binding;Ion transport;Iron;Iron transport;Reference proteome;Sigma factor;Transcription;Transcription regulation;Transport
+P24251	crl b0240 JW0230	3D-structure;Activator;Coiled coil;Cytoplasm;Direct protein sequencing;Reference proteome;Transcription;Transcription regulation
+P24255	rpoN glnF ntrA b3202 JW3169	3D-structure;Arginine metabolism;DNA-binding;DNA-directed RNA polymerase;Nucleotidyltransferase;Reference proteome;Sigma factor;Transcription;Transcription regulation;Transferase
+P27245	marR cfxB inaR soxQ b1530 JW5248	3D-structure;Antibiotic resistance;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P30843	basR pmrA b4113 JW4074	Activator;Antibiotic resistance;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P32144	csqR yihW b3884 JW5567	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P33358	mlrA yehV b2127 JW2115	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P36673	treR b4241 JW4200	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P37338	glaR csiR gabC ygaE b2664 JW2639	Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P37639	gadX yhiX b3516 JW3484	3D-structure;Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P37671	plaR yiaJ b3574 JW3546	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P38684	torR b0995 JW0980	3D-structure;Activator;Cytoplasm;Direct protein sequencing;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P39376	yjiE qseD b4327 JW4290	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P39404	bglJ yjjR b4366 JW5955	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P63201	gadW yhiW b3515 JW3483	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P67662	aaeR qseA yhcS b3243 JW3212	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P67697	hicB ydcQ b1438 JW1433	3D-structure;DNA-binding;Reference proteome;Repressor;Stress response;Toxin-antitoxin system;Transcription;Transcription regulation
+P67701	higA ygjM b3082 JW3053	3D-structure;DNA-binding;Reference proteome;Repressor;Toxin-antitoxin system;Transcription;Transcription regulation
+P71229	hyfR b2491 JW2476	Activator;ATP-binding;DNA-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P75869	sxy tfoX yccR b0959 JW0942	Activator;Competence;Reference proteome;Transcription;Transcription regulation
+P75952	comR ycfQ b1111 JW5159	Copper;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P75989	bluR ycgE b1162 JW1149	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76016	dhaR ycgU b1201 JW5188	3D-structure;Activator;ATP-binding;DNA-binding;Glycerol metabolism;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76086	paaX ydbY b1399 JW1394	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76250	dmlR yeaT b1799 JW1788	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76340	hprR yedW b1969 JW5322	Activator;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P77171	ydcI b1422 JW5226	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77245	murR yfeT b2427 JW2420	3D-structure;Carbohydrate metabolism;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P77300	xynR yagI b0272 JW0265	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P77333	pgrR ycjZ b1328 JW1321	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P77379	rclR ykgD b0305 JW0298	Activator;Disulfide bond;DNA-binding;Reference proteome;Stress response;Transcription;Transcription regulation
+P77615	ycjW b1320 JW1313	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P77626	sutR ydcN b1434 JW1430	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P77743	prpR yahP b0330 JW0322	3D-structure;ATP-binding;DNA-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+Q2EES9	torI b4501 JW5387	3D-structure;DNA recombination;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+Q46855	yqhC b3010 JW5849	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+Q46866	ygiV b3023 JW5502	Endonuclease;Hydrolase;Nuclease;Reference proteome;Repressor;Transcription;Transcription regulation
+Q47141	hcaR phdR yfhT b2537 JW2521	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P03030	lysR b2839 JW2807	Activator;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P05052	appY b0564 JW0553	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P05827	ilvY b3773 JW3746	Activator;Amino-acid biosynthesis;Branched-chain amino acid biosynthesis;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P06846	ebgR b3075 JW3046	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A6W5	greA b3181 JW3148	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A8D0	nrdR ybaD b0413 JW0403	3D-structure;ATP-binding;DNA-binding;Metal-binding;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation;Zinc;Zinc-finger
+P0A8R9	hdfR pssR yifA yifD b4480 JW5607	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9E9	yeiL nsr b2163 JW2150	4Fe-4S;Activator;Cytoplasm;DNA-binding;Iron;Iron-sulfur;Metal-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9F6	gcvA b2808 JW2779	3D-structure;Activator;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9F9	metR b3828 JW3804	3D-structure;Activator;Amino-acid biosynthesis;Cytoplasm;DNA-binding;Methionine biosynthesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A9G2	nhaR antO b0020 JW0019	Activator;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9I3	gcvR yffD b2479 JW2464	Cytoplasm;Direct protein sequencing;Reference proteome;Repeat;Repressor;Transcription;Transcription regulation
+P0A9U6	puuR ycjC b1299 JW1292	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ABE2	bolA b0435 JW5060	3D-structure;Activator;DNA-binding;Reference proteome;Repressor;Stress response;Transcription;Transcription regulation
+P0ACH8	melR b4118 JW4079	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACI0	rob b4396 JW4359	3D-structure;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACJ5	decR ybaO b0447 JW0437	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACK2	agaR yhaW b3131 JW3100	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACK5	deoR nucR b0840 JW0824	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACK8	fucR b2805 JW2776	Activator;Carbohydrate metabolism;DNA-binding;Fucose metabolism;Reference proteome;Transcription;Transcription regulation
+P0ACL0	glpR b3423 JW3386	Direct protein sequencing;DNA-binding;Glycerol metabolism;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACL2	exuR b3094 JW3065	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACL9	pdhR aceC genA yacB b0113 JW0109	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACM5	ggaR yegW b2101 JW2088	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACP5	gntR b3438 JW5946	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACQ7	tdcA b3118 JW3089	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACR0	allS glxA1 ybbS b0504 JW0492	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACR2	punR ydhB b1659 JW1651	Activator;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACR4	yeiE b2157 JW2144	3D-structure;Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACS7	rpiR alsR yjcY b4089 JW4050	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACT2	envR yhdK b3264 JW3232	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACT6	uidR gusR b1618 JW1610	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ADD7	yjjQ b4365 JW4329	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ADH5	fimB b4312 JW4275	DNA integration;DNA recombination;Fimbrium biogenesis;Reference proteome;Transcription;Transcription regulation
+P0ADH7	fimE b4313 JW4276	DNA integration;DNA recombination;Fimbrium biogenesis;Reference proteome;Transcription;Transcription regulation
+P0AE39	ypdB b2381 JW2378	Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P0AEM4	flgM b1071 JW1058	Bacterial flagellum biogenesis;Reference proteome;Repressor;Transcription;Transcription regulation
+P0AF10	mtlR b3601 JW3575	3D-structure;Reference proteome;Repressor;Transcription;Transcription regulation
+P0AF20	nagC nagR b0676 JW0662	Activator;Carbohydrate metabolism;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0AF63	nsrR yjeB b4178 JW4136	2Fe-2S;DNA-binding;Iron;Iron-sulfur;Metal-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0AFN2	pspC b1306 JW1299	Activator;Cell inner membrane;Cell membrane;Membrane;Reference proteome;Stress response;Transcription;Transcription regulation;Transmembrane;Transmembrane helix
+P10805	envY b0566 JW0555	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P11989	bglG bglC b3723 JW3701	Activator;Phosphoprotein;Reference proteome;Repeat;RNA-binding;Transcription;Transcription regulation
+P17410	chbR celD b1735 JW1724	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P18811	malI b1620 JW1612	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P23841	xapR pndR yfeB b2405 JW2396	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P24242	ascG b2714 JW5434	3D-structure;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P25748	galS b2151 JW2138	Direct protein sequencing;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P27111	cynR b0338 JW5894	3D-structure;Activator;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P30128	greB b3406 JW3369	3D-structure;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P31463	yidZ b3711 JW3689	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P31802	narP b2193 JW2181	Activator;ATP-binding;DNA-binding;Nitrate assimilation;Nucleotide-binding;Phosphoprotein;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P33595	sgrR yabN b0069 JW0068	Activator;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P36771	lrhA genR b2289 JW2284	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P36995	cspB b1557 JW1549	Activator;Cytoplasm;DNA-binding;Reference proteome;Stress response;Transcription;Transcription regulation
+P37047	cdaR sdaR yaeG b0162 JW5013	Reference proteome;Transcription;Transcription regulation
+P37195	dctR yhiF b3507 JW3475	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P37309	arsR arsE b3501 JW3468	Arsenical resistance;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P38035	rtcR yhgB b3422 JW3385	ATP-binding;DNA-binding;Nucleotide-binding;Reference proteome;Repressor;Transcription;Transcription regulation;Two-component regulatory system
+P39334	bdcR yjgJ b4251 JW4208	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P39399	lgoR yjjM b4357 JW5792	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P45463	ttdR ygiP b3060 JW3032	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P45544	frlR yhfR b3375 JW5698	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P46068	dsdC b2364 JW2361	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P46118	hexR yebK b1853 JW1842	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P52076	qseB ygiX b3025 JW2993	Activator;Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P52108	rstA urpT b1608 JW1600	Cytoplasm;DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Two-component regulatory system
+P63204	gadE yhiE yhiT b3512 JW3480	Activator;Direct protein sequencing;DNA-binding;Reference proteome;Stress response;Transcription;Transcription regulation
+P64530	rcnR yohL b2105 JW2092	Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P64638	feoC yhgG b3410 JW3373	3D-structure;DNA-binding;Iron;Iron-sulfur;Metal-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P71301	ecpR matA ykgK b0294 JW5031	Activator;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P75811	rcdA ybjK b0846 JW5114	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P76062	racR ydaR b1356 JW1351	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76114	mcbR yncC b1450 JW1445	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76135	ydeO b1499 JW1494	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P76204	ydiV cdgR b1707 JW1697	3D-structure;Reference proteome;Repressor;Transcription;Transcription regulation
+P76241	nimR yeaM b1790 JW1779	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76268	kdgR yebP b1827 JW1816	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P77295	ygaV b2667 JW2642	3D-structure;Activator;DNA-binding;Reference proteome;Repressor;Stress response;Transcription;Transcription regulation
+P77744	abgR b1339 JW1333	DNA-binding;Reference proteome;Transcription;Transcription regulation
+Q46802	uacR ygeV b2869 JW2837	ATP-binding;DNA-binding;Nucleotide-binding;Reference proteome;Transcription;Transcription regulation
+Q47005	nac b1988 JW1967	Activator;DNA-binding;Nitrate assimilation;Reference proteome;Repressor;Transcription;Transcription regulation
+Q47083	cbl b1987 JW1966	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+Q47129	feaR maoB maoR ydbM b1384 JW1379	Activator;Direct protein sequencing;DNA-binding;Reference proteome;Transcription;Transcription regulation
+Q47156	yafN b0232 JW0222	DNA damage;DNA repair;DNA-binding;Reference proteome;Repressor;SOS response;Toxin-antitoxin system;Transcription;Transcription regulation
+Q57083	perR b0254 JW0244	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P06965	dicC b1569 JW1561	Cell cycle;Cell division;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P06966	dicA b1570 JW1562	Cell cycle;Cell division;DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0A8A0	yebC b1864 JW1853	3D-structure;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A8A2	yeeN b1983 JW1964	Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A976	cspF b1558 JW1550	Activator;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A978	cspG cspI b0990 JW0974	Activator;Cytoplasm;DNA-binding;Reference proteome;Stress response;Transcription;Transcription regulation
+P0A982	cspH cspK b0989 JW5134	Activator;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A986	cspI cspJ b1552 JW1544	Activator;Cytoplasm;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9T6	ybaQ b0483 JW0472	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0A9V5	yiaG b3555 JW3524	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ABY2	fliT b1926 JW1911	Bacterial flagellum biogenesis;Chaperone;Cytoplasm;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACH1	sfsB nlp sfs7 b3188 JW3155	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACI3	xylR b3569 JW3541	3D-structure;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACM2	rspR ydfH b1540 JW1533	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P0ACM9	yihL b3872 JW3843	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACN2	ytfH b4212 JW5747	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACR7	yfeR b2409 JW2400	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0ACU7	yjdC cutA3 b4135 JW5733	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P0AE58	caiF b0034 JW0033	Activator;Reference proteome;Transcription;Transcription regulation
+P0AE63	chaB b1217 JW1208	Reference proteome;Transcription;Transcription regulation
+P0AEV4	hycA hevA b2725 JW2695	Reference proteome;Transcription;Transcription regulation
+P0DXX6	xtpA b4845	Antibiotic resistance;Reference proteome;Transcription;Transcription regulation
+P11866	tdcR b3119 JW5525	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P15081	gutM srlM b2706 JW2675	Activator;DNA-binding;Phosphotransferase system;Reference proteome;Transcription;Transcription regulation
+P15082	srlR gutR b2707 JW2676	DNA-binding;Phosphotransferase system;Reference proteome;Repressor;Transcription;Transcription regulation
+P16684	phnF b4102 JW4063	3D-structure;Alkylphosphonate uptake;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P30864	yafC b0208 JW0198	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P30979	ybeF b0629 JW0624	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P31449	yidL b3680 JW3656	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P31453	yidP b3684 JW3661	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P31475	yieP b3755 JW5608	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P32152	frvR yiiH b3897 JW3868	DNA-binding;Kinase;Phosphoprotein;Reference proteome;Transcription;Transcription regulation;Transferase
+P32677	yijO b3954 JW3926	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P33634	yfiE b2577 JW2561	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P33997	alpA alp b2624 JW2604	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P36547	eutR yfeG b2437 JW2430	Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P36930	gatR b4498 JW5340/JW2074 b2087/b2090	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P37057	ogrK b2082 JW2067	Activator;Reference proteome;Transcription;Transcription regulation
+P37640	yhjB b3520 JW3488	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P37641	yhjC b3521 JW3489	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P37682	yiaU b3585 JW3557	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P37767	yfhH b2561 JW2545	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P39161	uxuR b4324 JW4287	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P39343	idnR yjgS b4264 JW4221	DNA-binding;Gluconate utilization;Reference proteome;Transcription;Transcription regulation
+P39356	yjhU b4295 JW5952	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P39360	yjhI b4299 JW4261	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P39361	sgcR yjhJ b4300 JW4262	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P39389	yjiR b4340 JW4303	Aminotransferase;DNA-binding;Pyridoxal phosphate;Reference proteome;Transcription;Transcription regulation;Transferase
+P39901	ybfI b4636 b0691.1	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P52044	ygfI b2921 JW5476	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P52133	yfjR b2634 JW2615	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P52598	ygbI b2735 JW2705	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P52696	ybhD b0768 JW5896	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P67660	yhaJ b3105 JW3076	3D-structure;Activator;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P67699	yddM b1477 JW5908	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P75836	ycaN b0900 JW0883	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P75974	cohE ymfK b1145 JW1131	DNA-binding;Reference proteome;Repressor;Transcription;Transcription regulation
+P76034	yciT b1284 JW1276	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P76063	ydaS b1357 JW1352	Reference proteome;Transcription;Transcription regulation
+P76064	ydaT b1358 JW1353	Reference proteome;Transcription;Transcription regulation
+P76138	yneL b1506 JW5244	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P76161	quuQ ydfT b1559 JW1551	DNA-binding;Reference proteome;Transcription;Transcription antitermination;Transcription regulation
+P76369	yeeY b2015 JW5834	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P76639	ygeH b2852 JW2820	DNA-binding;Reference proteome;TPR repeat;Transcription;Transcription regulation
+P77309	yneJ b1526 JW1519	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77396	ypdC b2382 JW2379	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77402	ydiP b1696 JW1686	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77559	ynfL b1595 JW1587	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77569	mhpR b0346 JW0337	Activator;Aromatic hydrocarbons catabolism;DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77601	ykgA b0300 JW5037	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77634	ybcM b0546 JW0534	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77700	yahB b0316 JW0308	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77721	ydjF b1770 JW1759	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77730	ydcR b1439 JW1434	Aminotransferase;DNA-binding;Pyridoxal phosphate;Reference proteome;Transcription;Transcription regulation;Transferase
+P77732	rhmR yfaX b2248 JW2242	DNA-binding;Reference proteome;Transcription;Transcription regulation
+P77746	ybdO b0603 JW0596	DNA-binding;Reference proteome;Transcription;Transcription regulation
+Q46791	ygeK ygeL b2856 JW5458/JW2824 b2855	DNA-binding;Phosphoprotein;Reference proteome;Transcription;Transcription regulation
+Q46942	yqeI b2847 JW2815	DNA-binding;Reference proteome;Transcription;Transcription regulation
+Q47274	quuD ybcQ b0551 JW0539	DNA-binding;Reference proteome;Transcription;Transcription antitermination;Transcription regulation
