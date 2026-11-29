@@ -233,7 +233,7 @@ theory on a real organism, firm or institution. For the real-system tests, see t
 
 ## Tests on real systems (mapped capacities)
 
-Five pre-registered tests map model capacities onto measured quantities in real systems. Each
+Seven pre-registered tests map model capacities onto measured quantities in real systems. Each
 pre-registration was frozen (`chmod 444`, SHA-256) before the outcome data were read. Each used a
 dev/confirm split, and its script was hashed before the confirm run. Timestamps are local only. **A
 fail falsifies the prediction under that mapping. It does not say whether the mapping or the theory
@@ -246,12 +246,18 @@ is at fault.** "Lean-verified" never applies to these results.
 | *E. coli* Keio, keyword mapping (Fitness Browser) | `analysis/real_ecoli/` | **fail** | E1 pass (close to known biology); E2 and E3 fail. The instrument failed its sanity check, so none of these count |
 | *P. stutzeri* RCH2, curated SEED mapping (unseen organism) | `analysis/real_ecoli/` (`*_rch2_*`) | pass | R3 **passes** (p = 0.017: cell-wall genes are needed more than regulation genes under persistent stress). R1 passes marginally (p = 0.0498). R2 **fails** again: regulation and sensing genes matter more for nutrient switching than for stress, which replicates E2. R3 did **not** replicate (next row) |
 | *Marinobacter* HP15 and *Phaeobacter* DSM 17395, same curated mapping, pre-registered replication | `analysis/real_ecoli/` (`*_repl_*`) | pass, pass | **R3 fails to replicate** (p = 0.42, 0.054). **R2 fails in both**, so it is refuted in all four organisms. R1 is mixed (0.034, 0.084) |
+| 16 further bacteria, held out, revised predictions (chosen post hoc on the four organisms above) | `analysis/real_ecoli/` (`*_multi_*`) | pass in all 15 eligible | **H1 passes**: regulation genes are needed more on new carbon or nitrogen sources than other genes (12 of 15 organisms, sign p = 0.018; small effects, 5 of 15 pass alone). **H2** (cell-wall genes stress-specific, 7/15) and **H3** (crossover, 10/15) **fail** |
+| 20 bacteria, capacity cost (knockout grows better where the capacity is not needed) | `analysis/real_ecoli/` (`*_cost_*`) | pass in 9 of 15 | **C1 and C2 fail** (7 of 9 each, sign p = 0.090). The flagella sanity check failed in 6 organisms, so the proxy is weak |
 
 Net, counting only tests whose sanity check passed: R3 passed in RCH2 but **failed its
 pre-registered replication** in two further organisms. R1, which is close to known biology, passed in
 two of three organisms. Every other prediction failed (banks 6, firms 2, and R2 in three curated
-organisms). **No non-trivial real-system prediction survives.** The Brake and Watcher predictions, as
-mapped here, are refuted in banks, firms and bacteria. The theory does **not** yet predict which capacities real systems need. Data: FDIC data and
+organisms). Of the original predictions, **none survives**: the Brake and stress-Watcher predictions, as
+mapped here, are refuted in banks, firms and bacteria. One revised prediction, chosen after seeing four organisms,
+**passed in 15 held-out bacteria**: the Watcher (regulation) is needed when the cell must switch mode (new carbon or
+nitrogen source). The effect is small and close to known physiology. Cost predictions fail under a weak proxy, and
+cost and failure response are otherwise untested on real systems. So the theory predicts one capacity-condition
+pairing in bacteria, and **not** in general which capacities real systems need, at what cost. Data: FDIC data and
 the firm CSVs are included (`data/SHA256SUMS`). The Fitness Browser database (`feba.db`, figshare
 34741677, CC BY 4.0, about 10 GB) is not included; see `analysis/real_ecoli/DATA.md`.
 

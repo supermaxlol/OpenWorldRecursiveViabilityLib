@@ -1,0 +1,456 @@
+{
+ "half": "confirm",
+ "per_org": {
+  "Keio": {
+   "nS": 26,
+   "nN": 57,
+   "nGenes": 3585,
+   "n": {
+    "Watcher": 73,
+    "Skin": 106,
+    "Biosynthesis": 206,
+    "Motility": 50,
+    "Other": 3160
+   },
+   "p": {
+    "C0": 0.998068712511029,
+    "C1": 0.8484373819811813,
+    "C2": 0.4449959992886345
+   },
+   "effect": {
+    "C0": -0.14430379746835442,
+    "C1": -0.03547338304144265,
+    "C2": 0.003749701456890353
+   },
+   "eligible": false,
+   "reason": "sanity C0 failed"
+  },
+  "psRCH2": {
+   "nS": 86,
+   "nN": 66,
+   "nGenes": 3345,
+   "n": {
+    "Watcher": 46,
+    "Skin": 46,
+    "Biosynthesis": 205,
+    "Motility": 108,
+    "Other": 2953
+   },
+   "p": {
+    "C0": 9.445487405305274e-10,
+    "C1": 0.15004530380585396,
+    "C2": 2.0328915887724226e-05
+   },
+   "effect": {
+    "C0": 0.2459676913622053,
+    "C1": 0.05773789366745685,
+    "C2": 0.20570827014532012
+   },
+   "eligible": true
+  },
+  "Marino": {
+   "nS": 63,
+   "nN": 45,
+   "nGenes": 3648,
+   "n": {
+    "Watcher": 45,
+    "Skin": 58,
+    "Biosynthesis": 229,
+    "Motility": 85,
+    "Other": 3240
+   },
+   "p": {
+    "C0": 1.0907205688487738e-29,
+    "C1": 0.09526450436596862,
+    "C2": 0.7233707136545802
+   },
+   "effect": {
+    "C0": 0.41166303558460426,
+    "C1": 0.05886145404663923,
+    "C2": -0.01359621115368237
+   },
+   "eligible": true
+  },
+  "Phaeo": {
+   "nS": 60,
+   "nN": 61,
+   "nGenes": 3094,
+   "n": {
+    "Watcher": 33,
+    "Skin": 42,
+    "Biosynthesis": 218,
+    "Motility": 41,
+    "Other": 2768
+   },
+   "p": {
+    "C0": 0.5215183141069831,
+    "C1": 0.7270181342170282,
+    "C2": 0.41000587951114154
+   },
+   "effect": {
+    "C0": -0.0027315663330044204,
+    "C1": -0.023657820984410605,
+    "C2": 0.00992636939168734
+   },
+   "eligible": false,
+   "reason": "sanity C0 failed"
+  },
+  "Btheta": {
+   "nS": 178,
+   "nN": 72,
+   "nGenes": 4054,
+   "n": {
+    "Watcher": 30,
+    "Skin": 90,
+    "Biosynthesis": 135,
+    "Motility": 4,
+    "Other": 3799
+   },
+   "eligible": false,
+   "reason": "class below 20 genes"
+  },
+  "Burkholderia_OAS925": {
+   "nS": 26,
+   "nN": 72,
+   "nGenes": 5658,
+   "n": {
+    "Watcher": 70,
+    "Skin": 125,
+    "Biosynthesis": 352,
+    "Motility": 114,
+    "Other": 5021
+   },
+   "p": {
+    "C0": 1.3382575371144851e-41,
+    "C1": 0.003322388574208484,
+    "C2": 1.0253336120700885e-05
+   },
+   "effect": {
+    "C0": 0.3998224998864419,
+    "C1": 0.0622499786610522,
+    "C2": 0.10629117705636326
+   },
+   "eligible": true
+  },
+  "Caulo": {
+   "nS": 46,
+   "nN": 45,
+   "nGenes": 3305,
+   "n": {
+    "Watcher": 25,
+    "Skin": 54,
+    "Biosynthesis": 183,
+    "Motility": 71,
+    "Other": 2987
+   },
+   "p": {
+    "C0": 7.220138391308189e-13,
+    "C1": 8.593060164977372e-05,
+    "C2": 0.8054164114503863
+   },
+   "effect": {
+    "C0": 0.4020945222725709,
+    "C1": 0.34359558085035147,
+    "C2": -0.04936205036640251
+   },
+   "eligible": true
+  },
+  "Cola": {
+   "nS": 49,
+   "nN": 47,
+   "nGenes": 3950,
+   "n": {
+    "Watcher": 23,
+    "Skin": 69,
+    "Biosynthesis": 133,
+    "Motility": 5,
+    "Other": 3724
+   },
+   "eligible": false,
+   "reason": "class below 20 genes"
+  },
+  "Dino": {
+   "nS": 48,
+   "nN": 41,
+   "nGenes": 3185,
+   "n": {
+    "Watcher": 27,
+    "Skin": 38,
+    "Biosynthesis": 180,
+    "Motility": 39,
+    "Other": 2904
+   },
+   "p": {
+    "C0": 0.9282424109405971,
+    "C1": 0.4222262227634004,
+    "C2": 5.210051478291672e-07
+   },
+   "effect": {
+    "C0": -0.07829165783711234,
+    "C1": 0.011784511784511675,
+    "C2": 0.15265695229810072
+   },
+   "eligible": false,
+   "reason": "sanity C0 failed"
+  },
+  "DvH": {
+   "nS": 131,
+   "nN": 63,
+   "nGenes": 2725,
+   "n": {
+    "Watcher": 19,
+    "Skin": 28,
+    "Biosynthesis": 122,
+    "Motility": 78,
+    "Other": 2490
+   },
+   "eligible": false,
+   "reason": "class below 20 genes"
+  },
+  "MR1": {
+   "nS": 39,
+   "nN": 33,
+   "nGenes": 3662,
+   "n": {
+    "Watcher": 49,
+    "Skin": 41,
+    "Biosynthesis": 209,
+    "Motility": 77,
+    "Other": 3304
+   },
+   "p": {
+    "C0": 9.536761079557302e-25,
+    "C1": 0.012551339485219271,
+    "C2": 5.446489227630091e-14
+   },
+   "effect": {
+    "C0": 0.4972170686456401,
+    "C1": 0.0960431388051588,
+    "C2": 0.43926799740152367
+   },
+   "eligible": true
+  },
+  "MycoTube": {
+   "nS": 62,
+   "nN": 30,
+   "nGenes": 2879,
+   "n": {
+    "Watcher": 28,
+    "Skin": 37,
+    "Biosynthesis": 98,
+    "Motility": 5,
+    "Other": 2716
+   },
+   "eligible": false,
+   "reason": "class below 20 genes"
+  },
+  "Pedo557": {
+   "nS": 47,
+   "nN": 39,
+   "nGenes": 4359,
+   "n": {
+    "Watcher": 30,
+    "Skin": 60,
+    "Biosynthesis": 131,
+    "Motility": 11,
+    "Other": 4129
+   },
+   "eligible": false,
+   "reason": "class below 20 genes"
+  },
+  "SB2B": {
+   "nS": 33,
+   "nN": 45,
+   "nGenes": 3099,
+   "n": {
+    "Watcher": 42,
+    "Skin": 38,
+    "Biosynthesis": 211,
+    "Motility": 69,
+    "Other": 2750
+   },
+   "p": {
+    "C0": 9.849182142676112e-33,
+    "C1": 0.000545303683663222,
+    "C2": 1.0798102148048e-06
+   },
+   "effect": {
+    "C0": 0.5595836627140975,
+    "C1": 0.14804329004328998,
+    "C2": 0.2486794258373206
+   },
+   "eligible": true
+  },
+  "WCS417": {
+   "nS": 31,
+   "nN": 62,
+   "nGenes": 4414,
+   "n": {
+    "Watcher": 76,
+    "Skin": 71,
+    "Biosynthesis": 373,
+    "Motility": 84,
+    "Other": 3822
+   },
+   "p": {
+    "C0": 1.3073349456967248e-39,
+    "C1": 0.23942165224576728,
+    "C2": 0.0004158147796748831
+   },
+   "effect": {
+    "C0": 0.40236039470733354,
+    "C1": 0.019464870968630477,
+    "C2": 0.06920644747606519
+   },
+   "eligible": true
+  },
+  "acidovorax_3H11": {
+   "nS": 33,
+   "nN": 25,
+   "nGenes": 3924,
+   "n": {
+    "Watcher": 59,
+    "Skin": 39,
+    "Biosynthesis": 248,
+    "Motility": 88,
+    "Other": 3505
+   },
+   "p": {
+    "C0": 0.1733780109597285,
+    "C1": 0.0018114425711781696,
+    "C2": 0.5500509825058615
+   },
+   "effect": {
+    "C0": 0.02552522370639343,
+    "C1": 0.07769530211078601,
+    "C2": -0.003379787117304911
+   },
+   "eligible": false,
+   "reason": "sanity C0 failed"
+  },
+  "pseudo1_N1B4": {
+   "nS": 23,
+   "nN": 41,
+   "nGenes": 4333,
+   "n": {
+    "Watcher": 61,
+    "Skin": 76,
+    "Biosynthesis": 361,
+    "Motility": 82,
+    "Other": 3766
+   },
+   "p": {
+    "C0": 0.8172668282208834,
+    "C1": 0.35632113752466954,
+    "C2": 0.20107670980968256
+   },
+   "effect": {
+    "C0": -0.023765268189059996,
+    "C1": 0.009232738131513152,
+    "C2": 0.017881599910557044
+   },
+   "eligible": false,
+   "reason": "sanity C0 failed"
+  },
+  "pseudo3_N2E3": {
+   "nS": 33,
+   "nN": 58,
+   "nGenes": 5024,
+   "n": {
+    "Watcher": 73,
+    "Skin": 86,
+    "Biosynthesis": 427,
+    "Motility": 84,
+    "Other": 4371
+   },
+   "p": {
+    "C0": 0.10197370676487855,
+    "C1": 0.577676217167498,
+    "C2": 0.00014430062875841397
+   },
+   "effect": {
+    "C0": 0.042204573433125336,
+    "C1": -0.0055628159444407466,
+    "C2": 0.09291418599330692
+   },
+   "eligible": false,
+   "reason": "sanity C0 failed"
+  },
+  "pseudo5_N2C3_1": {
+   "nS": 28,
+   "nN": 51,
+   "nGenes": 5187,
+   "n": {
+    "Watcher": 83,
+    "Skin": 95,
+    "Biosynthesis": 423,
+    "Motility": 107,
+    "Other": 4503
+   },
+   "p": {
+    "C0": 1.148648723602468e-28,
+    "C1": 0.5436839075973874,
+    "C2": 0.26431341047885104
+   },
+   "effect": {
+    "C0": 0.3324574893995904,
+    "C1": -0.002985961166451334,
+    "C2": 0.014219759926131115
+   },
+   "eligible": true
+  },
+  "pseudo6_N2E2": {
+   "nS": 25,
+   "nN": 71,
+   "nGenes": 5126,
+   "n": {
+    "Watcher": 84,
+    "Skin": 101,
+    "Biosynthesis": 401,
+    "Motility": 111,
+    "Other": 4454
+   },
+   "p": {
+    "C0": 2.735126414160613e-16,
+    "C1": 0.6951998685322345,
+    "C2": 0.32277972983791986
+   },
+   "effect": {
+    "C0": 0.23498060251540265,
+    "C1": -0.011950199927299177,
+    "C2": 0.01166823013688889
+   },
+   "eligible": true
+  }
+ },
+ "eligible_orgs": [
+  "psRCH2",
+  "Marino",
+  "Burkholderia_OAS925",
+  "Caulo",
+  "MR1",
+  "SB2B",
+  "WCS417",
+  "pseudo5_N2C3_1",
+  "pseudo6_N2E2"
+ ],
+ "meta": {
+  "C1": {
+   "eligible": 9,
+   "positive": 7,
+   "passing_individually": 4,
+   "sign_p": 0.08984375,
+   "fisher_p": 1.3253567961709348e-07,
+   "verdict": "fail"
+  },
+  "C2": {
+   "eligible": 9,
+   "positive": 7,
+   "passing_individually": 5,
+   "sign_p": 0.08984375,
+   "fisher_p": 8.974094171924363e-24,
+   "verdict": "fail"
+  },
+  "C0_passed_in": 9
+ }
+}

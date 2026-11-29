@@ -18,3 +18,11 @@
 ## Replication in Marino and Phaeo (PREREG_repl_2026-11-29.md; prereg and both scripts frozen before dev, FROZEN_repl.sha256)
 - Dev runs: no errors, no code change. Marino dev: R0 pass, R1 .36, R2 .077, R3 .84. Phaeo dev: R0 pass, R1 .020,
   R2 .23, R3 .14. Confirm run next with the frozen scripts unchanged.
+
+## 2026-11-29 multi-organism revised tests (PREREG_multi)
+Frozen: FROZEN_multi.sha256 (multi_tests.py 7ae38504...). Dev half ran with no errors; no code change.
+Dev: 15/16 eligible. H1 13/15 positive, sign p 0.0037; H2 9/15, p 0.30; H3 11/15, p 0.059.
+
+## 2026-11-29 capacity-cost tests (PREREG_cost)
+Frozen: FROZEN_cost.sha256 (cost_tests.py 90edbcc0...). Dev half ran with no errors; no code change.
+Dev: 9/20 eligible (C0 passed). C1 9/9 positive, sign p 0.002; C2 7/9, p 0.090.
