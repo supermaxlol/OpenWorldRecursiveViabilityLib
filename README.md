@@ -340,6 +340,20 @@ revisions as `lake-manifest.json` (Mathlib 56a0058), using a separate local buil
 It was then recompiled inside this repository's own `.lake` tree, and the axiom report was identical line
 for line (900 statements, 0 `sorryAx`).
 
+Experiments:
+
+```
+sh analysis/reproduce.sh        # every frozen pre-registration and data hash, plus self-tests (about a minute)
+sh analysis/reproduce.sh real   # also re-runs the six real-system tests whose data are included and checks
+                                # each output is byte-identical to the committed one (a few minutes)
+sh analysis/reproduce.sh full   # also re-runs the simulation confirms (about 26 h)
+```
+
+Data without an open licence (Hawkins et al. 2020, Gallagher et al. 2020, the Fitness Browser database) are
+fetched by each test's `fetch_data.sh` and are reported as "not present" until fetched.
+`.github/workflows/ci.yml` runs the Lean build, compares a fresh axiom audit with `AXIOM_AUDIT.txt`, and runs
+`reproduce.sh real` on every push.
+
 ## License
 
 MIT (see `LICENSE`).
