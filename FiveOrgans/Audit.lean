@@ -94,6 +94,12 @@ import FiveOrgans.Variety
 import FiveOrgans.ErrorThreshold
 import FiveOrgans.SystemsMath
 import FiveOrgans.OpenWorldViability
+import FiveOrgans.KernelBridges
+import FiveOrgans.CapacityCost
+import FiveOrgans.EdgeCapacity
+import FiveOrgans.ProbSandwich
+import FiveOrgans.HazardMixture
+import FiveOrgans.IdentifyValue
 
 open FiveOrgans
 
@@ -1023,3 +1029,46 @@ open FiveOrgans
 #print axioms FiveOrgans.OpenWorldViability.fiveOrgan_refuted
 #print axioms FiveOrgans.OpenWorldViability.fiveOrgan_up
 #print axioms FiveOrgans.OpenWorldViability.kern_action_mono
+#print axioms FiveOrgans.KernelBridges.kern_iff_run
+#print axioms FiveOrgans.KernelBridges.drift_kern_iff
+#print axioms FiveOrgans.KernelBridges.drift_kern_empty
+#print axioms FiveOrgans.KernelBridges.resource_kern_iff_sustainable
+#print axioms FiveOrgans.KernelBridges.resource_kern_iff
+#print axioms FiveOrgans.KernelBridges.prod_kern
+#print axioms FiveOrgans.KernelBridges.env_resource_kern_iff
+#print axioms FiveOrgans.CapacityCost.upkeep_necessary
+#print axioms FiveOrgans.CapacityCost.edge_viable
+#print axioms FiveOrgans.CapacityCost.kern_nonempty_iff
+#print axioms FiveOrgans.CapacityCost.upkeep_shrinks
+#print axioms FiveOrgans.CapacityCost.income_enlarges
+#print axioms FiveOrgans.CapacityCost.kern_eq
+#print axioms FiveOrgans.CapacityCost.reconfig_enlarges
+#print axioms FiveOrgans.CapacityCost.clip_of_mem
+#print axioms FiveOrgans.CapacityCost.clip_le
+#print axioms FiveOrgans.CapacityCost.reconf_upkeep_necessary
+#print axioms FiveOrgans.CapacityCost.reconf_viable
+#print axioms FiveOrgans.CapacityCost.reserve_decides
+#print axioms FiveOrgans.EdgeCapacity.potential_le
+#print axioms FiveOrgans.EdgeCapacity.capacity_necessary
+#print axioms FiveOrgans.EdgeCapacity.edge_kern_iff
+#print axioms FiveOrgans.EdgeCapacity.reserve_decides'
+#print axioms FiveOrgans.ProbSandwich.ind_le
+#print axioms FiveOrgans.ProbSandwich.pStrat_le_known
+#print axioms FiveOrgans.ProbSandwich.pKnown_le_one
+#print axioms FiveOrgans.ProbSandwich.pStrat_nonneg
+#print axioms FiveOrgans.ProbSandwich.safeFor_mono
+#print axioms FiveOrgans.ProbSandwich.switching_one
+#print axioms FiveOrgans.ProbSandwich.pStrat_eq_known_iff
+#print axioms FiveOrgans.ProbSandwich.blind_gap
+#print axioms FiveOrgans.HazardMixture.mix_mem
+#print axioms FiveOrgans.HazardMixture.mix_lower
+#print axioms FiveOrgans.HazardMixture.mix_budget
+#print axioms FiveOrgans.HazardMixture.surv_le_pow
+#print axioms FiveOrgans.HazardMixture.mix_le_lose
+#print axioms FiveOrgans.HazardMixture.lose_world
+#print axioms FiveOrgans.IdentifyValue.mix_le_lose_set
+#print axioms FiveOrgans.IdentifyValue.weight_le_one
+#print axioms FiveOrgans.IdentifyValue.committed_loses
+#print axioms FiveOrgans.IdentifyValue.identify_value
+#print axioms FiveOrgans.IdentifyValue.identify_value_all
+#print axioms FiveOrgans.IdentifyValue.match_example

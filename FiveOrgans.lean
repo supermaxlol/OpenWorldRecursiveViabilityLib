@@ -95,4 +95,10 @@ import FiveOrgans.Variety
 import FiveOrgans.ErrorThreshold
 import FiveOrgans.SystemsMath
 import FiveOrgans.OpenWorldViability
+import FiveOrgans.KernelBridges
+import FiveOrgans.CapacityCost
+import FiveOrgans.EdgeCapacity
+import FiveOrgans.ProbSandwich
+import FiveOrgans.HazardMixture
+import FiveOrgans.IdentifyValue
 import FiveOrgans.Audit

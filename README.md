@@ -6,7 +6,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**920 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**963 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `FiveOrgans/Audit.lean`).
 
@@ -57,14 +57,34 @@ inside this framework, not its assumption.** `OpenWorldViability.lean` proves:
   one viable state lacking one organ (`fiveOrgan_refuted`). The real-system tests below are tests of this
   hypothesis under hand-mapped capacities.
 
-Not yet in Lean: that the environment-drift (`CoupledEndogenous.rate_iff`) and resource
-(`ResourceEcology.sustain_iff`) results are kernels of the same kind of system, the cost of capacities inside
-the dynamics, and a stochastic version of the sandwich.
+Six further modules extend the framework (43 statements):
+
+* **Kernel bridges** (`KernelBridges.lean`): a deterministic kernel is the set of states with an infinite safe
+  run (`kern_iff_run`). The drift and resource thresholds are exact kernels of `Sys` instances
+  (`drift_kern_iff`, `resource_kern_iff`), and independent coordinates give product kernels (`prod_kern`).
+* **Capacity has a price** (`CapacityCost.lean`, `EdgeCapacity.lean`): when correction draws on a reserve,
+  the upkeep of full correction is necessary (`upkeep_necessary`), even if capacity can be bought
+  (`reconf_upkeep_necessary`). With fixed capacity the kernel is all of `K` or empty (`kern_eq`), so the reserve
+  only delays failure. Buyable capacity enlarges the kernel (`reconfig_enlarges`) and makes the reserve decisive
+  (`reserve_decides`). With no decay and zero income slack, `R − κe + pρ` never increases (`potential_le`). Hence
+  `p(v − ρ) ≤ R + κ(X − e)` for every buying plan (`capacity_necessary`), and this condition is exact within
+  one step of the edge (`edge_kern_iff`).
+* **The sandwich in probability** (`ProbSandwich.lean`): with a finite prior over world classes no strategy beats
+  knowing the world (`pStrat_le_known`). A switching-viable state survives with probability 1
+  (`switching_one`). In the blind world, identifying the world is worth 1/2 (`blind_gap`).
+* **Noise inside each world** (`HazardMixture.lean`, `IdentifyValue.lean`): survival is the prior mixture of
+  per-world survival curves. A summable hazard in every world keeps survival ≥ 1 − ε (`mix_budget`). A
+  strategy whose hazard stays ≥ c > 0 in a set of worlds eventually loses that set's whole prior weight
+  (`lose_world`, `committed_loses`). An agent that identifies the world beats every committed strategy by more
+  than the least weight a committed strategy loses, minus ε and δ (`identify_value_all`, `match_example`).
+
+Not yet in Lean: the cost of identifying the world, infinite world classes, and the exact
+capacity kernel away from the edge (positive decay, income slack, upkeep that grows with capacity).
 
 ## What can be claimed (status 2026-11-29)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 920 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 963 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, and information limits.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
@@ -167,6 +187,12 @@ CoupledPartial.lean     heterogeneous units: any mixture of viable configs trans
 CrossScaleLongRun.lean  non-contracting macro (L=1): per-step error η gives drift nη; no margin licenses a lifetime verdict
 OpenWorld.lean          "exactly five" is not a theorem: no finite organ list is complete for an open world class; relative completeness in a closed one
 OpenWorldViability.lean framework: unknown world class as hidden state (uviable_iff); switching ⊆ fixed-unknown ⊆ known class, both strict (sandwich, gaps_strict); novelty_unviable; architectures as predicates: necessity transfers to harsher worlds, sufficiency to milder (necessary_up, sufficient_down); FiveOrgan hypothesis and its refutation (fiveOrgan_refuted)
+KernelBridges.lean      kernel = infinite safe run (kern_iff_run); drift and resource thresholds are exact kernels (drift_kern_iff, resource_kern_iff); product kernels (prod_kern, env_resource_kern_iff)
+CapacityCost.lean       correction draws on a reserve: upkeep necessary (upkeep_necessary); fixed capacity ⇒ kernel all-or-nothing (kern_eq); buyable capacity enlarges the kernel and makes the reserve decide (reconfig_enlarges, reconf_viable, reserve_decides)
+EdgeCapacity.lean       potential R − κe + pρ never increases (potential_le); p(v − ρ) ≤ R + κ(X − e) for any buying plan (capacity_necessary); exact kernel near the edge (edge_kern_iff)
+ProbSandwich.lean       finite prior over world classes: no strategy beats knowing the world (pStrat_le_known); switching-viable ⇒ probability 1 (switching_one); when a strategy matches the benchmark (pStrat_eq_known_iff); identification worth 1/2 in the blind world (blind_gap)
+HazardMixture.lean      per-world hazards under a prior: budget lower bounds (mix_lower, mix_budget); a world with non-vanishing hazard is lost entirely (mix_le_lose, lose_world)
+IdentifyValue.lean      strategy menu: committed strategies lose their bad worlds (committed_loses); identifying the world is worth at least the least weight lost (identify_value, identify_value_all, match_example)
 SpotlightEntropy.lean   entropy information cost: softmax optimal, payoff loss ≤ λ log n, never a perfect spotlight; random error costs ≤ 2C·E[e]
 SkinStochastic.lean     random disturbances: in-window exit ≤ tail P(|d|>D); summable tails viable forever; fixed unbounded noise kills every skin
 WatcherDiscernSpill.lean  discerning compliance q₊/q₋ + spillover s; sham gain = s(1−p) − q₋p, honest gain = q₊(1−p) − sp; reproduces all four v6 arm gains exactly
@@ -363,7 +389,10 @@ Mathlib v4.35.0. The 2026-11-29 audit was compiled against the same Mathlib, Aes
 revisions as `lake-manifest.json` (Mathlib 56a0058), using a separate local build of those packages.
 It was then recompiled inside this repository's own `.lake` tree, and the axiom report was identical line
 for line (900 statements, 0 `sorryAx`). `OpenWorldViability.lean` (20 statements) was added afterwards and the
-report regenerated in this repository's `.lake` tree (920 statements, 0 `sorryAx`; the earlier 900 lines unchanged).
+report regenerated in this repository's `.lake` tree (920 statements, 0 `sorryAx`; the earlier 900 lines unchanged). Six
+further modules (`KernelBridges`, `CapacityCost`, `EdgeCapacity`, `ProbSandwich`, `HazardMixture`,
+`IdentifyValue`; 43 statements) were added on 2026-11-30. The report was regenerated the same way (963
+statements, 0 `sorryAx`; the earlier 920 lines unchanged).
 
 Experiments:
 
