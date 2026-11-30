@@ -103,3 +103,13 @@ import OpenWorldRecursiveViability.World.HazardMixture
 import OpenWorldRecursiveViability.World.IdentifyValue
 import OpenWorldRecursiveViability.World.LearnCost
 import OpenWorldRecursiveViability.Audit
+import OpenWorldRecursiveViability.World.Predict
+import OpenWorldRecursiveViability.World.JointStrategy
+import OpenWorldRecursiveViability.World.CountableWorlds
+import OpenWorldRecursiveViability.World.IdentifyAverage
+import OpenWorldRecursiveViability.Information.MaxEntropy
+import OpenWorldRecursiveViability.Information.Witness
+import OpenWorldRecursiveViability.Classical.EscapeKernel
+import OpenWorldRecursiveViability.Resources.UpkeepConvex
+import OpenWorldRecursiveViability.Resources.EdgeSlack
+import OpenWorldRecursiveViability.Resources.SharedReserve

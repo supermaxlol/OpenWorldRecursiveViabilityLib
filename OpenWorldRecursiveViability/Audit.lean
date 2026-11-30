@@ -101,6 +101,16 @@ import OpenWorldRecursiveViability.World.ProbSandwich
 import OpenWorldRecursiveViability.World.HazardMixture
 import OpenWorldRecursiveViability.World.IdentifyValue
 import OpenWorldRecursiveViability.World.LearnCost
+import OpenWorldRecursiveViability.World.Predict
+import OpenWorldRecursiveViability.World.JointStrategy
+import OpenWorldRecursiveViability.World.CountableWorlds
+import OpenWorldRecursiveViability.World.IdentifyAverage
+import OpenWorldRecursiveViability.Information.MaxEntropy
+import OpenWorldRecursiveViability.Information.Witness
+import OpenWorldRecursiveViability.Classical.EscapeKernel
+import OpenWorldRecursiveViability.Resources.UpkeepConvex
+import OpenWorldRecursiveViability.Resources.EdgeSlack
+import OpenWorldRecursiveViability.Resources.SharedReserve
 
 open OWRV
 
@@ -1082,3 +1092,82 @@ open OWRV
 #print axioms OWRV.LearnCost.learn_beats
 #print axioms OWRV.LearnCost.commit_beats_learn
 #print axioms OWRV.LearnCost.match_threshold
+-- Predict
+#print axioms OWRV.Predict.seqProb_pos
+#print axioms OWRV.Predict.logLoss_eq
+#print axioms OWRV.Predict.mix_ge
+#print axioms OWRV.Predict.mix_regret
+#print axioms OWRV.Predict.uniform_regret
+#print axioms OWRV.Predict.avg_regret
+#print axioms OWRV.Predict.perplexity_ratio
+#print axioms OWRV.Predict.commit_regret_linear
+#print axioms OWRV.Predict.identify_card
+#print axioms OWRV.Predict.identify_steps
+#print axioms OWRV.Predict.probe_survival
+#print axioms OWRV.Predict.identify_cost
+#print axioms OWRV.Predict.chain_lower
+#print axioms OWRV.Predict.chain_upper
+#print axioms OWRV.Predict.window_high
+#print axioms OWRV.Predict.window_low
+-- JointStrategy
+#print axioms OWRV.JointStrategy.feasible_iff
+#print axioms OWRV.JointStrategy.feasible_clog
+#print axioms OWRV.JointStrategy.optimal_length
+#print axioms OWRV.JointStrategy.best_survival
+-- CountableWorlds
+#print axioms OWRV.CountableWorlds.term_summable
+#print axioms OWRV.CountableWorlds.cmix_budget
+#print axioms OWRV.CountableWorlds.cmix_set
+#print axioms OWRV.CountableWorlds.clos_world
+#print axioms OWRV.CountableWorlds.surv_anti
+#print axioms OWRV.CountableWorlds.surv_tendsto
+#print axioms OWRV.CountableWorlds.cmix_limit
+#print axioms OWRV.CountableWorlds.identify_most
+#print axioms OWRV.CountableWorlds.informed_lower
+#print axioms OWRV.CountableWorlds.surv_lateHit_le
+#print axioms OWRV.CountableWorlds.surv_lateHit_gt
+#print axioms OWRV.CountableWorlds.survLim_lateHit
+#print axioms OWRV.CountableWorlds.no_uniform_horizon
+-- IdentifyAverage
+#print axioms OWRV.IdentifyAverage.kraft_bool
+#print axioms OWRV.IdentifyAverage.gibbs_term
+#print axioms OWRV.IdentifyAverage.entropy_le_expected_length
+#print axioms OWRV.IdentifyAverage.expected_length_ge
+#print axioms OWRV.IdentifyAverage.expected_hazard
+#print axioms OWRV.IdentifyAverage.uniform_expected
+-- MaxEntropy
+#print axioms OWRV.MaxEntropy.negMulLog_le_aux
+#print axioms OWRV.MaxEntropy.entropy_le_log_card
+#print axioms OWRV.MaxEntropy.entropy_uniform
+#print axioms OWRV.MaxEntropy.price_of_not_knowing
+-- Witness
+#print axioms OWRV.Witness.narrator_mix
+#print axioms OWRV.Witness.narrator_regret
+#print axioms OWRV.Witness.narrator_eq_coin
+#print axioms OWRV.Witness.narrator_card
+#print axioms OWRV.Witness.holdout_union
+#print axioms OWRV.Witness.holdout_tight
+#print axioms OWRV.Witness.sham_cancel
+#print axioms OWRV.Witness.no_sham_bias
+-- EscapeKernel
+#print axioms OWRV.EscapeKernel.kern_auto
+#print axioms OWRV.EscapeKernel.escape_step
+#print axioms OWRV.EscapeKernel.orbit_grow
+#print axioms OWRV.EscapeKernel.filled_eq_kern
+#print axioms OWRV.EscapeKernel.quad_zero_iter
+#print axioms OWRV.EscapeKernel.filled_zero
+#print axioms OWRV.EscapeKernel.noisy_sub_filled
+#print axioms OWRV.EscapeKernel.pushed_grow
+#print axioms OWRV.EscapeKernel.noisy_strict
+-- UpkeepConvex
+#print axioms OWRV.UpkeepConvex.upkeep_convex_necessary
+#print axioms OWRV.UpkeepConvex.upkeep_convex_recovers
+-- EdgeSlack
+#print axioms OWRV.EdgeSlack.capacity_necessary_eta
+#print axioms OWRV.EdgeSlack.edge_sufficient_eta
+#print axioms OWRV.EdgeSlack.edge_kern_iff_eta
+#print axioms OWRV.EdgeSlack.eta_zero_recovers
+-- SharedReserve
+#print axioms OWRV.SharedReserve.shared_necessary
+#print axioms OWRV.SharedReserve.shared_sufficient
+#print axioms OWRV.SharedReserve.each_not_enough
