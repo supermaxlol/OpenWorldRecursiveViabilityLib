@@ -111,6 +111,8 @@ import OpenWorldRecursiveViability.Classical.EscapeKernel
 import OpenWorldRecursiveViability.Resources.UpkeepConvex
 import OpenWorldRecursiveViability.Resources.EdgeSlack
 import OpenWorldRecursiveViability.Resources.SharedReserve
+import OpenWorldRecursiveViability.Classical.BarrierPricing
+import OpenWorldRecursiveViability.World.IdentifySurvival
 
 open OWRV
 
@@ -1171,3 +1173,17 @@ open OWRV
 #print axioms OWRV.SharedReserve.shared_necessary
 #print axioms OWRV.SharedReserve.shared_sufficient
 #print axioms OWRV.SharedReserve.each_not_enough
+
+-- Classical/BarrierPricing
+#print axioms OWRV.BarrierPricing.sum_cons
+#print axioms OWRV.BarrierPricing.back_eq_paths
+#print axioms OWRV.BarrierPricing.knock_eq_paths
+#print axioms OWRV.BarrierPricing.knock_zero_of_no_path
+#print axioms OWRV.BarrierPricing.weight_nonneg
+#print axioms OWRV.BarrierPricing.knock_le_back
+
+-- World/IdentifySurvival
+#print axioms OWRV.IdentifySurvival.survival_holder
+#print axioms OWRV.IdentifySurvival.pow_rpow_swap
+#print axioms OWRV.IdentifySurvival.survival_hazard
+#print axioms OWRV.IdentifySurvival.uniform_survival

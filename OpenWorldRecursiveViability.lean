@@ -113,3 +113,5 @@ import OpenWorldRecursiveViability.Classical.EscapeKernel
 import OpenWorldRecursiveViability.Resources.UpkeepConvex
 import OpenWorldRecursiveViability.Resources.EdgeSlack
 import OpenWorldRecursiveViability.Resources.SharedReserve
+import OpenWorldRecursiveViability.Classical.BarrierPricing
+import OpenWorldRecursiveViability.World.IdentifySurvival
