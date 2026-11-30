@@ -100,6 +100,7 @@ import FiveOrgans.EdgeCapacity
 import FiveOrgans.ProbSandwich
 import FiveOrgans.HazardMixture
 import FiveOrgans.IdentifyValue
+import FiveOrgans.LearnCost
 
 open FiveOrgans
 
@@ -1072,3 +1073,12 @@ open FiveOrgans
 #print axioms FiveOrgans.IdentifyValue.identify_value
 #print axioms FiveOrgans.IdentifyValue.identify_value_all
 #print axioms FiveOrgans.IdentifyValue.match_example
+#print axioms FiveOrgans.LearnCost.learnHaz_mem
+#print axioms FiveOrgans.LearnCost.learn_budget
+#print axioms FiveOrgans.LearnCost.learn_mix
+#print axioms FiveOrgans.LearnCost.surv_le_first
+#print axioms FiveOrgans.LearnCost.learn_loss_real
+#print axioms FiveOrgans.LearnCost.learn_value
+#print axioms FiveOrgans.LearnCost.learn_beats
+#print axioms FiveOrgans.LearnCost.commit_beats_learn
+#print axioms FiveOrgans.LearnCost.match_threshold

@@ -101,4 +101,5 @@ import FiveOrgans.EdgeCapacity
 import FiveOrgans.ProbSandwich
 import FiveOrgans.HazardMixture
 import FiveOrgans.IdentifyValue
+import FiveOrgans.LearnCost
 import FiveOrgans.Audit

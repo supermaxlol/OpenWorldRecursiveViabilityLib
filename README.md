@@ -6,7 +6,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**963 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**972 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `FiveOrgans/Audit.lean`).
 
@@ -77,14 +77,19 @@ Six further modules extend the framework (43 statements):
   strategy whose hazard stays ≥ c > 0 in a set of worlds eventually loses that set's whole prior weight
   (`lose_world`, `committed_loses`). An agent that identifies the world beats every committed strategy by more
   than the least weight a committed strategy loses, minus ε and δ (`identify_value_all`, `match_example`).
+* **The cost of identification** (`LearnCost.lean`): learning costs hazard during a probing phase. Learning beats
+  every committed strategy when its loss is below the weight committing gives up (`learn_beats`), and loses when it
+  costs more than a committed strategy loses (`commit_beats_learn`). In the two-world example the threshold is exact:
+  learning eventually wins if the probing hazard c₀ < 1/2, and committing wins at every horizon if c₀ > 1/2
+  (`match_threshold`).
 
-Not yet in Lean: the cost of identifying the world, infinite world classes, and the exact
+Not yet in Lean: adaptive (optional-stopping) identification, infinite world classes, and the exact
 capacity kernel away from the edge (positive decay, income slack, upkeep that grows with capacity).
 
 ## What can be claimed (status 2026-11-29)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 963 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 972 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, and information limits.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
@@ -193,6 +198,7 @@ EdgeCapacity.lean       potential R − κe + pρ never increases (potential_le)
 ProbSandwich.lean       finite prior over world classes: no strategy beats knowing the world (pStrat_le_known); switching-viable ⇒ probability 1 (switching_one); when a strategy matches the benchmark (pStrat_eq_known_iff); identification worth 1/2 in the blind world (blind_gap)
 HazardMixture.lean      per-world hazards under a prior: budget lower bounds (mix_lower, mix_budget); a world with non-vanishing hazard is lost entirely (mix_le_lose, lose_world)
 IdentifyValue.lean      strategy menu: committed strategies lose their bad worlds (committed_loses); identifying the world is worth at least the least weight lost (identify_value, identify_value_all, match_example)
+LearnCost.lean          cost of identification: learning loss is real (learn_loss_real); learn beats committing iff its loss is below the weight committing gives up (learn_value, learn_beats, commit_beats_learn); threshold c₀ = 1/2 in the two-world example: learn wins eventually below it, commit wins at every horizon above it (match_threshold)
 SpotlightEntropy.lean   entropy information cost: softmax optimal, payoff loss ≤ λ log n, never a perfect spotlight; random error costs ≤ 2C·E[e]
 SkinStochastic.lean     random disturbances: in-window exit ≤ tail P(|d|>D); summable tails viable forever; fixed unbounded noise kills every skin
 WatcherDiscernSpill.lean  discerning compliance q₊/q₋ + spillover s; sham gain = s(1−p) − q₋p, honest gain = q₊(1−p) − sp; reproduces all four v6 arm gains exactly
@@ -392,7 +398,8 @@ for line (900 statements, 0 `sorryAx`). `OpenWorldViability.lean` (20 statements
 report regenerated in this repository's `.lake` tree (920 statements, 0 `sorryAx`; the earlier 900 lines unchanged). Six
 further modules (`KernelBridges`, `CapacityCost`, `EdgeCapacity`, `ProbSandwich`, `HazardMixture`,
 `IdentifyValue`; 43 statements) were added on 2026-11-30. The report was regenerated the same way (963
-statements, 0 `sorryAx`; the earlier 920 lines unchanged).
+statements, 0 `sorryAx`; the earlier 920 lines unchanged). `LearnCost` (9 statements) was added the same day and
+the report regenerated the same way (972 statements, 0 `sorryAx`; the earlier 963 lines unchanged).
 
 Experiments:
 

@@ -962,4 +962,13 @@
 'FiveOrgans.IdentifyValue.identify_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiveOrgans.IdentifyValue.identify_value_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiveOrgans.IdentifyValue.match_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.learnHaz_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.learn_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.learn_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.surv_le_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.learn_loss_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.learn_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.learn_beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.commit_beats_learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveOrgans.LearnCost.match_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK
