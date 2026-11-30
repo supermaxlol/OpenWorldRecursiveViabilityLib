@@ -91,6 +91,6 @@
    "inputRev": "v4.35.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "«fixed-point-theorems»",
+ "name": "OpenWorldRecursiveViabilityLib",
  "lakeDir": ".lake",
  "fixedToolchain": true}

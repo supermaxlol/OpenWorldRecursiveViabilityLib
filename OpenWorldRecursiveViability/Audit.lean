@@ -1,0 +1,1084 @@
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Memory
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Watcher
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Brake
+import OpenWorldRecursiveViability.Core.Viability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelay
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherFallback
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Spotlight
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Skin
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.TwoSpeed
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.SpotlightNoisy
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelay2
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherCompliance
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelayD
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelayUnstable
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherSpillover
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelayEdge
+import OpenWorldRecursiveViability.Core.ViabilityStochastic
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Claims
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.SkinViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.TwoSpeedViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.MemoryViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.SpotlightViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.JointViability
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherDiscerning
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.MemoryRandom
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.FiveOrganAgent
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.SkinSelective
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherDiscernSpill
+import OpenWorldRecursiveViability.CrossScale.CrossScale
+import OpenWorldRecursiveViability.CrossScale.CrossScaleApprox
+import OpenWorldRecursiveViability.CrossScale.CrossScaleHazard
+import OpenWorldRecursiveViability.CrossScale.CrossScaleMarkov
+import OpenWorldRecursiveViability.CrossScale.CrossScaleLongRun
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.OpenWorld
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.SpotlightEntropy
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.SkinStochastic
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelayExact
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeDelayAtEdge
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.JointCorrelated
+import OpenWorldRecursiveViability.CrossScale.CrossScaleTest
+import OpenWorldRecursiveViability.CrossScale.CrossScaleContract
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.OrganCount
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.BrakeWatcherLatency
+import OpenWorldRecursiveViability.Statistics.RowConcentration
+import OpenWorldRecursiveViability.CrossScale.CrossScaleContrast
+import OpenWorldRecursiveViability.CrossScale.DiffContrast
+import OpenWorldRecursiveViability.CrossScale.MarkovOrder
+import OpenWorldRecursiveViability.CrossScale.MarkovOrderK
+import OpenWorldRecursiveViability.Statistics.RandomCount
+import OpenWorldRecursiveViability.CrossScale.FadingMemory
+import OpenWorldRecursiveViability.CrossScale.BlockConcentration
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.CanonicalAgent
+import OpenWorldRecursiveViability.Statistics.PoissonTail
+import OpenWorldRecursiveViability.Statistics.PoissonConf
+import OpenWorldRecursiveViability.Statistics.PoissonRandom
+import OpenWorldRecursiveViability.Statistics.PoissonFlip
+import OpenWorldRecursiveViability.Statistics.BernKL
+import OpenWorldRecursiveViability.Statistics.BennettDiff
+import OpenWorldRecursiveViability.Statistics.BennettRandom
+import OpenWorldRecursiveViability.Statistics.Ville
+import OpenWorldRecursiveViability.Information.Compression
+import OpenWorldRecursiveViability.Information.CompressionInfo
+import OpenWorldRecursiveViability.Information.CompressionCode
+import OpenWorldRecursiveViability.Statistics.VilleTwoArm
+import OpenWorldRecursiveViability.Information.UsefulCompression
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Coupled
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.CoupledAblation
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.CoupledTransfer
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.CoupledRoles
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.CoupledPartial
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.CoupledStochastic
+import OpenWorldRecursiveViability.Dynamics.CoupledEndogenous
+import OpenWorldRecursiveViability.Dynamics.EvolutionaryTrap
+import OpenWorldRecursiveViability.Dynamics.AdaptiveCompression
+import OpenWorldRecursiveViability.Core.GenerativeSelf
+import OpenWorldRecursiveViability.Dynamics.MultiAgentEvolution
+import OpenWorldRecursiveViability.Dynamics.ModelRevision
+import OpenWorldRecursiveViability.Resources.ResourceEcology
+import OpenWorldRecursiveViability.Core.RecursiveViability
+import OpenWorldRecursiveViability.Information.SensingRate
+import OpenWorldRecursiveViability.Information.ControlEntropy
+import OpenWorldRecursiveViability.Information.GrowthValue
+import OpenWorldRecursiveViability.Information.KnownStart
+import OpenWorldRecursiveViability.Information.Scrambling
+import OpenWorldRecursiveViability.Information.DataRate
+import OpenWorldRecursiveViability.Core.ViabilityUndecidable
+import OpenWorldRecursiveViability.Classical.PriceFisher
+import OpenWorldRecursiveViability.Classical.Consensus
+import OpenWorldRecursiveViability.Resources.Allocation
+import OpenWorldRecursiveViability.Classical.Homeostasis
+import OpenWorldRecursiveViability.Classical.Variety
+import OpenWorldRecursiveViability.Classical.ErrorThreshold
+import OpenWorldRecursiveViability.Classical.SystemsMath
+import OpenWorldRecursiveViability.Core.OpenWorldViability
+import OpenWorldRecursiveViability.Core.KernelBridges
+import OpenWorldRecursiveViability.Resources.CapacityCost
+import OpenWorldRecursiveViability.Resources.EdgeCapacity
+import OpenWorldRecursiveViability.World.ProbSandwich
+import OpenWorldRecursiveViability.World.HazardMixture
+import OpenWorldRecursiveViability.World.IdentifyValue
+import OpenWorldRecursiveViability.World.LearnCost
+
+open OWRV
+
+#print axioms Memory.separates
+#print axioms Memory.memoryless_fails
+#print axioms Memory.adequate_iff
+#print axioms Memory.card_le_of_pairwise
+#print axioms Memory.card_le_two_pow
+#print axioms Watcher.helps_iff
+#print axioms Watcher.helps_iff_threshold
+#print axioms Watcher.sham_hurts
+#print axioms Watcher.forced_check_formula
+#print axioms Watcher.forced_check_tendsto
+#print axioms Brake.bounded_of_window
+#print axioms Brake.unbounded_of_outside
+#print axioms Brake.window_iff
+#print axioms Viability.stays_viable
+#print axioms Viability.myopic_prefers_exploit
+#print axioms Viability.sustain_beats_exploit
+#print axioms Viability.sustain_invariant
+#print axioms BrakeDelay.E_succ
+#print axioms BrakeDelay.delayed_bounded
+#print axioms BrakeDelay.delayed_unbounded
+#print axioms BrakeDelay.delay_shrinks_window
+#print axioms WatcherFallback.fallback_helps_iff
+#print axioms WatcherFallback.flip_special_case
+#print axioms WatcherFallback.independent_helps_iff
+#print axioms WatcherFallback.always_flag_constant
+#print axioms WatcherFallback.sham_fallback_hurts
+#print axioms Spotlight.payoff_le
+#print axioms Spotlight.spot_optimal
+#print axioms Spotlight.spot_beats_uniform
+#print axioms Spotlight.misdirected_spotlight
+#print axioms Skin.skin_invariant
+#print axioms Skin.skin_breach
+#print axioms Skin.skin_window
+#print axioms TwoSpeed.ema_diff
+#print axioms TwoSpeed.step_error
+#print axioms TwoSpeed.alt_amplitude
+#print axioms TwoSpeed.single_rate_conflict
+#print axioms TwoSpeed.two_rates_suffice
+#print axioms TwoSpeed.conflict_instance
+#print axioms SpotlightNoisy.noisy_pick_regret
+#print axioms SpotlightNoisy.noisy_spot_near_optimal
+#print axioms SpotlightNoisy.noisy_spot_beats_uniform
+#print axioms SpotlightNoisy.noisy_spot_can_lose
+#print axioms BrakeDelay2.E_formula
+#print axioms BrakeDelay2.root_exists
+#print axioms BrakeDelay2.b_gt_one
+#print axioms BrakeDelay2.delay2_unbounded
+#print axioms BrakeDelay2.delay2_shrinks_window
+#print axioms BrakeDelay2.delay2_instance
+#print axioms BrakeDelay2.root_stable
+#print axioms BrakeDelay2.Eg_formula
+#print axioms BrakeDelay2.delay2_bounded
+#print axioms WatcherCompliance.gainQ_eq
+#print axioms WatcherCompliance.perfect_watcher_gain
+#print axioms WatcherCompliance.ignored_watcher_useless
+#print axioms WatcherCompliance.gain_monotone_in_q
+#print axioms BrakeDelay2.root_small
+#print axioms BrakeDelay2.delay2_bounded_small
+#print axioms BrakeDelay2.delay2_window
+#print axioms BrakeDelayD.root_d
+#print axioms BrakeDelayD.tele_bound
+#print axioms BrakeDelayD.delayD_bounded_small
+#print axioms BrakeDelayD.delay1_bounded_small
+#print axioms BrakeDelayUnstable.big_root
+#print axioms BrakeDelayUnstable.delayD_unbounded
+#print axioms BrakeDelayUnstable.nodelay_bounded
+#print axioms BrakeDelayUnstable.delay_caps_gain
+#print axioms BrakeDelayUnstable.eq_dx
+#print axioms BrakeDelayUnstable.delay1_window
+#print axioms WatcherSpillover.gainQS_eq
+#print axioms WatcherSpillover.no_spill_is_compliance
+#print axioms WatcherSpillover.perfect_watcher_spill
+#print axioms WatcherSpillover.adversarial_watcher
+#print axioms WatcherSpillover.adversarial_full_defer
+#print axioms BrakeDelayEdge.edge_rec
+#print axioms BrakeDelayEdge.edge_no_decay
+#print axioms BrakeDelayEdge.edge_pos
+#print axioms BrakeDelayEdge.edge_le_one
+#print axioms BrakeDelayEdge.edge_strict_anti
+#print axioms BrakeDelayEdge.edge_one
+#print axioms BrakeDelayEdge.edge_two
+#print axioms ViabilityStochastic.surv_mem
+#print axioms ViabilityStochastic.surv_ge
+#print axioms ViabilityStochastic.budget_viable
+#print axioms ViabilityStochastic.uniform_split
+#print axioms ViabilityStochastic.const_hazard_dies
+#print axioms ViabilityStochastic.geometric_viable
+#print axioms ViabilityStochastic.surv_le_exp
+#print axioms ViabilityStochastic.viable_bounded_hazard
+#print axioms Claims.absence_fails
+#print axioms Claims.misconfigured_worse_than_absent
+#print axioms BrakeViability.geom_le
+#print axioms BrakeViability.brake_in_window_viable
+#print axioms BrakeViability.surv_le_pow
+#print axioms BrakeViability.brake_out_of_window_dies
+#print axioms WatcherViability.watcher_lowers_hazard
+#print axioms WatcherViability.watcher_improves_survival
+#print axioms WatcherViability.watcher_strictly_improves
+#print axioms WatcherViability.static_watcher_still_dies
+#print axioms WatcherViability.learning_watcher_viable
+#print axioms WatcherViability.instance_watcher
+#print axioms SkinViability.skin_in_window_safe
+#print axioms SkinViability.steady_push_above
+#print axioms SkinViability.skin_out_of_window_dies
+#print axioms TwoSpeedViability.single_rate_dies
+#print axioms TwoSpeedViability.two_rates_survive
+#print axioms TwoSpeedViability.two_speed_instance
+#print axioms MemoryViability.memoryless_trap
+#print axioms MemoryViability.memoryless_dies
+#print axioms MemoryViability.memory_survives
+#print axioms MemoryViability.memory_instance
+#print axioms SpotlightViability.meets_survives
+#print axioms SpotlightViability.short_dies
+#print axioms SpotlightViability.spot_survives_if_any
+#print axioms SpotlightViability.demanding_world
+#print axioms SpotlightViability.misdirected_world
+#print axioms SpotlightViability.spotlight_instance
+#print axioms JointViability.joint_eq_steps
+#print axioms JointViability.joint_le
+#print axioms JointViability.joint_needs_each
+#print axioms JointViability.one_out_kills
+#print axioms JointViability.all_in_budget
+#print axioms JointViability.joint_instance
+#print axioms WatcherDiscerning.gain2_eq
+#print axioms WatcherDiscerning.constant_q
+#print axioms WatcherDiscerning.undiscerning_sham_hurts
+#print axioms WatcherDiscerning.discerning_never_hurts
+#print axioms WatcherDiscerning.helps_iff_discernment
+#print axioms WatcherDiscerning.adversarial_discerning
+#print axioms WatcherDiscerning.adversarial_harmless_iff
+#print axioms WatcherDiscerning.v6_instance
+#print axioms MemoryRandom.rhz_mem
+#print axioms MemoryRandom.memoryless_rhz_ge
+#print axioms MemoryRandom.surv_le_of_ge
+#print axioms MemoryRandom.memoryless_rate
+#print axioms MemoryRandom.memoryless_dies_random
+#print axioms MemoryRandom.memory_safe_random
+#print axioms MemoryRandom.random_instance
+#print axioms FiveOrganAgent.agentHz_mem
+#print axioms FiveOrganAgent.agent_budget
+#print axioms FiveOrganAgent.agent_one_fails
+#print axioms FiveOrganAgent.brake_budget
+#print axioms FiveOrganAgent.brake_hz_ge
+#print axioms FiveOrganAgent.skin_hz_zero
+#print axioms FiveOrganAgent.two_speed_hz_zero
+#print axioms FiveOrganAgent.memory_hz_zero
+#print axioms FiveOrganAgent.spot_hz_zero
+#print axioms FiveOrganAgent.five_organs_viable
+#print axioms FiveOrganAgent.brake_failure_kills
+#print axioms FiveOrganAgent.skin_failure_kills
+#print axioms FiveOrganAgent.one_rate_kills
+#print axioms FiveOrganAgent.memoryless_kills
+#print axioms FiveOrganAgent.short_focus_kills
+#print axioms FiveOrganAgent.five_organs_instance
+#print axioms SkinSelective.traj2_eq
+#print axioms SkinSelective.sel_invariant
+#print axioms SkinSelective.sel_breach
+#print axioms SkinSelective.leaky_window
+#print axioms SkinSelective.window_mono
+#print axioms SkinSelective.selective_beats_uniform
+#print axioms SkinSelective.selective_instance
+#print axioms WatcherDiscernSpill.acc3_eq
+#print axioms WatcherDiscernSpill.acc3_no_spill
+#print axioms WatcherDiscernSpill.spill_helps_iff
+#print axioms WatcherDiscernSpill.adversarial_spill
+#print axioms WatcherDiscernSpill.sham_helps_iff
+#print axioms WatcherDiscernSpill.honest_spill
+#print axioms WatcherDiscernSpill.spill_tradeoff
+#print axioms WatcherDiscernSpill.v6_sham_instance
+#print axioms WatcherDiscernSpill.v6_all_arms
+#print axioms CrossScale.iterate_comm
+#print axioms CrossScale.viable_transfer
+#print axioms CrossScale.ablation_transfer
+#print axioms CrossScale.ablation_kills_iff
+#print axioms CrossScale.intact_transfer
+#print axioms CrossScale.implements_comp
+#print axioms CrossScale.orbit_realizes_anything
+#print axioms CrossScale.behaviour_not_enough
+#print axioms CrossScale.implements_instance
+#print axioms CrossScaleApprox.approx_iterate
+#print axioms CrossScaleApprox.geom_le
+#print axioms CrossScaleApprox.approx_uniform
+#print axioms CrossScaleApprox.robust_stay
+#print axioms CrossScaleApprox.robust_leave
+#print axioms CrossScaleApprox.robust_ablation
+#print axioms CrossScaleApprox.edge_flip
+#print axioms CrossScaleHazard.surv_diff
+#print axioms CrossScaleHazard.hazard_transfer_stay
+#print axioms CrossScaleHazard.hazard_transfer_kill
+#print axioms CrossScaleHazard.finite_horizon
+#print axioms CrossScaleHazard.constant_mismatch_flips
+#print axioms CrossScaleHazard.summable_instance
+#print axioms CrossScaleMarkov.lump_sum
+#print axioms CrossScaleMarkov.sv_lump
+#print axioms CrossScaleMarkov.ablation_lump
+#print axioms CrossScaleMarkov.survival_factors
+#print axioms CrossScaleMarkov.no_chain_of_split
+#print axioms CrossScaleMarkov.split_instance
+#print axioms CrossScaleMarkov.lump_instance
+#print axioms CrossScaleMarkov.sv_nonneg
+#print axioms CrossScaleMarkov.sv_le_one
+#print axioms CrossScaleMarkov.sv_out
+#print axioms CrossScaleMarkov.markov_hazard_lower
+#print axioms CrossScaleMarkov.markov_hazard_upper
+#print axioms CrossScaleMarkov.fiber_sum
+#print axioms CrossScaleMarkov.sv_approx_lump
+#print axioms CrossScaleLongRun.drift_unbounded
+#print axioms CrossScaleLongRun.longrun_flip
+#print axioms OpenWorld.open_world_incomplete
+#print axioms OpenWorld.closed_world_complete
+#print axioms OpenWorld.organ_not_universal
+#print axioms SpotlightEntropy.gibbs_term
+#print axioms SpotlightEntropy.Z_pos
+#print axioms SpotlightEntropy.softmax_pos
+#print axioms SpotlightEntropy.softmax_sum
+#print axioms SpotlightEntropy.log_softmax
+#print axioms SpotlightEntropy.softmax_optimal
+#print axioms SpotlightEntropy.entropy_le_log
+#print axioms SpotlightEntropy.softmax_payoff_ge
+#print axioms SpotlightEntropy.softmax_spreads
+#print axioms SpotlightEntropy.expected_regret
+#print axioms SkinStochastic.skin_step_safe
+#print axioms SkinStochastic.exit_le_tail
+#print axioms SkinStochastic.exit_ge_push
+#print axioms SkinStochastic.surv_anti
+#print axioms SkinStochastic.tail_viable
+#print axioms SkinStochastic.heavy_tail_dies
+#print axioms BrakeDelayExact.polar_pow
+#print axioms BrakeDelayExact.roots_inside
+#print axioms BrakeDelayExact.eig_root
+#print axioms BrakeDelayExact.specRad_lt
+#print axioms BrakeDelayExact.exact_edge_stable
+#print axioms BrakeDelayExact.unbounded_of_root
+#print axioms BrakeDelayExact.param_root
+#print axioms BrakeDelayExact.rho_gt
+#print axioms BrakeDelayExact.kf_edge
+#print axioms BrakeDelayExact.exact_edge_unstable
+#print axioms BrakeDelayExact.exact_window
+#print axioms BrakeDelayAtEdge.bps_step
+#print axioms BrakeDelayAtEdge.unit_bound
+#print axioms BrakeDelayAtEdge.sh_pow
+#print axioms BrakeDelayAtEdge.aeval_lin
+#print axioms BrakeDelayAtEdge.bps_of_roots_inside
+#print axioms BrakeDelayAtEdge.lam_norm
+#print axioms BrakeDelayAtEdge.lam_conj_norm
+#print axioms BrakeDelayAtEdge.lam_root
+#print axioms BrakeDelayAtEdge.lam_conj_root
+#print axioms BrakeDelayAtEdge.lam_ne
+#print axioms BrakeDelayAtEdge.sector_absurd
+#print axioms BrakeDelayAtEdge.roots_edge
+#print axioms BrakeDelayAtEdge.pC_monic
+#print axioms BrakeDelayAtEdge.pC_ne
+#print axioms BrakeDelayAtEdge.pC_eval
+#print axioms BrakeDelayAtEdge.deriv_ne
+#print axioms BrakeDelayAtEdge.count_le_one
+#print axioms BrakeDelayAtEdge.roots_decomp
+#print axioms BrakeDelayAtEdge.exact_edge_bounded
+#print axioms BrakeDelayAtEdge.edge_bounded_window
+#print axioms JointCorrelated.P_mono
+#print axioms JointCorrelated.P_and_ge
+#print axioms JointCorrelated.allAlive_succ
+#print axioms JointCorrelated.joint_le_marg
+#print axioms JointCorrelated.joint_ge
+#print axioms JointCorrelated.corr_all_in_budget
+#print axioms JointCorrelated.corr_needs_each
+#print axioms JointCorrelated.corr_one_out_kills
+#print axioms JointCorrelated.allAlive_two
+#print axioms JointCorrelated.dependence_matters
+#print axioms OWRV.CrossScaleTest.blk_sum
+#print axioms OWRV.CrossScaleTest.blk_nonneg
+#print axioms OWRV.CrossScaleTest.blk_dist
+#print axioms OWRV.CrossScaleTest.defect_transfer
+#print axioms OWRV.CrossScaleTest.certified_transfer
+#print axioms OWRV.CrossScaleTest.spread_eq_defect
+#print axioms OWRV.CrossScaleTest.data_test
+#print axioms OWRV.CrossScaleTest.split_rejects
+#print axioms OWRV.CrossScaleTest.lumpable_defect_zero
+#print axioms OWRV.CrossScaleTest.split_refutes_lumpable
+#print axioms OWRV.CrossScaleContract.B_nonneg
+#print axioms OWRV.CrossScaleContract.sv_gap_rec
+#print axioms OWRV.CrossScaleContract.B_decay
+#print axioms OWRV.CrossScaleContract.B_decay_le
+#print axioms OWRV.CrossScaleContract.stayP_le_one
+#print axioms OWRV.CrossScaleContract.sv_gap_uniform
+#print axioms OWRV.CrossScaleContract.data_test_uniform
+#print axioms OWRV.CrossScaleContract.Pl_sv
+#print axioms OWRV.CrossScaleContract.Qs_sv
+#print axioms OWRV.CrossScaleContract.Pl_defect
+#print axioms OWRV.CrossScaleContract.no_uniform_without_exit
+#print axioms OWRV.OrganCount.cov_mem
+#print axioms OWRV.OrganCount.covered_survives
+#print axioms OWRV.OrganCount.uncovered_dies
+#print axioms OWRV.OrganCount.viable_covers_all
+#print axioms OWRV.OrganCount.single_purpose_count
+#print axioms OWRV.OrganCount.fewer_single_purpose_dies
+#print axioms OWRV.OrganCount.k_purpose_count
+#print axioms OWRV.OrganCount.five_demands_need_five
+#print axioms OWRV.OrganCount.generalist_survives
+#print axioms OWRV.BrakeWatcherLatency.θ_pos'
+#print axioms OWRV.BrakeWatcherLatency.θ_le_pi
+#print axioms OWRV.BrakeWatcherLatency.θ_strictAnti
+#print axioms OWRV.BrakeWatcherLatency.kEdge_strictAnti
+#print axioms OWRV.BrakeWatcherLatency.kEdge_le
+#print axioms OWRV.BrakeWatcherLatency.latency_destabilizes
+#print axioms OWRV.BrakeWatcherLatency.latency_gap
+#print axioms OWRV.BrakeWatcherLatency.latency_breaks_any_gain
+#print axioms OWRV.BrakeWatcherLatency.safe_gain_under_latency
+#print axioms OWRV.RowConcentration.l1_eq_two_pos
+#print axioms OWRV.RowConcentration.l1_witness
+#print axioms OWRV.RowConcentration.ind_eq_sum
+#print axioms OWRV.RowConcentration.ind_univ
+#print axioms OWRV.RowConcentration.ind_mem
+#print axioms OWRV.RowConcentration.emp_sum
+#print axioms OWRV.RowConcentration.emp_gain
+#print axioms OWRV.RowConcentration.mean_ind
+#print axioms OWRV.RowConcentration.subset_tail
+#print axioms OWRV.RowConcentration.l1_tail
+#print axioms OWRV.RowConcentration.rows_tail
+#print axioms OWRV.RowConcentration.delta_solves
+#print axioms OWRV.CrossScaleContrast.contrast_refutes
+#print axioms OWRV.CrossScaleContrast.set_tail
+#print axioms OWRV.CrossScaleContrast.t_solves
+#print axioms OWRV.DiffContrast.weighted_tail
+#print axioms OWRV.DiffContrast.weighted_abs_tail
+#print axioms OWRV.DiffContrast.wt_sq_sum
+#print axioms OWRV.DiffContrast.wt_centered
+#print axioms OWRV.DiffContrast.diff_tail
+#print axioms OWRV.DiffContrast.diff_t_solves
+#print axioms OWRV.DiffContrast.diff_refutes
+#print axioms OWRV.MarkovOrder.lift_blk
+#print axioms OWRV.MarkovOrder.lift_nonneg
+#print axioms OWRV.MarkovOrder.lift_rowsum
+#print axioms OWRV.MarkovOrder.markov_iff_lumpable
+#print axioms OWRV.MarkovOrder.sv_markov
+#print axioms OWRV.MarkovOrder.markov_check_refutes
+#print axioms OWRV.MarkovOrder.order2_of_order1
+#print axioms OWRV.MarkovOrder.lift_blk_eq
+#print axioms OWRV.MarkovOrder.mem_sv_split
+#print axioms OWRV.MarkovOrder.mem_not_markov
+#print axioms OWRV.MarkovOrderK.liftH_blk
+#print axioms OWRV.MarkovOrderK.order_iff_lumpable
+#print axioms OWRV.MarkovOrderK.sv_order
+#print axioms OWRV.MarkovOrderK.order_check_refutes
+#print axioms OWRV.MarkovOrderK.shift_inj
+#print axioms OWRV.MarkovOrderK.tail_shift
+#print axioms OWRV.MarkovOrderK.window_order_iff
+#print axioms OWRV.MarkovOrderK.window_sv
+#print axioms OWRV.RandomCount.random_index_le
+#print axioms OWRV.RandomCount.interleave_inj
+#print axioms OWRV.RandomCount.random_diff
+#print axioms OWRV.RandomCount.random_diff_alpha
+#print axioms OWRV.FadingMemory.liftH_nonneg
+#print axioms OWRV.FadingMemory.liftH_rowsum
+#print axioms OWRV.FadingMemory.liftH_defect_le
+#print axioms OWRV.FadingMemory.fading_sv
+#print axioms OWRV.FadingMemory.memory_var_bound
+#print axioms OWRV.FadingMemory.window_fading_sv
+#print axioms OWRV.FadingMemory.geometric_order
+#print axioms OWRV.BlockConcentration.blkErr_le
+#print axioms OWRV.BlockConcentration.defect_transfer_blk
+#print axioms OWRV.BlockConcentration.certified_transfer_blk
+#print axioms OWRV.BlockConcentration.data_test_blk
+#print axioms OWRV.BlockConcentration.split_rejects_blk
+#print axioms OWRV.BlockConcentration.split_refutes_lumpable_blk
+#print axioms OWRV.BlockConcentration.ind_map
+#print axioms OWRV.BlockConcentration.emp_map
+#print axioms OWRV.BlockConcentration.blk_tail
+#print axioms OWRV.BlockConcentration.blk_rows_random
+#print axioms OWRV.BlockConcentration.blk_delta_solves
+#print axioms OWRV.BlockConcentration.blk_rows_alpha
+#print axioms OWRV.CanonicalAgent.surv_merge
+#print axioms OWRV.CanonicalAgent.mergeHz_mem
+#print axioms OWRV.CanonicalAgent.le_mergeHz_left
+#print axioms OWRV.CanonicalAgent.le_mergeHz_right
+#print axioms OWRV.CanonicalAgent.watchHz_mem
+#print axioms OWRV.CanonicalAgent.watch_budget
+#print axioms OWRV.CanonicalAgent.canonical_viable
+#print axioms OWRV.CanonicalAgent.canon_skin_kills
+#print axioms OWRV.CanonicalAgent.memory_part_kills
+#print axioms OWRV.CanonicalAgent.memory_one_rate_kills
+#print axioms OWRV.CanonicalAgent.memory_memoryless_kills
+#print axioms OWRV.CanonicalAgent.canon_spot_kills
+#print axioms OWRV.CanonicalAgent.canon_brake_kills
+#print axioms OWRV.CanonicalAgent.static_watcher_kills
+#print axioms OWRV.CanonicalAgent.canonical_instance
+#print axioms OWRV.PoissonTail.exp_le_chord
+#print axioms OWRV.PoissonTail.integrable_exp
+#print axioms OWRV.PoissonTail.mgf_le
+#print axioms OWRV.PoissonTail.mgf_sum_le
+#print axioms OWRV.PoissonTail.upper_tail
+#print axioms OWRV.PoissonTail.lower_tail
+#print axioms OWRV.PoissonTail.upper_opt
+#print axioms OWRV.PoissonTail.lower_opt
+#print axioms OWRV.PoissonTail.poisKL_alpha
+#print axioms OWRV.PoissonTail.upper_alpha
+#print axioms OWRV.PoissonTail.lower_alpha
+#print axioms OWRV.PoissonTail.two_sided_alpha
+#print axioms OWRV.PoissonTail.poisKL_ge
+#print axioms OWRV.PoissonTail.beats_hoeffding
+#print axioms OWRV.PoissonConf.poisKL_eq
+#print axioms OWRV.PoissonConf.poisKL_cont
+#print axioms OWRV.PoissonConf.poisKL_zero
+#print axioms OWRV.PoissonConf.kl_upper
+#print axioms OWRV.PoissonConf.lower_zero
+#print axioms OWRV.PoissonConf.kl_lower
+#print axioms OWRV.PoissonConf.kl_conf
+#print axioms OWRV.PoissonConf.exp_neg_log
+#print axioms OWRV.PoissonConf.kl_conf_alpha
+#print axioms OWRV.PoissonConf.kl_two_sample
+#print axioms OWRV.PoissonConf.kl_two_sample_alpha
+#print axioms OWRV.PoissonRandom.kl_conf_random
+#print axioms OWRV.PoissonRandom.card_Icc_one
+#print axioms OWRV.PoissonRandom.pos_of_Icc
+#print axioms OWRV.PoissonRandom.kl_conf_random_alpha
+#print axioms OWRV.PoissonRandom.kl_two_sample_random
+#print axioms OWRV.PoissonRandom.kl_two_sample_random_alpha
+#print axioms OWRV.PoissonFlip.flip_measurable
+#print axioms OWRV.PoissonFlip.flip_indep
+#print axioms OWRV.PoissonFlip.flip_range
+#print axioms OWRV.PoissonFlip.flip_mean
+#print axioms OWRV.PoissonFlip.kl_two_sample_flip
+#print axioms OWRV.PoissonFlip.kl_two_sample_flip_alpha
+#print axioms OWRV.BernKL.mgf_le_bern
+#print axioms OWRV.BernKL.bern_pos
+#print axioms OWRV.BernKL.mgf_sum_bern
+#print axioms OWRV.BernKL.sum_range_mem
+#print axioms OWRV.BernKL.upper_tail_bern
+#print axioms OWRV.BernKL.binKL_symm
+#print axioms OWRV.BernKL.upper_opt_bern
+#print axioms OWRV.BernKL.binKL_one
+#print axioms OWRV.BernKL.upper_one_bern
+#print axioms OWRV.BernKL.binKL_cont
+#print axioms OWRV.BernKL.poisKL_le_binKL
+#print axioms OWRV.BernKL.kl_upper_bern
+#print axioms OWRV.BernKL.flip_avg
+#print axioms OWRV.BernKL.kl_lower_bern
+#print axioms OWRV.BernKL.kl_conf_bern
+#print axioms OWRV.BernKL.kl_conf_bern_alpha
+#print axioms OWRV.BernKL.kl_two_sample_bern
+#print axioms OWRV.BernKL.kl_two_sample_bern_alpha
+#print axioms OWRV.BernKL.kl_conf_bern_random
+#print axioms OWRV.BernKL.kl_two_sample_bern_random_alpha
+
+-- BennettDiff
+#print axioms OWRV.BennettDiff.phi_nonneg
+#print axioms OWRV.BennettDiff.wtail
+#print axioms OWRV.BennettDiff.wtail_flip
+#print axioms OWRV.BennettDiff.scaled_tail
+#print axioms OWRV.BennettDiff.bennett_test
+#print axioms OWRV.BennettDiff.tw_stat
+#print axioms OWRV.BennettDiff.tw_sum
+#print axioms OWRV.BennettDiff.bennett_two_sample
+#print axioms OWRV.BennettDiff.wtail_bern
+#print axioms OWRV.BennettDiff.scaled_tail_bern
+#print axioms OWRV.BennettDiff.bern_diff_test
+#print axioms OWRV.BennettDiff.bern_diff_two_sample
+
+-- BennettRandom
+#print axioms OWRV.BennettRandom.sum_range_two_mul
+#print axioms OWRV.BennettRandom.ew_stat
+#print axioms OWRV.BennettRandom.ew_sum
+#print axioms OWRV.BennettRandom.bern_diff_random
+#print axioms OWRV.BennettRandom.bern_diff_random_alpha
+
+-- Ville
+#print axioms OWRV.Ville.mul_le_abs
+#print axioms OWRV.Ville.int_exp
+#print axioms OWRV.Ville.mgf_pos'
+#print axioms OWRV.Ville.g_nonneg
+#print axioms OWRV.Ville.g_le
+#print axioms OWRV.Ville.g_int
+#print axioms OWRV.Ville.g_integral
+#print axioms OWRV.Ville.tm_nonneg
+#print axioms OWRV.Ville.tm_int
+#print axioms OWRV.Ville.tm_eq
+#print axioms OWRV.Ville.meas_nat
+#print axioms OWRV.Ville.tm_sm
+#print axioms OWRV.Ville.tm_martingale
+#print axioms OWRV.Ville.ville
+#print axioms OWRV.Ville.bern_base_pos
+#print axioms OWRV.Ville.ville_bern
+#print axioms OWRV.Ville.ville_bern_grid
+#print axioms OWRV.Compression.decEquiv_equivalence
+#print axioms OWRV.Compression.factor_adequate
+#print axioms OWRV.Compression.safeSet_adequate
+#print axioms OWRV.Compression.adequate_transport
+#print axioms OWRV.Compression.covers_of_safe
+#print axioms OWRV.Compression.safe_of_covers
+#print axioms OWRV.Compression.adequate_fin_iff
+#print axioms OWRV.Compression.bits_iff
+#print axioms OWRV.Compression.pairwise_bound_loose
+#print axioms OWRV.Compression.seq_sufficient
+#print axioms OWRV.Compression.law_factors
+#print axioms OWRV.Compression.card_laws_le
+#print axioms OWRV.Compression.regret_le
+#print axioms OWRV.Compression.expected_regret_le
+#print axioms OWRV.Compression.merge_regret_ge
+#print axioms OWRV.Compression.approx_compression_survives
+#print axioms OWRV.Compression.forget_safe_iff
+#print axioms OWRV.Compression.forget_kills
+#print axioms OWRV.CompressionInfo.push_nonneg
+#print axioms OWRV.CompressionInfo.push_sum
+#print axioms OWRV.CompressionInfo.le_push
+#print axioms OWRV.CompressionInfo.ent_push_eq
+#print axioms OWRV.CompressionInfo.ent_factor_le
+#print axioms OWRV.CompressionInfo.ent_le_log_card
+#print axioms OWRV.CompressionInfo.safe_entropy_bound
+#print axioms OWRV.CompressionInfo.memory_ge_decision_entropy
+#print axioms OWRV.CompressionInfo.entropy_bound_tight
+#print axioms OWRV.CompressionInfo.seq_sufficient_pos
+#print axioms OWRV.CompressionInfo.law_sufficient
+#print axioms OWRV.CompressionInfo.law_posUpdatable
+#print axioms OWRV.CompressionInfo.law_minimal
+#print axioms OWRV.CompressionInfo.compression_budget
+#print axioms OWRV.CompressionInfo.summable_compression_viable
+#print axioms OWRV.CompressionInfo.useful_compression_task_relative
+#print axioms OWRV.CompressionCode.sum_le_one_of_nil
+#print axioms OWRV.CompressionCode.kraft
+#print axioms OWRV.CompressionCode.kraft_code
+#print axioms OWRV.CompressionCode.code_length_ge_entropy
+#print axioms OWRV.CompressionCode.push_mul_sum
+#print axioms OWRV.CompressionCode.safe_code_bound
+#print axioms OWRV.VilleTwoArm.dif_mem
+#print axioms OWRV.VilleTwoArm.dif_meas
+#print axioms OWRV.VilleTwoArm.int_unit
+#print axioms OWRV.VilleTwoArm.dif_mean
+#print axioms OWRV.VilleTwoArm.dif_indep
+#print axioms OWRV.VilleTwoArm.ville_two_arm
+#print axioms OWRV.VilleTwoArm.ville_two_arm_alpha
+#print axioms OWRV.UsefulCompression.useful_iff_viable
+#print axioms OWRV.UsefulCompression.useful_compression
+#print axioms OWRV.UsefulCompression.trivial_useful_iff
+#print axioms OWRV.UsefulCompression.useful_compression_full
+#print axioms OWRV.Coupled.xa_conv
+#print axioms OWRV.Coupled.xd_conv
+#print axioms OWRV.Coupled.xC_conv
+#print axioms OWRV.Coupled.hd_quarter
+#print axioms OWRV.Coupled.hd_one_three
+#print axioms OWRV.Coupled.hd_one_six
+#print axioms OWRV.Coupled.hd_one_abs_block
+#print axioms OWRV.Coupled.hd_one_abs_sum
+#print axioms OWRV.Coupled.h_B_delay
+#print axioms OWRV.Coupled.h_B_nodelay
+#print axioms OWRV.Coupled.h_nB_nodelay
+#print axioms OWRV.Coupled.h_nB_delay
+#print axioms OWRV.Coupled.sum_quarter
+#print axioms OWRV.Coupled.sum_threeq
+#print axioms OWRV.Coupled.sum_zero_pow
+#print axioms OWRV.Coupled.h_nonneg
+#print axioms OWRV.Coupled.h_anti
+#print axioms OWRV.Coupled.S_le
+#print axioms OWRV.Coupled.S_tendsto
+#print axioms OWRV.Coupled.sum_le_initial
+#print axioms OWRV.Coupled.sum_le_initial'
+#print axioms OWRV.Coupled.sfac_pos
+#print axioms OWRV.Coupled.L1_pos
+#print axioms OWRV.Coupled.abs_sub_le2
+#print axioms OWRV.Coupled.dr_le
+#print axioms OWRV.Coupled.card_window
+#print axioms OWRV.Coupled.drift_sum_le
+#print axioms OWRV.Coupled.traj_le
+#print axioms OWRV.Coupled.traj_const
+#print axioms OWRV.Coupled.exceed_const
+#print axioms OWRV.Coupled.exceed
+#print axioms OWRV.Coupled.unstable_exceed
+#print axioms OWRV.Coupled.stays_iff
+#print axioms OWRV.Coupled.resource_iff
+#print axioms OWRV.Coupled.viable_iff
+#print axioms OWRV.Coupled.lat_pos
+#print axioms OWRV.Coupled.Hs_eq
+#print axioms OWRV.Coupled.peak_eq
+#print axioms OWRV.Coupled.viable_closed
+#print axioms OWRV.Coupled.brake_necessary
+#print axioms OWRV.Coupled.watcher_redundant
+#print axioms OWRV.Coupled.cost_W
+#print axioms OWRV.Coupled.viable_drop_watcher
+#print axioms OWRV.Coupled.memory_harmful
+#print axioms OWRV.Coupled.memory_helps_noshift
+#print axioms OWRV.Coupled.Hs_le_L1
+#print axioms OWRV.Coupled.Hs_mono
+#print axioms OWRV.Coupled.watcher_helps
+#print axioms OWRV.Coupled.spotlight_helps
+#print axioms OWRV.Coupled.skin_helps
+#print axioms OWRV.Coupled.brake_harmful_nodelay
+#print axioms OWRV.CoupledAblation.mk_ok
+#print axioms OWRV.CoupledAblation.calm_table
+#print axioms OWRV.CoupledAblation.delay_table
+#print axioms OWRV.CoupledAblation.shiftFast_table
+#print axioms OWRV.CoupledAblation.shiftSlow_table
+#print axioms OWRV.CoupledAblation.deadbeatShift_table
+#print axioms OWRV.CoupledAblation.hostile_table
+#print axioms OWRV.CoupledAblation.poor_table
+#print axioms OWRV.CoupledAblation.complementary_MW
+#print axioms OWRV.CoupledAblation.substitutable_SP
+#print axioms OWRV.CoupledAblation.similar_not_same
+#print axioms OWRV.CoupledAblation.harmful_M_B
+#print axioms OWRV.CoupledAblation.not_monotone
+#print axioms OWRV.CoupledAblation.organ_necessity_relative
+#print axioms OWRV.CoupledAblation.brake_nec_suff
+#print axioms OWRV.CoupledAblation.resources_bind
+#print axioms OWRV.CoupledTransfer.xC_linear
+#print axioms OWRV.CoupledTransfer.xC_add
+#print axioms OWRV.CoupledTransfer.xC_err_le
+#print axioms OWRV.CoupledTransfer.macro_micro_gap
+#print axioms OWRV.CoupledTransfer.transfer_viable
+#print axioms OWRV.CoupledTransfer.transfer_failure
+#print axioms OWRV.CoupledTransfer.transfer_intervention
+#print axioms OWRV.CoupledRoles.calm_b
+#print axioms OWRV.CoupledRoles.delay_b
+#print axioms OWRV.CoupledRoles.shiftFast_b
+#print axioms OWRV.CoupledRoles.shiftSlow_b
+#print axioms OWRV.CoupledRoles.deadbeat_b
+#print axioms OWRV.CoupledRoles.hostile_b
+#print axioms OWRV.CoupledRoles.poor_b
+#print axioms OWRV.CoupledRoles.roles_calm
+#print axioms OWRV.CoupledRoles.roles_delay
+#print axioms OWRV.CoupledRoles.roles_shiftFast
+#print axioms OWRV.CoupledRoles.roles_shiftSlow
+#print axioms OWRV.CoupledRoles.roles_deadbeat
+#print axioms OWRV.CoupledRoles.roles_hostile
+#print axioms OWRV.CoupledRoles.roles_poor
+#print axioms OWRV.CoupledRoles.minimal_calm
+#print axioms OWRV.CoupledRoles.minimal_delay
+#print axioms OWRV.CoupledRoles.minimal_shiftFast
+#print axioms OWRV.CoupledRoles.minimal_shiftSlow
+#print axioms OWRV.CoupledRoles.minimal_deadbeat
+#print axioms OWRV.CoupledRoles.minimal_hostile
+#print axioms OWRV.CoupledRoles.minimal_poor
+#print axioms OWRV.CoupledRoles.no_capacity_always_necessary
+#print axioms OWRV.CoupledRoles.no_universal_minimum
+#print axioms OWRV.CoupledRoles.every_role_occurs
+#print axioms OWRV.CoupledRoles.role_flip
+#print axioms OWRV.CoupledPartial.unit_le
+#print axioms OWRV.CoupledPartial.partial_bound
+#print axioms OWRV.CoupledPartial.partial_viable
+#print axioms OWRV.CoupledPartial.resPath_adm
+#print axioms OWRV.CoupledPartial.res_theta
+#print axioms OWRV.CoupledPartial.res_mem
+#print axioms OWRV.CoupledPartial.res_traj
+#print axioms OWRV.CoupledPartial.partial_unstable
+#print axioms OWRV.CoupledPartial.adapt_exact
+#print axioms OWRV.CoupledPartial.no_adapt_without_watcher
+#print axioms OWRV.CoupledPartial.no_baseline_without_memory
+#print axioms OWRV.CoupledPartial.resist_iff
+#print axioms OWRV.CoupledPartial.brake_resistance_nodelay
+#print axioms OWRV.CoupledPartial.perturbed_loop
+#print axioms OWRV.CoupledStochastic.resp_reflect
+#print axioms OWRV.CoupledStochastic.sq_reflect
+#print axioms OWRV.CoupledStochastic.memLp_resp
+#print axioms OWRV.CoupledStochastic.var_resp_eq
+#print axioms OWRV.CoupledStochastic.var_resp
+#print axioms OWRV.CoupledStochastic.mean_resp
+#print axioms OWRV.CoupledStochastic.cheb_resp
+#print axioms OWRV.CoupledStochastic.xC_shock
+#print axioms OWRV.CoupledEndogenous.step_lower
+#print axioms OWRV.CoupledEndogenous.rate_impossible
+#print axioms OWRV.CoupledEndogenous.clip_abs
+#print axioms OWRV.CoupledEndogenous.rate_sufficient
+#print axioms OWRV.CoupledEndogenous.clipPath_is_path
+#print axioms OWRV.CoupledEndogenous.rate_iff
+#print axioms OWRV.CoupledEndogenous.rate_iff_exogenous
+#print axioms OWRV.CoupledEndogenous.regen_closed
+#print axioms OWRV.CoupledEndogenous.eventually_neg
+#print axioms OWRV.CoupledEndogenous.depletion_kills
+#print axioms OWRV.CoupledEndogenous.static_not_recursive
+#print axioms OWRV.CoupledEndogenous.exogenous_sustainable
+#print axioms OWRV.CoupledEndogenous.mode_zero
+#print axioms OWRV.CoupledEndogenous.mode_twice_zero
+#print axioms OWRV.CoupledEndogenous.alternate_two
+#print axioms OWRV.CoupledEndogenous.alternate_run
+#print axioms OWRV.CoupledEndogenous.alternate_unbounded
+#print axioms OWRV.CoupledEndogenous.run_zero_stays
+#print axioms OWRV.CoupledEndogenous.dwell_two_safe
+#print axioms OWRV.CoupledEndogenous.response_lower
+#print axioms OWRV.CoupledEndogenous.drift_sum_ge
+#print axioms OWRV.CoupledEndogenous.afford_impossible
+#print axioms OWRV.CoupledEndogenous.accel_impossible
+#print axioms OWRV.CoupledStochastic.h_zero
+#print axioms OWRV.CoupledStochastic.sum_sq_le
+#print axioms OWRV.CoupledStochastic.stable_fail_le
+#print axioms OWRV.CoupledStochastic.stable_horizon_le
+#print axioms OWRV.CoupledStochastic.hd1_cases
+#print axioms OWRV.CoupledStochastic.hd1_sq
+#print axioms OWRV.CoupledStochastic.hd1_sq_sum
+#print axioms OWRV.CoupledStochastic.nobrake_var_eq
+#print axioms OWRV.CoupledStochastic.nobrake_var_unbounded
+#print axioms OWRV.CoupledStochastic.worst_vs_average
+#print axioms OWRV.CoupledStochastic.sustainable_count
+#print axioms OWRV.RecursiveViability.kern_inv
+#print axioms OWRV.RecursiveViability.strategy_preserves
+#print axioms OWRV.RecursiveViability.recursive_sub_kern
+#print axioms OWRV.RecursiveViability.reach_append
+#print axioms OWRV.RecursiveViability.toStrat_after
+#print axioms OWRV.RecursiveViability.feedback_suffices
+#print axioms OWRV.RecursiveViability.recursive_iff
+#print axioms OWRV.RecursiveViability.leave_doomed
+#print axioms OWRV.RecursiveViability.valence_iff
+#print axioms OWRV.RecursiveViability.kern_mono
+#print axioms OWRV.RecursiveViability.unrestricted_empty
+#print axioms OWRV.RecursiveViability.kern_sub_kernN
+#print axioms OWRV.RecursiveViability.kernN_succ_sub
+#print axioms OWRV.RecursiveViability.kernN_anti
+#print axioms OWRV.RecursiveViability.kern_eq_iInter
+#print axioms OWRV.RecursiveViability.countdown_kernN
+#print axioms OWRV.RecursiveViability.countdown_kern_empty
+#print axioms OWRV.RecursiveViability.finite_horizon_not_recursive
+#print axioms OWRV.ResourceEcology.index_step
+#print axioms OWRV.ResourceEcology.tipping
+#print axioms OWRV.ResourceEcology.sustain_iff
+#print axioms OWRV.ResourceEcology.rescue
+#print axioms OWRV.ResourceEcology.entrant_kills
+#print axioms OWRV.ModelRevision.errs_succ
+#print axioms OWRV.ModelRevision.mem_surv
+#print axioms OWRV.ModelRevision.surv_succ
+#print axioms OWRV.ModelRevision.surv_sub
+#print axioms OWRV.ModelRevision.true_mem
+#print axioms OWRV.ModelRevision.inadequacy_detected
+#print axioms OWRV.ModelRevision.errors_add_card
+#print axioms OWRV.ModelRevision.errors_lt_card
+#print axioms OWRV.ModelRevision.reserve_survives
+#print axioms OWRV.ModelRevision.halving_errors
+#print axioms OWRV.ModelRevision.inadequacy_undetectable
+#print axioms OWRV.ModelRevision.hist_foil
+#print axioms OWRV.ModelRevision.no_universal_predictor
+#print axioms OWRV.ModelRevision.novelty_kills
+#print axioms OWRV.ModelRevision.alias_fatal
+#print axioms OWRV.MultiAgentEvolution.joint_of_guarantee
+#print axioms OWRV.MultiAgentEvolution.cooperation_needed
+#print axioms OWRV.MultiAgentEvolution.agreement_helps
+#print axioms OWRV.MultiAgentEvolution.agreement_is_necessary
+#print axioms OWRV.GenerativeSelf.belief_iff
+#print axioms OWRV.GenerativeSelf.belief_sound
+#print axioms OWRV.GenerativeSelf.belief_exact
+#print axioms OWRV.GenerativeSelf.correct_sub_predict
+#print axioms OWRV.GenerativeSelf.predict_mono
+#print axioms OWRV.GenerativeSelf.imagine_mono
+#print axioms OWRV.GenerativeSelf.imagination_grows
+#print axioms OWRV.GenerativeSelf.hsafe_iff
+#print axioms OWRV.GenerativeSelf.viable_iff_belief_kern
+#print axioms OWRV.GenerativeSelf.belief_policy_suffices
+#print axioms OWRV.GenerativeSelf.belief_kern_anti
+#print axioms OWRV.GenerativeSelf.correction_needed
+#print axioms OWRV.GenerativeSelf.joint_needed
+#print axioms OWRV.GenerativeSelf.post_eq
+#print axioms OWRV.GenerativeSelf.gain_opt
+#print axioms OWRV.GenerativeSelf.extremes_worse
+#print axioms OWRV.GenerativeSelf.uncorrected_unbounded
+#print axioms OWRV.GenerativeSelf.corrected_bounded
+#print axioms OWRV.GenerativeSelf.sim_sound
+#print axioms OWRV.GenerativeSelf.sim_unsound
+#print axioms OWRV.GenerativeSelf.selfmodel_unsound
+#print axioms OWRV.GenerativeSelf.sensor_valuation_fatal
+#print axioms OWRV.EvolutionaryTrap.hist_length
+#print axioms OWRV.EvolutionaryTrap.same_hist
+#print axioms OWRV.EvolutionaryTrap.hot_stove
+#print axioms OWRV.EvolutionaryTrap.escape_iff_explores
+#print axioms OWRV.EvolutionaryTrap.cnt_succ
+#print axioms OWRV.EvolutionaryTrap.cnt_mono
+#print axioms OWRV.EvolutionaryTrap.cnt_unbounded
+#print axioms OWRV.EvolutionaryTrap.no_free_escape
+#print axioms OWRV.EvolutionaryTrap.lethal_first
+#print axioms OWRV.EvolutionaryTrap.rate_bound
+#print axioms OWRV.EvolutionaryTrap.act_periodic
+#print axioms OWRV.EvolutionaryTrap.cnt_periodic
+#print axioms OWRV.EvolutionaryTrap.explore_sustainable
+#print axioms OWRV.EvolutionaryTrap.blind_fails
+#print axioms OWRV.AdaptiveCompression.irrelevant_code
+#print axioms OWRV.AdaptiveCompression.relevant_code
+#print axioms OWRV.AdaptiveCompression.predictable_not_valuable
+#print axioms OWRV.AdaptiveCompression.full_breakeven
+#print axioms OWRV.AdaptiveCompression.revise_beats_full
+#print axioms OWRV.AdaptiveCompression.free_tracking_wins
+#print axioms OWRV.AdaptiveCompression.rate_threshold
+#print axioms OWRV.AdaptiveCompression.threshold_mono
+#print axioms OWRV.AdaptiveCompression.revise_only_viable
+#print axioms OWRV.SensingRate.exists_cell
+#print axioms OWRV.SensingRate.cell_spec
+#print axioms OWRV.SensingRate.cell_safe
+#print axioms OWRV.SensingRate.count_needed
+#print axioms OWRV.SensingRate.step_iff
+#print axioms OWRV.SensingRate.forever_iff
+#print axioms OWRV.SensingRate.messages_iff
+#print axioms OWRV.SensingRate.bits_forever_iff
+#print axioms OWRV.SensingRate.blind_dies
+#print axioms OWRV.SensingRate.sensor_error_iff
+#print axioms OWRV.SensingRate.critical_error
+#print axioms OWRV.ControlEntropy.ent_eq
+#print axioms OWRV.ControlEntropy.mC_nonneg
+#print axioms OWRV.ControlEntropy.J_zero
+#print axioms OWRV.ControlEntropy.J_eq
+#print axioms OWRV.ControlEntropy.cond_nonneg
+#print axioms OWRV.ControlEntropy.cond_sum
+#print axioms OWRV.ControlEntropy.cond_chain
+#print axioms OWRV.ControlEntropy.ent_mix_ge
+#print axioms OWRV.ControlEntropy.mC_sum
+#print axioms OWRV.ControlEntropy.closed_eq
+#print axioms OWRV.ControlEntropy.touchette_lloyd
+#print axioms OWRV.ControlEntropy.ent_nonneg
+#print axioms OWRV.ControlEntropy.img_nonneg
+#print axioms OWRV.ControlEntropy.img_sum
+#print axioms OWRV.ControlEntropy.openSet_bdd
+#print axioms OWRV.ControlEntropy.touchette_lloyd_sup
+#print axioms OWRV.ControlEntropy.mX_eq_mix
+#print axioms OWRV.ControlEntropy.mi_nonneg
+#print axioms OWRV.ControlEntropy.ent_le_entJ
+#print axioms OWRV.ControlEntropy.mi_le_log_card
+#print axioms OWRV.ControlEntropy.reduction_le_messages
+#print axioms OWRV.ControlEntropy.cnot_tight
+#print axioms OWRV.ControlEntropy.log_four
+#print axioms OWRV.ControlEntropy.same_state_fails
+#print axioms OWRV.GrowthValue.mi_eq
+#print axioms OWRV.GrowthValue.mix_mean
+#print axioms OWRV.GrowthValue.J_le_mC
+#print axioms OWRV.GrowthValue.J_le_mX
+#print axioms OWRV.GrowthValue.mix_dist
+#print axioms OWRV.GrowthValue.mix_survives
+#print axioms OWRV.GrowthValue.value_le_mi
+#print axioms OWRV.GrowthValue.mean_diag
+#print axioms OWRV.GrowthValue.kelly_blind
+#print axioms OWRV.GrowthValue.kelly_cue
+#print axioms OWRV.GrowthValue.kelly_value_eq
+#print axioms OWRV.GrowthValue.indiv_eq
+#print axioms OWRV.GrowthValue.indiv_value_le
+#print axioms OWRV.GrowthValue.log_eight
+#print axioms OWRV.GrowthValue.mi_Jxy
+#print axioms OWRV.GrowthValue.indiv_beats_mi
+#print axioms OWRV.SensingRate.vol_fat
+#print axioms OWRV.SensingRate.hist_congr
+#print axioms OWRV.SensingRate.reach_step
+#print axioms OWRV.SensingRate.grow
+#print axioms OWRV.SensingRate.known_start_iff
+#print axioms OWRV.Scrambling.st_succ
+#print axioms OWRV.Scrambling.st_one
+#print axioms OWRV.Scrambling.hist_clean
+#print axioms OWRV.Scrambling.first_scrambled_fatal
+#print axioms OWRV.Scrambling.scramble_iff
+#print axioms OWRV.Scrambling.wt_nonneg
+#print axioms OWRV.Scrambling.wt_sum
+#print axioms OWRV.Scrambling.wt_clean
+#print axioms OWRV.Scrambling.wt_first
+#print axioms OWRV.Scrambling.separation
+#print axioms OWRV.DataRate.len
+#print axioms OWRV.DataRate.diff
+#print axioms OWRV.DataRate.radius_lower
+#print axioms OWRV.DataRate.R_pos
+#print axioms OWRV.DataRate.zoom
+#print axioms OWRV.DataRate.stabilise_iff
+#print axioms OWRV.ViabilityUndecidable.haltSys_iterate
+#print axioms OWRV.ViabilityUndecidable.haltSys_fail_primrec
+#print axioms OWRV.ViabilityUndecidable.haltSys_viable_iff
+#print axioms OWRV.ViabilityUndecidable.viability_undecidable
+#print axioms OWRV.ViabilityUndecidable.viability_not_re
+#print axioms OWRV.ViabilityUndecidable.failure_re
+#print axioms OWRV.ViabilityUndecidable.horizon_decidable
+#print axioms OWRV.ViabilityUndecidable.visited_early
+#print axioms OWRV.ViabilityUndecidable.finite_viable_iff
+#print axioms OWRV.ViabilityUndecidable.finite_decidable
+#print axioms OWRV.PriceFisher.centred
+#print axioms OWRV.PriceFisher.price
+#print axioms OWRV.PriceFisher.fisher_eq
+#print axioms OWRV.PriceFisher.var_nonneg
+#print axioms OWRV.PriceFisher.fisher
+#print axioms OWRV.PriceFisher.rep_sum
+#print axioms OWRV.PriceFisher.rep_mean_up
+#print axioms OWRV.Consensus.le_hi
+#print axioms OWRV.Consensus.lo_le
+#print axioms OWRV.Consensus.spread_nonneg
+#print axioms OWRV.Consensus.sum_gap_hi
+#print axioms OWRV.Consensus.sum_gap_lo
+#print axioms OWRV.Consensus.step_le_hi
+#print axioms OWRV.Consensus.lo_le_step
+#print axioms OWRV.Consensus.hi_step_le
+#print axioms OWRV.Consensus.lo_le_lo_step
+#print axioms OWRV.Consensus.step_le_mix
+#print axioms OWRV.Consensus.mix_le_step
+#print axioms OWRV.Consensus.spread_step
+#print axioms OWRV.Consensus.spread_iter
+#print axioms OWRV.Consensus.consensus
+#print axioms OWRV.Allocation.gibbs
+#print axioms OWRV.Allocation.kelly
+#print axioms OWRV.Allocation.jensen_log
+#print axioms OWRV.Homeostasis.prop_offset
+#print axioms OWRV.Homeostasis.prop_offset_ne
+#print axioms OWRV.Homeostasis.integral_fixed
+#print axioms OWRV.Homeostasis.integral_error
+#print axioms OWRV.Homeostasis.integral_converges
+#print axioms OWRV.Homeostasis.overgain_no_converge
+#print axioms OWRV.Variety.requisite_variety
+#print axioms OWRV.Variety.perfect_needs
+#print axioms OWRV.ErrorThreshold.den_ge
+#print axioms OWRV.ErrorThreshold.step_nonneg
+#print axioms OWRV.ErrorThreshold.step_le
+#print axioms OWRV.ErrorThreshold.extinct
+#print axioms OWRV.ErrorThreshold.fixed
+#print axioms OWRV.ErrorThreshold.xstar_pos_iff
+#print axioms OWRV.ErrorThreshold.xstar_le_one
+#print axioms OWRV.ErrorThreshold.step_mono
+#print axioms OWRV.ErrorThreshold.grows_below
+#print axioms OWRV.ErrorThreshold.persist
+#print axioms OWRV.ErrorThreshold.threshold_len
+#print axioms OWRV.SystemsMath.band_kern
+#print axioms OWRV.SystemsMath.integral_kern
+#print axioms OWRV.SystemsMath.unregulable_empty
+#print axioms OWRV.SystemsMath.consensus_viable
+#print axioms OWRV.SystemsMath.master_viable
+#print axioms OWRV.SystemsMath.master_not_viable
+#print axioms OWRV.OpenWorldViability.uviable_iff
+#print axioms OWRV.OpenWorldViability.uviable_known
+#print axioms OWRV.OpenWorldViability.switching_uviable
+#print axioms OWRV.OpenWorldViability.sandwich
+#print axioms OWRV.OpenWorldViability.novelty_unviable
+#print axioms OWRV.OpenWorldViability.repeat_switching
+#print axioms OWRV.OpenWorldViability.repeat_unknown
+#print axioms OWRV.OpenWorldViability.blind_known
+#print axioms OWRV.OpenWorldViability.blind_unknown
+#print axioms OWRV.OpenWorldViability.gaps_strict
+#print axioms OWRV.OpenWorldViability.necessary_up
+#print axioms OWRV.OpenWorldViability.sufficient_down
+#print axioms OWRV.OpenWorldViability.not_necessary_iff
+#print axioms OWRV.OpenWorldViability.benign_kern
+#print axioms OWRV.OpenWorldViability.benign_necessary_iff
+#print axioms OWRV.OpenWorldViability.hostile_sufficient_iff
+#print axioms OWRV.OpenWorldViability.fiveOrgan_iff
+#print axioms OWRV.OpenWorldViability.fiveOrgan_refuted
+#print axioms OWRV.OpenWorldViability.fiveOrgan_up
+#print axioms OWRV.OpenWorldViability.kern_action_mono
+#print axioms OWRV.KernelBridges.kern_iff_run
+#print axioms OWRV.KernelBridges.drift_kern_iff
+#print axioms OWRV.KernelBridges.drift_kern_empty
+#print axioms OWRV.KernelBridges.resource_kern_iff_sustainable
+#print axioms OWRV.KernelBridges.resource_kern_iff
+#print axioms OWRV.KernelBridges.prod_kern
+#print axioms OWRV.KernelBridges.env_resource_kern_iff
+#print axioms OWRV.CapacityCost.upkeep_necessary
+#print axioms OWRV.CapacityCost.edge_viable
+#print axioms OWRV.CapacityCost.kern_nonempty_iff
+#print axioms OWRV.CapacityCost.upkeep_shrinks
+#print axioms OWRV.CapacityCost.income_enlarges
+#print axioms OWRV.CapacityCost.kern_eq
+#print axioms OWRV.CapacityCost.reconfig_enlarges
+#print axioms OWRV.CapacityCost.clip_of_mem
+#print axioms OWRV.CapacityCost.clip_le
+#print axioms OWRV.CapacityCost.reconf_upkeep_necessary
+#print axioms OWRV.CapacityCost.reconf_viable
+#print axioms OWRV.CapacityCost.reserve_decides
+#print axioms OWRV.EdgeCapacity.potential_le
+#print axioms OWRV.EdgeCapacity.capacity_necessary
+#print axioms OWRV.EdgeCapacity.edge_kern_iff
+#print axioms OWRV.EdgeCapacity.reserve_decides'
+#print axioms OWRV.ProbSandwich.ind_le
+#print axioms OWRV.ProbSandwich.pStrat_le_known
+#print axioms OWRV.ProbSandwich.pKnown_le_one
+#print axioms OWRV.ProbSandwich.pStrat_nonneg
+#print axioms OWRV.ProbSandwich.safeFor_mono
+#print axioms OWRV.ProbSandwich.switching_one
+#print axioms OWRV.ProbSandwich.pStrat_eq_known_iff
+#print axioms OWRV.ProbSandwich.blind_gap
+#print axioms OWRV.HazardMixture.mix_mem
+#print axioms OWRV.HazardMixture.mix_lower
+#print axioms OWRV.HazardMixture.mix_budget
+#print axioms OWRV.HazardMixture.surv_le_pow
+#print axioms OWRV.HazardMixture.mix_le_lose
+#print axioms OWRV.HazardMixture.lose_world
+#print axioms OWRV.IdentifyValue.mix_le_lose_set
+#print axioms OWRV.IdentifyValue.weight_le_one
+#print axioms OWRV.IdentifyValue.committed_loses
+#print axioms OWRV.IdentifyValue.identify_value
+#print axioms OWRV.IdentifyValue.identify_value_all
+#print axioms OWRV.IdentifyValue.match_example
+#print axioms OWRV.LearnCost.learnHaz_mem
+#print axioms OWRV.LearnCost.learn_budget
+#print axioms OWRV.LearnCost.learn_mix
+#print axioms OWRV.LearnCost.surv_le_first
+#print axioms OWRV.LearnCost.learn_loss_real
+#print axioms OWRV.LearnCost.learn_value
+#print axioms OWRV.LearnCost.learn_beats
+#print axioms OWRV.LearnCost.commit_beats_learn
+#print axioms OWRV.LearnCost.match_threshold

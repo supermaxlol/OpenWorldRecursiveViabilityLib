@@ -1,6 +1,12 @@
-# cybernetics — machine-checked results on organs of a viable agent
+# OpenWorldRecursiveViabilityLib: machine-checked open-world recursive viability
 
-A Lean 4 + Mathlib library of theorems about what a goal-directed agent needs to stay viable:
+A Lean 4 + Mathlib library (Lake package `OpenWorldRecursiveViabilityLib`, import root
+`OpenWorldRecursiveViability`, namespace `OWRV`). Its framework is Open-World Recursive Viability (OWRV): what an
+agent must do to stay viable when it does not know which world it is in and the world can change. The five-organ
+architecture is one testable hypothesis inside that framework, not an assumption of the library; most of its
+real-system predictions fail (see below).
+
+The library contains theorems about what a goal-directed agent needs to stay viable:
 memory, a checker ("Watcher"), a brake (feedback with delay), a skin (bounded exposure), a
 spotlight (limited attention), and how these combine. A second half asks when a coarse,
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
@@ -8,7 +14,7 @@ statistical tests of that, with their error rates proved.
 
 **972 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
-`FiveOrgans/Audit.lean`).
+`OpenWorldRecursiveViability/Audit.lean`).
 
 ## What the proofs show, and what they do not
 
@@ -123,6 +129,34 @@ tested: no real counterpart was found); that the intervention predictions are ca
 In one sentence: a formally verified, reproducible viability model that proves general limits on prediction and
 separates worst-case from practical necessity; its real-world content is narrow (context-dependent need), and its
 fixed-cost assumption is falsified by real data.
+
+## Layout
+
+Until 2026-11-30 the repository was called `cybernetics`, the library `FiveOrgans` and the namespace `FiveOrgans`.
+Theorem names are unchanged except for the prefix: `FiveOrgans.X.thm` is now `OWRV.X.thm`. Files are grouped by
+topic:
+
+```
+OpenWorldRecursiveViability/
+  Core/          viability kernels, stochastic viability, recursive viability, the OWRV sandwich, kernel bridges
+  World/         unknown worlds under a prior: probabilistic sandwich, hazard mixtures, value and cost of identification
+  Resources/     capacity cost, the edge kernel with buyable capacity, resource ecology, allocation
+  Dynamics/      agent and environment that change together, model revision, multi-agent evolution, traps
+  Classical/     Price–Fisher, consensus, homeostasis, requisite variety, error threshold
+  CrossScale/    the cross-scale map φ, lumpability, Markov order, fading memory
+  Statistics/    concentration inequalities and anytime-valid tests used by the φ tests
+  Information/   predictive compression, sensing rate, data rate, control and entropy
+  Architectures/FiveOrgan/   the five-organ hypothesis: Memory, Watcher, Brake, Skin, Spotlight, TwoSpeed and their combinations
+  Audit.lean     `#print axioms` for every audited statement
+```
+
+Known dependency to remove later: the `Information/` modules import `Architectures/FiveOrgan/MemoryViability`
+(for the memory-adequacy notion), so they are not yet architecture-independent.
+
+`FiveOrgans/CoupledEndogenous.lean` is kept byte-for-byte as a frozen snapshot, because the pre-registration in
+`analysis/coevolution/` hashes it at that path. It is not part of the build. The library copy is
+`OpenWorldRecursiveViability/Dynamics/CoupledEndogenous.lean`, identical apart from the namespace prefix. Comments in
+the frozen analysis scripts still use the old names.
 
 ## Modules
 
@@ -386,7 +420,7 @@ Requires [elan](https://github.com/leanprover/elan). The toolchain (Lean 4.35.0)
 
 ```
 lake exe cache get      # prebuilt Mathlib
-lake build              # builds every module (FiveOrgans.lean imports them all)
+lake build              # builds every module (OpenWorldRecursiveViability.lean imports them all)
 scripts/audit.sh        # rebuilds and regenerates AXIOM_AUDIT.txt
 ```
 

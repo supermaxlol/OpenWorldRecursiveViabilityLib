@@ -17,7 +17,7 @@ jobs:
       - name: Axiom audit matches the committed AXIOM_AUDIT.txt, 0 sorry
         shell: bash
         run: |
-          lake env lean FiveOrgans/Audit.lean > audit_ci.txt
+          lake env lean OpenWorldRecursiveViability/Audit.lean > audit_ci.txt
           echo "theorems: $(grep -cE 'depends on axioms|does not depend' audit_ci.txt)"
           ! grep -q sorryAx audit_ci.txt
           # compare the theorem lines only (the committed file also has a header and an OK line)

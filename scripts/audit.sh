@@ -3,5 +3,5 @@
 set -e
 lake exe cache get
 lake build
-lake env lean FiveOrgans/Audit.lean > AXIOM_AUDIT.txt
+lake env lean OpenWorldRecursiveViability/Audit.lean > AXIOM_AUDIT.txt
 echo "theorems: $(grep -cE 'depends on axioms|does not depend' AXIOM_AUDIT.txt)  sorryAx: $(grep -c sorryAx AXIOM_AUDIT.txt || true)"

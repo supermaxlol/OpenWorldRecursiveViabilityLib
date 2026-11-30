@@ -1,6 +1,9 @@
-name = "cybernetics"
-version = "0.1.0"
-defaultTargets = ["FiveOrgans"]
+name = "OpenWorldRecursiveViabilityLib"
+version = "0.2.0"
+description = "Lean 4 + Mathlib library of machine-checked results on open-world recursive viability: survival, identification, capacity and control under an unknown, changing world."
+keywords = ["viability", "control-theory", "cybernetics", "adaptive-systems", "formal-verification"]
+license = "MIT"
+defaultTargets = ["OpenWorldRecursiveViability"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,4 +14,4 @@ scope = "leanprover-community"
 rev = "v4.35.0"
 
 [[lean_lib]]
-name = "FiveOrgans"
+name = "OpenWorldRecursiveViability"
