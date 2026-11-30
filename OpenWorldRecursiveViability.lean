@@ -116,3 +116,4 @@ import OpenWorldRecursiveViability.Resources.SharedReserve
 import OpenWorldRecursiveViability.Classical.BarrierPricing
 import OpenWorldRecursiveViability.World.IdentifySurvival
 import OpenWorldRecursiveViability.World.IdentifyShannon
+import OpenWorldRecursiveViability.Information.NoisyProbe

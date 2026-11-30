@@ -1065,3 +1065,6 @@
 'OWRV.IdentifyShannon.kraft_shLen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRV.IdentifyShannon.shannon_code' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRV.IdentifyShannon.optimal_within_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.NoisyProbe.lik_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.NoisyProbe.noisy_half_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.NoisyProbe.guess_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
