@@ -113,6 +113,7 @@ import OpenWorldRecursiveViability.Resources.EdgeSlack
 import OpenWorldRecursiveViability.Resources.SharedReserve
 import OpenWorldRecursiveViability.Classical.BarrierPricing
 import OpenWorldRecursiveViability.World.IdentifySurvival
+import OpenWorldRecursiveViability.World.IdentifyShannon
 
 open OWRV
 
@@ -1187,3 +1188,21 @@ open OWRV
 #print axioms OWRV.IdentifySurvival.pow_rpow_swap
 #print axioms OWRV.IdentifySurvival.survival_hazard
 #print axioms OWRV.IdentifySurvival.uniform_survival
+
+-- World/IdentifyShannon
+#print axioms OWRV.IdentifyShannon.length_bits
+#print axioms OWRV.IdentifyShannon.bits_prefix
+#print axioms OWRV.IdentifyShannon.bits_inj
+#print axioms OWRV.IdentifyShannon.prec_irrefl
+#print axioms OWRV.IdentifyShannon.prec_trans
+#print axioms OWRV.IdentifyShannon.prec_le
+#print axioms OWRV.IdentifyShannon.prec_total
+#print axioms OWRV.IdentifyShannon.cnum_ge
+#print axioms OWRV.IdentifyShannon.cnum_lt
+#print axioms OWRV.IdentifyShannon.length_code
+#print axioms OWRV.IdentifyShannon.code_not_prefix
+#print axioms OWRV.IdentifyShannon.kraft_converse
+#print axioms OWRV.IdentifyShannon.half_pow_shLen_le
+#print axioms OWRV.IdentifyShannon.kraft_shLen
+#print axioms OWRV.IdentifyShannon.shannon_code
+#print axioms OWRV.IdentifyShannon.optimal_within_one
