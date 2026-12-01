@@ -159,4 +159,29 @@ theorem match_threshold {c c₀ : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1) (h00 : 0 �
     exact commit_beats_learn hp h1 Nat.one_pos hℓ hg (lam0 := c₀) (fun _ => le_rfl) hk
       (by linarith) n
 
+/-- **At the threshold `c₀ = 1/2` committing weakly wins.** In the two-world example of
+`match_threshold`, with one probing step of hazard exactly `1/2`, each committed strategy survives at
+least as well as learning at every horizon `≥ 1`. (Equality can hold, e.g. at `c = 1`.) -/
+theorem match_threshold_edge {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1) (n : ℕ) (σ : Bool) :
+    mix (fun _ => 1 / 2) (learnHaz 1 (fun _ _ => (1 / 2 : ℝ)) (fun ω => matchHaz c ω ω)) (n + 1) ≤
+      mix (fun _ => 1 / 2) (matchHaz c σ) (n + 1) := by
+  have hp : ∀ ω : Bool, (0 : ℝ) ≤ 1 / 2 := fun _ => by norm_num
+  have h1 : ∑ _ω : Bool, (1 / 2 : ℝ) = 1 := by simp
+  have hh : ∀ σ ω i, 0 ≤ matchHaz c σ ω i ∧ matchHaz c σ ω i ≤ 1 := fun σ ω i => by
+    unfold matchHaz; split_ifs <;> constructor <;> linarith
+  have hℓ : ∀ (ω : Bool) (i : ℕ), 0 ≤ (fun _ _ => (1 / 2 : ℝ) : Bool → ℕ → ℝ) ω i ∧
+      (fun _ _ => (1 / 2 : ℝ) : Bool → ℕ → ℝ) ω i ≤ 1 := fun _ _ => by norm_num
+  have hg : ∀ ω i, 0 ≤ matchHaz c ω ω i ∧ matchHaz c ω ω i ≤ 1 := fun ω i => hh ω ω i
+  have hL := learn_loss_real hp h1 Nat.one_pos hℓ hg (lam0 := 1 / 2) (fun _ => le_rfl) n
+  have hk : 1 - 1 / 2 ≤ mix (fun _ => 1 / 2) (matchHaz c σ) (n + 1) := by
+    have hself : surv (matchHaz c σ σ) (n + 1) = 1 := by
+      have : matchHaz c σ σ = fun _ => 0 := by funext i; simp [matchHaz]
+      rw [this, surv_const]; simp
+    have hother := (surv_mem (matchHaz c σ (!σ)) (hh σ (!σ)) (n + 1)).1
+    unfold mix
+    rw [Fintype.sum_bool]
+    cases σ <;> simp only [Bool.not_true, Bool.not_false] at hself hother ⊢ <;>
+      nlinarith [hself, hother]
+  linarith
+
 end OWRV.LearnCost

@@ -117,6 +117,8 @@ import OpenWorldRecursiveViability.World.IdentifyShannon
 import OpenWorldRecursiveViability.Information.NoisyProbe
 import OpenWorldRecursiveViability.Information.GoodRegulator
 import OpenWorldRecursiveViability.Resources.EdgeClimb
+import OpenWorldRecursiveViability.Resources.ClimbKernel
+import OpenWorldRecursiveViability.Resources.OverAdaptation
 import OpenWorldRecursiveViability.Dynamics.InternalModel
 import OpenWorldRecursiveViability.Information.NoisyProbeBound
 
@@ -1100,6 +1102,7 @@ open OWRV
 #print axioms OWRV.LearnCost.learn_beats
 #print axioms OWRV.LearnCost.commit_beats_learn
 #print axioms OWRV.LearnCost.match_threshold
+#print axioms OWRV.LearnCost.match_threshold_edge
 -- Predict
 #print axioms OWRV.Predict.seqProb_pos
 #print axioms OWRV.Predict.logLoss_eq
@@ -1242,3 +1245,27 @@ open OWRV
 #print axioms OWRV.NoisyProbe.lik_le
 #print axioms OWRV.NoisyProbe.noisy_bound
 #print axioms OWRV.NoisyProbe.probes_needed
+
+-- Resources/ClimbKernel
+#print axioms OWRV.ClimbKernel.climb_succ'
+#print axioms OWRV.ClimbKernel.climb_sub
+#print axioms OWRV.ClimbKernel.climb_telescope
+#print axioms OWRV.ClimbKernel.climb_necessary
+#print axioms OWRV.ClimbKernel.climb_kern_iff
+#print axioms OWRV.ClimbKernel.timing_necessary
+#print axioms OWRV.ClimbKernel.buy_step
+#print axioms OWRV.ClimbKernel.climb_kern_iff_buy
+
+-- Resources/OverAdaptation
+#print axioms OWRV.OverAdaptation.err_nonneg
+#print axioms OWRV.OverAdaptation.err_phase1
+#print axioms OWRV.OverAdaptation.err_le
+#print axioms OWRV.OverAdaptation.survives_iff
+#print axioms OWRV.OverAdaptation.full_adaptation_dies
+#print axioms OWRV.OverAdaptation.full_adaptation_short_run
+#print axioms OWRV.OverAdaptation.minimal_adaptation_dies
+#print axioms OWRV.OverAdaptation.interior_optimum
+#print axioms OWRV.OverAdaptation.sooner_switch_easier
+#print axioms OWRV.OverAdaptation.least_capacity_mono
+#print axioms OWRV.OverAdaptation.robust_iff
+#print axioms OWRV.OverAdaptation.reversible_reserve
