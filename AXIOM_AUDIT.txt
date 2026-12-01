@@ -1083,3 +1083,6 @@
 'OWRV.InternalModel.internal_model' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRV.InternalModel.internal_model_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRV.InternalModel.scalar_tracks' depends on axioms: [propext, Quot.sound]
+'OWRV.NoisyProbe.lik_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.NoisyProbe.noisy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.NoisyProbe.probes_needed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -118,6 +118,7 @@ import OpenWorldRecursiveViability.Information.NoisyProbe
 import OpenWorldRecursiveViability.Information.GoodRegulator
 import OpenWorldRecursiveViability.Resources.EdgeClimb
 import OpenWorldRecursiveViability.Dynamics.InternalModel
+import OpenWorldRecursiveViability.Information.NoisyProbeBound
 
 open OWRV
 
@@ -1236,3 +1237,8 @@ open OWRV
 #print axioms OWRV.InternalModel.internal_model
 #print axioms OWRV.InternalModel.internal_model_family
 #print axioms OWRV.InternalModel.scalar_tracks
+
+-- Information/NoisyProbeBound
+#print axioms OWRV.NoisyProbe.lik_le
+#print axioms OWRV.NoisyProbe.noisy_bound
+#print axioms OWRV.NoisyProbe.probes_needed

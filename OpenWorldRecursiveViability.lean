@@ -120,3 +120,4 @@ import OpenWorldRecursiveViability.Information.NoisyProbe
 import OpenWorldRecursiveViability.Information.GoodRegulator
 import OpenWorldRecursiveViability.Resources.EdgeClimb
 import OpenWorldRecursiveViability.Dynamics.InternalModel
+import OpenWorldRecursiveViability.Information.NoisyProbeBound
