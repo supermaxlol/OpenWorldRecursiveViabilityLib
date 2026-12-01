@@ -18,9 +18,9 @@ This counting bound is weaker than the channel-capacity bound `1 − H₂(ε)` b
 (Shannon), which is not proved here. A statement about the probe model only.
 -/
 
-namespace OWRV.NoisyProbe
+namespace OWRV.NoisyProbeBound
 
-open Finset
+open Finset OWRV.NoisyProbe
 
 variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω] {T : ℕ}
 
@@ -72,4 +72,4 @@ theorem probes_needed [Nonempty Ω] {ε s : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1 
         mul_le_mul_of_nonneg_left this hn.le
     _ = (2 * (1 - ε)) ^ T := by field_simp
 
-end OWRV.NoisyProbe
+end OWRV.NoisyProbeBound

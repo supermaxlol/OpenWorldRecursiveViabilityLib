@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1109 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1267 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -94,17 +94,44 @@ Six further modules extend the framework (43 statements):
   amount in between survives (`interior_optimum`), and a sooner switch needs less of it. If the capacity could be
   cut at the switch, full adaptation would survive (`reversible_reserve`). Whether a switch is likely is not modelled.
   The cells tested in claim 9 below switch unneeded capacity off, which is the reversible case.
+* **Inducible capacity** (`InducibleCapacity.lean`): switching capacity off when demand is low, at the price of a
+  latency to switch it back on. Each policy (always on, or inducible) can be the only one that survives.
+* **Five features, five functions, or exploited** (`ReflexiveFive.lean`): for any system, outside the viability
+  kernel every policy has an admissible run that leaves the safe set (`exploited`). In the coupled model, with
+  exposure, hidden drift, overload, delay and change all present, every configuration lacking a function is not
+  viable (`all_features_all_functions`); switching one feature off frees the matching function, and the rows are
+  not one-to-one (`rows_not_one_to_one`). One linear worst-case model: consistent and non-vacuous, not a law.
+* **Learn once** (`LearnOnce.lean`): viability is monotone in the world's features: a configuration viable in a
+  world is viable in every easier one (`viable_mono`), so the full five built for `hostile` survive every
+  admissible easier world (`five_everywhere_easier`). Only inside the feature family.
+* **Theatre** (`Theatre.lean`): a monitor the policy ignores reaches exactly the bare system's states; with full
+  observation a monitor never changes the kernel (`full_obs_kern`); with partial observation it can be necessary
+  (`partial_obs_monitor_needed`). A Watcher's value comes from hidden state.
+* **The gradient is the budget** (`Gradient.lean`): with a zero budget only the empty configuration can be
+  viable; the hostile world is survivable iff income ≥ 1/2, and with a Carnot budget iff
+  T_h/T_c ≥ Q/(Q − 1/2) (`hostile_min_gradient`). The Carnot cap is a physics input, assumed.
+* **What a Watcher is worth** (`WatcherKL.lean`): a stale code costs exactly KL(p‖q) per step (`excess_eq_kl`);
+  a Watcher with cost c and detection delay d is worth having iff c < (T − d)·KL (`watcher_worth_iff`); no shift,
+  no Watcher. The detection-delay bound in `worth_of_delay_bound` is assumed, not proved.
+* **Spending more is not surviving better** (`MaxSpend.lean`): an affordable extra Brake kills a viable
+  configuration in the undelayed world (`spend_more_dies`). The model does not imply maximum entropy production.
+* **Stacking and nesting** (`Stacking.lean`, `StackClosure.lean`, `Nesting.lean`): towers of implementing levels
+  keep verdicts; with finitely many organ kinds a build rule stabilises after at most |Org| levels
+  (`stabilizes`); under the rule "slow memory below gives skin above", a missing organ propagates upward. The
+  build rule is a hypothesis, not derived from biology.
 
 Not yet in Lean: adaptive (optional-stopping) identification, infinite world classes, and the exact
 capacity kernel with income slack or with upkeep that grows with capacity. Below the edge at zero slack the kernel
 is exact (`ClimbKernel.lean`).
 
-## What can be claimed (status 2026-12-01)
+## What can be claimed (status 2026-12-02)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1109 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1267 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
-   of identifying the world, exact capacity kernels at zero income slack, and over-adaptation.
+   of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
+   five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
+   the information value of a Watcher, and stacking of levels.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -259,6 +286,21 @@ GoodRegulator.lean      finite Conant–Ashby: among regulators minimising outco
 InternalModel.lean      discrete linear internal model principle: exactly tracking a^k forces a to be an eigenvalue of the internal dynamics (internal_model); s tracked generators need dimension ≥ s (internal_model_family)
 EscapeKernel.lean       the filled Julia set of z² + c (‖c‖ ≤ 2) is the viability kernel of the radius-2 disc (filled_eq_kern); a perturbing world can only shrink it (noisy_sub_filled)
 ClimbKernel.lean        exact kernel below the edge at zero slack: a potential bound is necessary at every horizon (climb_necessary); viable iff the bound holds at the landing horizon and the landing capacity is affordable by then (climb_kern_iff_buy; timing_necessary): climb with no response, buy on the last step, land
+InducibleCapacity.lean  switch capacity off when demand is low, latency L to re-induce: episode safe iff L(d₁ − d₂) ≤ X (episode_safe_iff); inducible saves c(d₁ − d₂)(L + U) per cycle (saving); each policy can be the only survivor (inducible_wins, constitutive_wins); longest latency X/(d₁ − d₂) (max_latency)
+MurrayLaw.lean          Murray's law: optimal radius iff r³ = KQ (opt_iff_cube); r₀³ = Σ rᵢ³ at junctions (murray); a segment is optimal iff it senses one fixed wall shear, so the local rule is the global optimum (network_opt_iff)
+MurrayGeneral.lean      general exponents: transport W·r^(−m), upkeep B r², weighted AM–GM minimum (cost_min); branch law r₀^α = Σ rᵢ^α with α = (m+2)/p (branch_law); laminar α = 3, rough 7/3, Blasius 27/11
+SurvivalSelection.lean  selection by survival: survivor mean shift = Cov(surv, z)/P(survive) (select_shift); a necessary trait fixes in one round (necessary_fixes); a rise shows correlation, not necessity
+TuringInstability.lean  2×2 reaction–diffusion: stable when mixed, some mode unstable iff Dv a + Du d > 0 and (Dv a + Du d)² > 4 Du Dv det J (turing_iff); equal diffusion never destabilises; the inhibitor must spread faster (inhibitor_faster)
+GoldenEdge.lean         delayed-brake edge kEdge d = 1/(longest diagonal of the regular (2d+1)-gon) (kEdge_eq_inv_diag); kEdge 2 = φ⁻¹ (kEdge_two_golden)
+Stacking.lean           towers of levels: the bottom implements every level (tower, tower_viable); n units meet demand D iff D ≤ nc (meet_iff); capability profiles: drop an organ loses a world iff it is the only one serving some demand (drop_loses_iff)
+StackClosure.lean       organs built from the level below by a rule B: monotone B never loses organs (lvl_mono); with finitely many kinds the organ set stops changing after ≤ |Org| levels (stabilizes); under "skin needs slow memory below" a missing organ propagates up (missing_propagates, missing_kills_next); capacity ≥ c₀·2ⁿ (cap_tower_ge)
+Nesting.lean            cell → animal → mind → society with the five named organs: a five-organ cell gives five at every level (all_five_everywhere); a cell line without slow memory has no skin above (amnesiac_no_skin). The build rule is a hypothesis
+ReflexiveFive.lean      any system: in the kernel iff some policy keeps every reachable state safe (unexploitable_iff); outside it every policy is exploited (exploited). Coupled model: all five features ⇒ every configuration missing a function fails (all_features_all_functions); one row per feature (change_row, drift_row, exposure_row, delay_row, overload_row); rows not one-to-one (rows_not_one_to_one)
+LearnOnce.lean          viability monotone in world features: viable in E₂ ⇒ viable in every easier E₁ (viable_mono); the full five survive every admissible world easier than hostile (learn_once, five_everywhere_easier)
+Theatre.lean            a monitor the policy ignores changes no reachable state (theatre_reach, theatre_lift); full observation: kernel unchanged (full_obs_kern, monitor_cannot_save); partial observation: a monitor can be necessary (partial_obs_monitor_needed)
+Gradient.lean           budget, not a sixth organ: zero budget ⇒ only the empty configuration (no_budget_no_organs, no_gradient_no_organs); hostile world survivable iff income ≥ 1/2 (hostile_survivable_iff); Carnot bar T_h/T_c ≥ Q/(Q − c) (min_gradient, hostile_min_gradient). Carnot cap assumed
+WatcherKL.lean          stale code costs KL(p‖q) per step (excess_eq_kl, kl_nonneg, kl_eq_zero_iff); Watcher worth it iff c < (T − d)·KL (watcher_worth_iff); no shift, no Watcher (no_shift_no_watcher); a long horizon makes any shift worth watching (shift_makes_watcher_worth)
+MaxSpend.lean           an affordable extra Brake kills a viable configuration without delay (spend_more_dies, more_is_not_better); below the price of all five, maximum spending is never viable while the empty configuration survives (poor_empty_survives)
 OverAdaptation.lean     capacity bought for a drift d₁ that switches to d₂ < d₁ after T steps and cannot be sold: survives iff T(d₁ − ρ) ≤ X and cρ ≤ g (survives_iff); full adaptation dies when cd₁ > g although it looks fine over a short horizon (full_adaptation_dies, full_adaptation_short_run); adapting only to d₂ dies once T(d₁ − d₂) > X; the surviving amount is interior (interior_optimum); a sooner switch needs less (sooner_switch_easier); with reversible capacity the reserve survives (reversible_reserve)
 BarrierPricing.lean     discrete Feynman–Kac on a binomial tree: backward induction = sum over paths (back_eq_paths); a knock-out barrier is the viability filter as a path weight (knock_eq_paths, knock_le_back)
 SpotlightEntropy.lean   entropy information cost: softmax optimal, payoff loss ≤ λ log n, never a perfect spotlight; random error costs ≤ 2C·E[e]
@@ -464,7 +506,12 @@ statements, 0 `sorryAx`; the earlier 920 lines unchanged). `LearnCost` (9 statem
 the report regenerated the same way (972 statements, 0 `sorryAx`; the earlier 963 lines unchanged). Eighteen further modules
 (listed above, from `EdgeSlack` to `BarrierPricing`; 116 statements) were added on 2026-12-01 and the report
 regenerated the same way (1088 statements, 0 `sorryAx`). `LearnCost.match_threshold_edge`, `ClimbKernel` and
-`OverAdaptation` (21 statements) were added later the same day (1109 statements, 0 `sorryAx`).
+`OverAdaptation` (21 statements) were added later the same day (1109 statements, 0 `sorryAx`). Fifteen further
+modules (`InducibleCapacity`, `MurrayLaw`, `MurrayGeneral`, `SurvivalSelection`, `TuringInstability`,
+`GoldenEdge`, `Stacking`, `StackClosure`, `Nesting`, `ReflexiveFive`, `LearnOnce`, `Theatre`, `Gradient`,
+`WatcherKL`, `MaxSpend`; 158 statements) were added on 2026-12-02 and the report regenerated the same way
+(1267 statements, 0 `sorryAx`). `NoisyProbeBound` moved to its own namespace `OWRV.NoisyProbeBound`, so its
+three audit lines changed name only.
 
 Experiments:
 

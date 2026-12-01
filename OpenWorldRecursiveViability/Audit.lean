@@ -121,6 +121,21 @@ import OpenWorldRecursiveViability.Resources.ClimbKernel
 import OpenWorldRecursiveViability.Resources.OverAdaptation
 import OpenWorldRecursiveViability.Dynamics.InternalModel
 import OpenWorldRecursiveViability.Information.NoisyProbeBound
+import OpenWorldRecursiveViability.Classical.TuringInstability
+import OpenWorldRecursiveViability.Resources.MurrayLaw
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.GoldenEdge
+import OpenWorldRecursiveViability.Resources.MurrayGeneral
+import OpenWorldRecursiveViability.Resources.InducibleCapacity
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Stacking
+import OpenWorldRecursiveViability.Classical.SurvivalSelection
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.StackClosure
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Nesting
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.ReflexiveFive
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.MaxSpend
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Gradient
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.Theatre
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherKL
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.LearnOnce
 
 open OWRV
 
@@ -1242,9 +1257,9 @@ open OWRV
 #print axioms OWRV.InternalModel.scalar_tracks
 
 -- Information/NoisyProbeBound
-#print axioms OWRV.NoisyProbe.lik_le
-#print axioms OWRV.NoisyProbe.noisy_bound
-#print axioms OWRV.NoisyProbe.probes_needed
+#print axioms OWRV.NoisyProbeBound.lik_le
+#print axioms OWRV.NoisyProbeBound.noisy_bound
+#print axioms OWRV.NoisyProbeBound.probes_needed
 
 -- Resources/ClimbKernel
 #print axioms OWRV.ClimbKernel.climb_succ'
@@ -1269,3 +1284,177 @@ open OWRV
 #print axioms OWRV.OverAdaptation.least_capacity_mono
 #print axioms OWRV.OverAdaptation.robust_iff
 #print axioms OWRV.OverAdaptation.reversible_reserve
+#print axioms OWRV.TuringInstability.modeDet_eq
+#print axioms OWRV.TuringInstability.modeTr_neg
+#print axioms OWRV.TuringInstability.pos_eigen_of_det_neg
+#print axioms OWRV.TuringInstability.turing_iff
+#print axioms OWRV.TuringInstability.equal_diffusion_stable
+#print axioms OWRV.TuringInstability.activator_inhibitor
+#print axioms OWRV.TuringInstability.inhibitor_faster
+#print axioms OWRV.TuringInstability.most_unstable
+#print axioms OWRV.TuringInstability.turing_growth
+#print axioms OWRV.TuringInstability.example_turing
+#print axioms OWRV.MurrayLaw.cost_sub
+#print axioms OWRV.MurrayLaw.cost_min
+#print axioms OWRV.MurrayLaw.cost_eq_imp
+#print axioms OWRV.MurrayLaw.exists_root
+#print axioms OWRV.MurrayLaw.opt_iff
+#print axioms OWRV.MurrayLaw.K_pos
+#print axioms OWRV.MurrayLaw.K_sq
+#print axioms OWRV.MurrayLaw.opt_iff_cube
+#print axioms OWRV.MurrayLaw.murray
+#print axioms OWRV.MurrayLaw.opt_iff_shear
+#print axioms OWRV.MurrayLaw.network_opt_iff
+#print axioms OWRV.GoldenEdge.half_angle
+#print axioms OWRV.GoldenEdge.kEdge_mul_diag
+#print axioms OWRV.GoldenEdge.kEdge_eq_inv_diag
+#print axioms OWRV.GoldenEdge.kEdge_one
+#print axioms OWRV.GoldenEdge.kEdge_two
+#print axioms OWRV.GoldenEdge.kEdge_two_golden
+#print axioms OWRV.GoldenEdge.diag_five_two
+#print axioms OWRV.MurrayGeneral.w_sum
+#print axioms OWRV.MurrayGeneral.w₁_pos
+#print axioms OWRV.MurrayGeneral.w₂_pos
+#print axioms OWRV.MurrayGeneral.G_const
+#print axioms OWRV.MurrayGeneral.G_le_cost
+#print axioms OWRV.MurrayGeneral.cost_eq_G_of_stationary
+#print axioms OWRV.MurrayGeneral.cost_min
+#print axioms OWRV.MurrayGeneral.rStar_pos
+#print axioms OWRV.MurrayGeneral.rStar_stationary
+#print axioms OWRV.MurrayGeneral.stationary_flow_iff
+#print axioms OWRV.MurrayGeneral.optimal_power
+#print axioms OWRV.MurrayGeneral.branch_law
+#print axioms OWRV.MurrayGeneral.alpha_laminar
+#print axioms OWRV.MurrayGeneral.alpha_rough
+#print axioms OWRV.MurrayGeneral.alpha_blasius
+#print axioms OWRV.InducibleCapacity.errEp_eq
+#print axioms OWRV.InducibleCapacity.episode_safe_iff
+#print axioms OWRV.InducibleCapacity.forever_iff
+#print axioms OWRV.InducibleCapacity.con_survives_iff
+#print axioms OWRV.InducibleCapacity.ind_survives_iff
+#print axioms OWRV.InducibleCapacity.saving
+#print axioms OWRV.InducibleCapacity.inducible_wins
+#print axioms OWRV.InducibleCapacity.constitutive_wins
+#print axioms OWRV.InducibleCapacity.max_latency
+#print axioms OWRV.InducibleCapacity.rarer_demand_helps
+-- Classical/SurvivalSelection
+#print axioms OWRV.SurvivalSelection.select_shift
+#print axioms OWRV.SurvivalSelection.neutral
+#print axioms OWRV.SurvivalSelection.necessary_fixes
+#print axioms OWRV.SurvivalSelection.necessary_raises
+-- Architectures/FiveOrgan/Stacking
+#print axioms OWRV.Stacking.implements_id
+#print axioms OWRV.Stacking.tower
+#print axioms OWRV.Stacking.tower_viable
+#print axioms OWRV.Stacking.tower_ablation_kills_iff
+#print axioms OWRV.Stacking.meet_iff
+#print axioms OWRV.Stacking.single_fails
+#print axioms OWRV.Stacking.enough_units
+#print axioms OWRV.Stacking.collective_beats_single
+#print axioms OWRV.Stacking.survivable_iff
+#print axioms OWRV.Stacking.capability_mono
+#print axioms OWRV.Stacking.drop_loses_iff
+-- Architectures/FiveOrgan/StackClosure
+#print axioms OWRV.StackClosure.lvl_succ
+#print axioms OWRV.StackClosure.lvl_step
+#print axioms OWRV.StackClosure.lvl_mono
+#print axioms OWRV.StackClosure.survivable_up
+#print axioms OWRV.StackClosure.fixed_after
+#print axioms OWRV.StackClosure.stabilizes
+#print axioms OWRV.StackClosure.full_closed
+#print axioms OWRV.StackClosure.missing_propagates
+#print axioms OWRV.StackClosure.missing_kills_next
+#print axioms OWRV.StackClosure.slow_gives_skin
+#print axioms OWRV.StackClosure.capT_succ
+#print axioms OWRV.StackClosure.level_meets_iff
+#print axioms OWRV.StackClosure.cap_tower_ge
+-- Architectures/FiveOrgan/Nesting
+#print axioms OWRV.Nesting.card_organ
+#print axioms OWRV.Nesting.mem_build
+#print axioms OWRV.Nesting.build_mono
+#print axioms OWRV.Nesting.build_univ
+#print axioms OWRV.Nesting.skin_needs_slow
+#print axioms OWRV.Nesting.slow_gives_skin_build
+#print axioms OWRV.Nesting.slow_mem_build
+#print axioms OWRV.Nesting.build_idem
+#print axioms OWRV.Nesting.all_five_everywhere
+#print axioms OWRV.Nesting.same_five_above
+#print axioms OWRV.Nesting.no_new_kinds
+#print axioms OWRV.Nesting.slow_lost_forever
+#print axioms OWRV.Nesting.amnesiac_no_skin
+#print axioms OWRV.Nesting.amnesiac_fails
+#print axioms OWRV.Nesting.amnesiac_cell_has_skin
+#print axioms OWRV.Nesting.capacity_grows
+
+-- Architectures/FiveOrgan/ReflexiveFive
+#print axioms OWRV.ReflexiveFive.kern_of_safe_policy
+#print axioms OWRV.ReflexiveFive.unexploitable_iff
+#print axioms OWRV.ReflexiveFive.exploited
+#print axioms OWRV.ReflexiveFive.coupled_exploited
+#print axioms OWRV.ReflexiveFive.all_features_all_functions
+#print axioms OWRV.ReflexiveFive.change_row
+#print axioms OWRV.ReflexiveFive.drift_row
+#print axioms OWRV.ReflexiveFive.exposure_row
+#print axioms OWRV.ReflexiveFive.delay_row
+#print axioms OWRV.ReflexiveFive.overload_row
+#print axioms OWRV.ReflexiveFive.rows_not_one_to_one
+#print axioms OWRV.ReflexiveFive.reflexive_five
+
+-- Architectures/FiveOrgan/MaxSpend
+#print axioms OWRV.MaxSpend.spend_more_dies
+#print axioms OWRV.MaxSpend.more_is_not_better
+#print axioms OWRV.MaxSpend.poor_max_unaffordable
+#print axioms OWRV.MaxSpend.poor_empty_survives
+
+-- Architectures/FiveOrgan/Gradient
+#print axioms OWRV.Gradient.carnot_nonneg
+#print axioms OWRV.Gradient.carnot_lt_one
+#print axioms OWRV.Gradient.carnot_eq_zero_iff
+#print axioms OWRV.Gradient.cost_nonpos
+#print axioms OWRV.Gradient.budget_caps
+#print axioms OWRV.Gradient.no_budget_no_organs
+#print axioms OWRV.Gradient.no_gradient_no_organs
+#print axioms OWRV.Gradient.hostileAt_ok
+#print axioms OWRV.Gradient.cost_le_half
+#print axioms OWRV.Gradient.cost_five
+#print axioms OWRV.Gradient.viable_hostileAt
+#print axioms OWRV.Gradient.hostile_survivable_iff
+#print axioms OWRV.Gradient.no_gradient_hostile
+#print axioms OWRV.Gradient.min_gradient
+#print axioms OWRV.Gradient.hostile_min_gradient
+#print axioms OWRV.Gradient.gradient_mono
+
+-- Architectures/FiveOrgan/Theatre
+#print axioms OWRV.Theatre.theatre_reach
+#print axioms OWRV.Theatre.theatre_lift
+#print axioms OWRV.Theatre.full_obs_kern
+#print axioms OWRV.Theatre.monitor_cannot_save
+#print axioms OWRV.Theatre.partial_obs_monitor_needed
+
+-- Architectures/FiveOrgan/WatcherKL
+#print axioms OWRV.WatcherKL.term_eq
+#print axioms OWRV.WatcherKL.excess_eq_kl
+#print axioms OWRV.WatcherKL.term_ge
+#print axioms OWRV.WatcherKL.kl_nonneg
+#print axioms OWRV.WatcherKL.kl_eq_zero_iff
+#print axioms OWRV.WatcherKL.blind_regret
+#print axioms OWRV.WatcherKL.watcher_regret
+#print axioms OWRV.WatcherKL.watcher_worth_iff
+#print axioms OWRV.WatcherKL.no_shift_no_watcher
+#print axioms OWRV.WatcherKL.shift_makes_watcher_worth
+#print axioms OWRV.WatcherKL.worth_of_delay_bound
+
+-- Architectures/FiveOrgan/LearnOnce
+#print axioms OWRV.LearnOnce.g_succ_le
+#print axioms OWRV.LearnOnce.g_anti
+#print axioms OWRV.LearnOnce.g_le
+#print axioms OWRV.LearnOnce.q_anti
+#print axioms OWRV.LearnOnce.Hc_mono
+#print axioms OWRV.LearnOnce.Hc_nonneg
+#print axioms OWRV.LearnOnce.lat_mono
+#print axioms OWRV.LearnOnce.cost_eq
+#print axioms OWRV.LearnOnce.sfac_eq
+#print axioms OWRV.LearnOnce.peakC_mono
+#print axioms OWRV.LearnOnce.viable_mono
+#print axioms OWRV.LearnOnce.learn_once
+#print axioms OWRV.LearnOnce.five_everywhere_easier
