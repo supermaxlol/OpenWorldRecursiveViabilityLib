@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**972 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1088 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -95,7 +95,7 @@ capacity kernel away from the edge (positive decay, income slack, upkeep that gr
 ## What can be claimed (status 2026-11-29)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 972 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1088 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, and information limits.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
@@ -141,11 +141,11 @@ OpenWorldRecursiveViability/
   Core/          viability kernels, stochastic viability, recursive viability, the OWRV sandwich, kernel bridges
   World/         unknown worlds under a prior: probabilistic sandwich, hazard mixtures, value and cost of identification
   Resources/     capacity cost, the edge kernel with buyable capacity, resource ecology, allocation
-  Dynamics/      agent and environment that change together, model revision, multi-agent evolution, traps
-  Classical/     Price–Fisher, consensus, homeostasis, requisite variety, error threshold
+  Dynamics/      agent and environment that change together, internal model, model revision, multi-agent evolution, traps
+  Classical/     Price–Fisher, consensus, homeostasis, requisite variety, error threshold, escape kernel, barrier pricing
   CrossScale/    the cross-scale map φ, lumpability, Markov order, fading memory
   Statistics/    concentration inequalities and anytime-valid tests used by the φ tests
-  Information/   predictive compression, sensing rate, data rate, control and entropy
+  Information/   predictive compression, sensing rate, data rate, control and entropy, noisy probes, good regulator, witnesses
   Architectures/FiveOrgan/   the five-organ hypothesis: Memory, Watcher, Brake, Skin, Spotlight, TwoSpeed and their combinations
   Audit.lean     `#print axioms` for every audited statement
 ```
@@ -233,6 +233,24 @@ ProbSandwich.lean       finite prior over world classes: no strategy beats knowi
 HazardMixture.lean      per-world hazards under a prior: budget lower bounds (mix_lower, mix_budget); a world with non-vanishing hazard is lost entirely (mix_le_lose, lose_world)
 IdentifyValue.lean      strategy menu: committed strategies lose their bad worlds (committed_loses); identifying the world is worth at least the least weight lost (identify_value, identify_value_all, match_example)
 LearnCost.lean          cost of identification: learning loss is real (learn_loss_real); learn beats committing iff its loss is below the weight committing gives up (learn_value, learn_beats, commit_beats_learn); threshold c₀ = 1/2 in the two-world example: learn wins eventually below it, commit wins at every horizon above it (match_threshold)
+EdgeSlack.lean          buyable capacity with decay η: headroom worth κ(1−η) (capacity_necessary_eta); exact kernel where the error can reach the edge in one step (edge_kern_iff_eta); η = 0 recovers edge_kern_iff
+EdgeClimb.lean          same model away from the edge: a holding strategy is sufficient everywhere (hold_sufficient); the necessary bound holds everywhere (necessary_everywhere); climbing with zero response extends the kernel backwards (climb_sufficient). The exact kernel below X − v is open
+UpkeepConvex.lean       capacity that costs upkeep c(ρ) per step and can be resized: a non-empty kernel needs κd + c(d) ≤ g when c has a supporting line at d (upkeep_convex_necessary)
+SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
+Predict.lean            Bayes mixture regret ≤ log(1/prior) at every horizon (mix_regret, uniform_regret); noiseless identification needs ⌈log₂|Ω|⌉ probes (identify_steps) and costs survival (identify_cost); (1−e)^k thresholds (window_high, window_low)
+MaxEntropy.lean         entropy ≤ log|Ω|, attained by the uniform prior; price_of_not_knowing puts the three appearances of log|Ω| in one statement
+Witness.lean            a class that fits every sequence has the loss of a fair coin (narrator_eq_coin); choosing among K tests after looking costs a factor K (holdout_union, tight: holdout_tight); sham controls cancel an additive placebo term (sham_cancel, no_sham_bias)
+CountableWorlds.lean    countably many worlds: hazard budgets, lost worlds and the survival limit carry over (cmix_budget, clos_world, cmix_limit); identification is only partial, but any prior mass 1 − δ is identified in finitely many probes (identify_most, informed_lower)
+JointStrategy.lean      how long to probe: T probes identify iff T ≥ ⌈log₂|Ω|⌉ (feasible_iff); survival is best at exactly that length (optimal_length, best_survival)
+IdentifyAverage.lean    adaptive probe trees: expected probes ≥ prior entropy in bits (entropy_le_expected_length, via Kraft); expected hazard ≥ c₀·H(p)/log 2 (expected_hazard)
+IdentifySurvival.lean   expected survival of identification ≤ 2^(−s·H_α(p)) (Rényi order α = 1/(1−s); survival_holder, via Hölder and Kraft); uniform prior gives n^(−s) (uniform_survival)
+IdentifyShannon.lean    converse of Kraft (kraft_converse); a probe tree within one probe of the entropy exists (shannon_code, optimal_within_one)
+NoisyProbe.lean         probes flipped with probability ½: no strategy beats guessing the likeliest world (noisy_half_no_gain, guess_attains)
+NoisyProbeBound.lean    flip probability ε ≤ ½: any strategy succeeds with probability ≤ (2(1−ε))^T·max p (noisy_bound, probes_needed). A counting bound, weaker than Shannon's 1 − H₂(ε) bits per probe, which is not proved
+GoodRegulator.lean      finite Conant–Ashby: among regulators minimising outcome entropy some is a deterministic map S → R (deterministic_le, optimal_model_exists, optimal_support_const); not every optimal regulator is one (optimal_not_model)
+InternalModel.lean      discrete linear internal model principle: exactly tracking a^k forces a to be an eigenvalue of the internal dynamics (internal_model); s tracked generators need dimension ≥ s (internal_model_family)
+EscapeKernel.lean       the filled Julia set of z² + c (‖c‖ ≤ 2) is the viability kernel of the radius-2 disc (filled_eq_kern); a perturbing world can only shrink it (noisy_sub_filled)
+BarrierPricing.lean     discrete Feynman–Kac on a binomial tree: backward induction = sum over paths (back_eq_paths); a knock-out barrier is the viability filter as a path weight (knock_eq_paths, knock_le_back)
 SpotlightEntropy.lean   entropy information cost: softmax optimal, payoff loss ≤ λ log n, never a perfect spotlight; random error costs ≤ 2C·E[e]
 SkinStochastic.lean     random disturbances: in-window exit ≤ tail P(|d|>D); summable tails viable forever; fixed unbounded noise kills every skin
 WatcherDiscernSpill.lean  discerning compliance q₊/q₋ + spillover s; sham gain = s(1−p) − q₋p, honest gain = q₊(1−p) − sp; reproduces all four v6 arm gains exactly
@@ -433,7 +451,9 @@ report regenerated in this repository's `.lake` tree (920 statements, 0 `sorryAx
 further modules (`KernelBridges`, `CapacityCost`, `EdgeCapacity`, `ProbSandwich`, `HazardMixture`,
 `IdentifyValue`; 43 statements) were added on 2026-11-30. The report was regenerated the same way (963
 statements, 0 `sorryAx`; the earlier 920 lines unchanged). `LearnCost` (9 statements) was added the same day and
-the report regenerated the same way (972 statements, 0 `sorryAx`; the earlier 963 lines unchanged).
+the report regenerated the same way (972 statements, 0 `sorryAx`; the earlier 963 lines unchanged). Eighteen further modules
+(listed above, from `EdgeSlack` to `BarrierPricing`; 116 statements) were added on 2026-12-01 and the report
+regenerated the same way (1088 statements, 0 `sorryAx`).
 
 Experiments:
 
