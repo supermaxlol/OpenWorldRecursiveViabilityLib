@@ -116,6 +116,8 @@ import OpenWorldRecursiveViability.World.IdentifySurvival
 import OpenWorldRecursiveViability.World.IdentifyShannon
 import OpenWorldRecursiveViability.Information.NoisyProbe
 import OpenWorldRecursiveViability.Information.GoodRegulator
+import OpenWorldRecursiveViability.Resources.EdgeClimb
+import OpenWorldRecursiveViability.Dynamics.InternalModel
 
 open OWRV
 
@@ -1221,3 +1223,16 @@ open OWRV
 #print axioms OWRV.GoodRegulator.optimal_support_const
 #print axioms OWRV.GoodRegulator.select_optimal
 #print axioms OWRV.GoodRegulator.optimal_not_model
+
+-- Resources/EdgeClimb
+#print axioms OWRV.EdgeClimb.hold_sufficient
+#print axioms OWRV.EdgeClimb.necessary_everywhere
+#print axioms OWRV.EdgeClimb.gap_le
+#print axioms OWRV.EdgeClimb.climb_step
+#print axioms OWRV.EdgeClimb.climb_sufficient
+
+-- Dynamics/InternalModel
+#print axioms OWRV.InternalModel.readout_aeval
+#print axioms OWRV.InternalModel.internal_model
+#print axioms OWRV.InternalModel.internal_model_family
+#print axioms OWRV.InternalModel.scalar_tracks
