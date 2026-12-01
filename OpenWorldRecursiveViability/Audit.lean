@@ -115,6 +115,7 @@ import OpenWorldRecursiveViability.Classical.BarrierPricing
 import OpenWorldRecursiveViability.World.IdentifySurvival
 import OpenWorldRecursiveViability.World.IdentifyShannon
 import OpenWorldRecursiveViability.Information.NoisyProbe
+import OpenWorldRecursiveViability.Information.GoodRegulator
 
 open OWRV
 
@@ -1212,3 +1213,11 @@ open OWRV
 #print axioms OWRV.NoisyProbe.lik_half
 #print axioms OWRV.NoisyProbe.noisy_half_no_gain
 #print axioms OWRV.NoisyProbe.guess_attains
+
+-- Information/GoodRegulator
+#print axioms OWRV.GoodRegulator.mixture
+#print axioms OWRV.GoodRegulator.deterministic_le
+#print axioms OWRV.GoodRegulator.optimal_model_exists
+#print axioms OWRV.GoodRegulator.optimal_support_const
+#print axioms OWRV.GoodRegulator.select_optimal
+#print axioms OWRV.GoodRegulator.optimal_not_model
