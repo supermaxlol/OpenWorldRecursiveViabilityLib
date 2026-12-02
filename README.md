@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1284 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1291 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -115,7 +115,10 @@ Six further modules extend the framework (43 statements):
   no Watcher. `WatcherTest.lean` proves the detection side for a fixed-length likelihood-ratio test: false alarm
   ≤ e^{−L} (`false_alarm`), miss ≤ e^{L/2}·BC^d with BC < 1 after any shift (`missed_detection`, `bc_lt_one`,
   `miss_eventually_small`), E[llr] = d·KL (`llr_mean`), and the Watcher is worth it iff c < (1 − β)(T − d)·KL
-  (`test_worth_iff`, `worth_of_test`). A sequential test's expected stopping time (Wald) is not proved.
+  (`test_worth_iff`, `worth_of_test`). `WatcherSequential.lean` proves the delay bound for the sequential test
+  (alarm at the first crossing of L): Wald's identity (`wald`), expected delay × KL ≤ L + M with M one step's
+  largest log-ratio (`delay_bound`), Ville's false-alarm bound e^{−L} (`false_alarm_seq`), so with L = log(1/α)
+  the delay is d ≈ log(1/α)/KL (`alpha_test`) and c < T·KL − log(1/α) − M suffices (`worth_of_sequential`).
 * **Spending more is not surviving better** (`MaxSpend.lean`): an affordable extra Brake kills a viable
   configuration in the undelayed world (`spend_more_dies`). The model does not imply maximum entropy production.
 * **Stacking and nesting** (`Stacking.lean`, `StackClosure.lean`, `Nesting.lean`): towers of implementing levels
@@ -130,7 +133,7 @@ is exact (`ClimbKernel.lean`).
 ## What can be claimed (status 2026-12-02)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1284 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1291 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -305,6 +308,7 @@ Theatre.lean            a monitor the policy ignores changes no reachable state 
 Gradient.lean           budget, not a sixth organ: zero budget ⇒ only the empty configuration (no_budget_no_organs, no_gradient_no_organs); hostile world survivable iff income ≥ 1/2 (hostile_survivable_iff); Carnot bar T_h/T_c ≥ Q/(Q − c) (min_gradient, hostile_min_gradient). Carnot cap assumed
 WatcherKL.lean          stale code costs KL(p‖q) per step (excess_eq_kl, kl_nonneg, kl_eq_zero_iff); Watcher worth it iff c < (T − d)·KL (watcher_worth_iff); no shift, no Watcher (no_shift_no_watcher); a long horizon makes any shift worth watching (shift_makes_watcher_worth)
 WatcherTest.lean        the Watcher as a d-sample likelihood-ratio test: false alarm ≤ e^{−L} (false_alarm); miss ≤ e^{L/2}·BC^d (missed_detection); BC ≤ 1, < 1 after a shift (bc_le_one, bc_lt_one, miss_eventually_small); E[llr] = d·KL (llr_mean); worth it iff c < (1 − β)(T − d)·KL (test_worth_iff, worth_of_test)
+WatcherSequential.lean  sequential LLR test: Wald's identity (wald); expected delay × KL ≤ L + M (overshoot, delay_bound); false alarm ≤ e^{−L} (false_alarm_seq); L = log(1/α) gives d ≈ log(1/α)/KL (alpha_test); Watcher worth it if c < T·KL − log(1/α) − M (worth_of_sequential)
 MaxSpend.lean           an affordable extra Brake kills a viable configuration without delay (spend_more_dies, more_is_not_better); below the price of all five, maximum spending is never viable while the empty configuration survives (poor_empty_survives)
 OverAdaptation.lean     capacity bought for a drift d₁ that switches to d₂ < d₁ after T steps and cannot be sold: survives iff T(d₁ − ρ) ≤ X and cρ ≤ g (survives_iff); full adaptation dies when cd₁ > g although it looks fine over a short horizon (full_adaptation_dies, full_adaptation_short_run); adapting only to d₂ dies once T(d₁ − d₂) > X; the surviving amount is interior (interior_optimum); a sooner switch needs less (sooner_switch_easier); with reversible capacity the reserve survives (reversible_reserve)
 BarrierPricing.lean     discrete Feynman–Kac on a binomial tree: backward induction = sum over paths (back_eq_paths); a knock-out barrier is the viability filter as a path weight (knock_eq_paths, knock_le_back)
@@ -518,7 +522,8 @@ modules (`InducibleCapacity`, `MurrayLaw`, `MurrayGeneral`, `SurvivalSelection`,
 (1267 statements, 0 `sorryAx`). `NoisyProbeBound` moved to its own namespace `OWRV.NoisyProbeBound`, so its
 three audit lines changed name only. Later the same day `WatcherTest` (16 statements) and
 `GoldenEdge.kEdge_three_cubic` were added and `Memory`/`MemoryViability` moved into `Core/` without renaming
-(1284 statements, 0 `sorryAx`; the earlier 1267 lines unchanged).
+(1284 statements, 0 `sorryAx`; the earlier 1267 lines unchanged). Then `WatcherSequential` (7 statements) was
+added (1291 statements, 0 `sorryAx`; the earlier 1284 lines unchanged).
 
 Experiments:
 

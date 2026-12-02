@@ -18,8 +18,9 @@ it would pay if re-coded.
 * `shift_makes_watcher_worth`: any real shift makes a Watcher with fixed `c, d` worth having on
   a long enough horizon.
 * `worth_of_delay_bound`: if the detection delay obeys `d·KL ≤ L` (for example a sequential test
-  with `L = log(1/α)`), then `c < T·KL − L` is enough. The delay bound itself is an assumption
-  here; it is not proved in this module.
+  with `L = log(1/α)`), then `c < T·KL − L` is enough. The delay bound is proved for the
+  sequential likelihood-ratio test in `WatcherSequential` (`delay_bound`, with one step's
+  overshoot `M` added to `L`).
 
 Scope: the cost of a step is a code length (log loss). Whether a real organism's or firm's
 mismatch cost is a log loss is EMP?.

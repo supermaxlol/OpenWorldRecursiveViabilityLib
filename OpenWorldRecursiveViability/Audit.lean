@@ -136,6 +136,7 @@ import OpenWorldRecursiveViability.Architectures.FiveOrgan.Gradient
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Theatre
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherKL
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherTest
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherSequential
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.LearnOnce
 
 open OWRV
@@ -1476,3 +1477,10 @@ open OWRV
 #print axioms OWRV.WatcherTest.llr_mean
 #print axioms OWRV.WatcherTest.test_worth_iff
 #print axioms OWRV.WatcherTest.worth_of_test
+#print axioms OWRV.WatcherSequential.wald
+#print axioms OWRV.WatcherSequential.gain_stop
+#print axioms OWRV.WatcherSequential.overshoot
+#print axioms OWRV.WatcherSequential.delay_bound
+#print axioms OWRV.WatcherSequential.false_alarm_seq
+#print axioms OWRV.WatcherSequential.alpha_test
+#print axioms OWRV.WatcherSequential.worth_of_sequential
