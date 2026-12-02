@@ -1,4 +1,4 @@
-import OpenWorldRecursiveViability.Architectures.FiveOrgan.MemoryViability
+import OpenWorldRecursiveViability.Core.MemoryViability
 
 /-!
 # Predictive compression: what a memory must keep, and what forgetting costs

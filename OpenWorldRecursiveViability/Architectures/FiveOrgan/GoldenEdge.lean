@@ -69,4 +69,27 @@ theorem diag_five_two : diag 5 2 = goldenRatio := by
     rw [← inv_inj, ← h]
   simpa using h'
 
+/-- **G6: the three-step edge is the root of a cubic.** `kEdge 3 = 2 sin(π/14)` satisfies
+`x³ − x² − 2x + 1 = 0` (with `φ = 3π/7`, `cos 4φ = −cos 3φ` and factor out `cos φ + 1`). -/
+theorem kEdge_three_cubic : kEdge 3 ^ 3 - kEdge 3 ^ 2 - 2 * kEdge 3 + 1 = 0 := by
+  unfold kEdge θ
+  set φ : ℝ := 3 * π / 7 with hφ
+  have e : π / (2 * ((3 : ℕ) : ℝ) + 1) / 2 = π / 2 - φ := by rw [hφ]; push_cast; ring
+  rw [e, sin_pi_div_two_sub]
+  set c := cos φ with hc
+  have h4 : cos (4 * φ) = -cos (3 * φ) := by
+    have : 4 * φ = (π - 3 * φ) + 2 * π := by rw [hφ]; ring
+    rw [this, cos_add_two_pi, cos_pi_sub]
+  have c4 : cos (4 * φ) = 2 * (2 * c ^ 2 - 1) ^ 2 - 1 := by
+    have : 4 * φ = 2 * (2 * φ) := by ring
+    rw [this, cos_two_mul, cos_two_mul]
+  have c3 : cos (3 * φ) = 4 * c ^ 3 - 3 * c := cos_three_mul φ
+  have cpos : 0 < c := by
+    rw [hc]; apply cos_pos_of_mem_Ioo; constructor <;> rw [hφ] <;> linarith [pi_pos]
+  have key : (c + 1) * (8 * c ^ 3 - 4 * c ^ 2 - 4 * c + 1) = 0 := by
+    rw [c4, c3] at h4; linear_combination h4
+  have : 8 * c ^ 3 - 4 * c ^ 2 - 4 * c + 1 = 0 :=
+    (mul_eq_zero.1 key).resolve_left (by linarith)
+  linear_combination this
+
 end OWRV.GoldenEdge

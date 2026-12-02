@@ -135,6 +135,7 @@ import OpenWorldRecursiveViability.Architectures.FiveOrgan.MaxSpend
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Gradient
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Theatre
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherKL
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherTest
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.LearnOnce
 
 open OWRV
@@ -1458,3 +1459,20 @@ open OWRV
 #print axioms OWRV.LearnOnce.viable_mono
 #print axioms OWRV.LearnOnce.learn_once
 #print axioms OWRV.LearnOnce.five_everywhere_easier
+#print axioms OWRV.GoldenEdge.kEdge_three_cubic
+#print axioms OWRV.WatcherTest.mass
+#print axioms OWRV.WatcherTest.prod_nonneg'
+#print axioms OWRV.WatcherTest.prod_q_exp
+#print axioms OWRV.WatcherTest.false_alarm
+#print axioms OWRV.WatcherTest.factor
+#print axioms OWRV.WatcherTest.prod_p_bc
+#print axioms OWRV.WatcherTest.missed_detection
+#print axioms OWRV.WatcherTest.sqrt_le_avg
+#print axioms OWRV.WatcherTest.sqrt_lt_avg
+#print axioms OWRV.WatcherTest.bc_nonneg
+#print axioms OWRV.WatcherTest.bc_le_one
+#print axioms OWRV.WatcherTest.bc_lt_one
+#print axioms OWRV.WatcherTest.miss_eventually_small
+#print axioms OWRV.WatcherTest.llr_mean
+#print axioms OWRV.WatcherTest.test_worth_iff
+#print axioms OWRV.WatcherTest.worth_of_test

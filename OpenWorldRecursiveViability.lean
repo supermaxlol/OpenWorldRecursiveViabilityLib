@@ -1,4 +1,6 @@
 -- Root module: imports every file in the library (Audit last).
+import OpenWorldRecursiveViability.Core.Memory
+import OpenWorldRecursiveViability.Core.MemoryViability
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Memory
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Watcher
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Brake
@@ -134,6 +136,7 @@ import OpenWorldRecursiveViability.Architectures.FiveOrgan.MaxSpend
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Gradient
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.Theatre
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherKL
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherTest
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.LearnOnce
 import OpenWorldRecursiveViability.Dynamics.InternalModel
 import OpenWorldRecursiveViability.Information.NoisyProbeBound

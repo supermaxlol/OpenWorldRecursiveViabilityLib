@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1267 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1284 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -112,7 +112,10 @@ Six further modules extend the framework (43 statements):
   T_h/T_c ≥ Q/(Q − 1/2) (`hostile_min_gradient`). The Carnot cap is a physics input, assumed.
 * **What a Watcher is worth** (`WatcherKL.lean`): a stale code costs exactly KL(p‖q) per step (`excess_eq_kl`);
   a Watcher with cost c and detection delay d is worth having iff c < (T − d)·KL (`watcher_worth_iff`); no shift,
-  no Watcher. The detection-delay bound in `worth_of_delay_bound` is assumed, not proved.
+  no Watcher. `WatcherTest.lean` proves the detection side for a fixed-length likelihood-ratio test: false alarm
+  ≤ e^{−L} (`false_alarm`), miss ≤ e^{L/2}·BC^d with BC < 1 after any shift (`missed_detection`, `bc_lt_one`,
+  `miss_eventually_small`), E[llr] = d·KL (`llr_mean`), and the Watcher is worth it iff c < (1 − β)(T − d)·KL
+  (`test_worth_iff`, `worth_of_test`). A sequential test's expected stopping time (Wald) is not proved.
 * **Spending more is not surviving better** (`MaxSpend.lean`): an affordable extra Brake kills a viable
   configuration in the undelayed world (`spend_more_dies`). The model does not imply maximum entropy production.
 * **Stacking and nesting** (`Stacking.lean`, `StackClosure.lean`, `Nesting.lean`): towers of implementing levels
@@ -127,7 +130,7 @@ is exact (`ClimbKernel.lean`).
 ## What can be claimed (status 2026-12-02)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1267 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1284 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -185,8 +188,9 @@ OpenWorldRecursiveViability/
   Audit.lean     `#print axioms` for every audited statement
 ```
 
-Known dependency to remove later: the `Information/` modules import `Architectures/FiveOrgan/MemoryViability`
-(for the memory-adequacy notion), so they are not yet architecture-independent.
+The memory-adequacy notion lives in `Core/Memory.lean` and `Core/MemoryViability.lean` (moved from
+`Architectures/FiveOrgan/` on 2026-12-02; same names, so the audit lines are unchanged; the old paths are kept as
+one-line re-exports). The `Information/` modules import only `Core/`, `World/` and each other.
 
 `FiveOrgans/CoupledEndogenous.lean` is kept byte-for-byte as a frozen snapshot, because the pre-registration in
 `analysis/coevolution/` hashes it at that path. It is not part of the build. The library copy is
@@ -291,7 +295,7 @@ MurrayLaw.lean          Murray's law: optimal radius iff r³ = KQ (opt_iff_cube)
 MurrayGeneral.lean      general exponents: transport W·r^(−m), upkeep B r², weighted AM–GM minimum (cost_min); branch law r₀^α = Σ rᵢ^α with α = (m+2)/p (branch_law); laminar α = 3, rough 7/3, Blasius 27/11
 SurvivalSelection.lean  selection by survival: survivor mean shift = Cov(surv, z)/P(survive) (select_shift); a necessary trait fixes in one round (necessary_fixes); a rise shows correlation, not necessity
 TuringInstability.lean  2×2 reaction–diffusion: stable when mixed, some mode unstable iff Dv a + Du d > 0 and (Dv a + Du d)² > 4 Du Dv det J (turing_iff); equal diffusion never destabilises; the inhibitor must spread faster (inhibitor_faster)
-GoldenEdge.lean         delayed-brake edge kEdge d = 1/(longest diagonal of the regular (2d+1)-gon) (kEdge_eq_inv_diag); kEdge 2 = φ⁻¹ (kEdge_two_golden)
+GoldenEdge.lean         delayed-brake edge kEdge d = 1/(longest diagonal of the regular (2d+1)-gon) (kEdge_eq_inv_diag); kEdge 2 = φ⁻¹ (kEdge_two_golden); kEdge 3 is a root of x³ − x² − 2x + 1 (kEdge_three_cubic)
 Stacking.lean           towers of levels: the bottom implements every level (tower, tower_viable); n units meet demand D iff D ≤ nc (meet_iff); capability profiles: drop an organ loses a world iff it is the only one serving some demand (drop_loses_iff)
 StackClosure.lean       organs built from the level below by a rule B: monotone B never loses organs (lvl_mono); with finitely many kinds the organ set stops changing after ≤ |Org| levels (stabilizes); under "skin needs slow memory below" a missing organ propagates up (missing_propagates, missing_kills_next); capacity ≥ c₀·2ⁿ (cap_tower_ge)
 Nesting.lean            cell → animal → mind → society with the five named organs: a five-organ cell gives five at every level (all_five_everywhere); a cell line without slow memory has no skin above (amnesiac_no_skin). The build rule is a hypothesis
@@ -300,6 +304,7 @@ LearnOnce.lean          viability monotone in world features: viable in E₂ ⇒
 Theatre.lean            a monitor the policy ignores changes no reachable state (theatre_reach, theatre_lift); full observation: kernel unchanged (full_obs_kern, monitor_cannot_save); partial observation: a monitor can be necessary (partial_obs_monitor_needed)
 Gradient.lean           budget, not a sixth organ: zero budget ⇒ only the empty configuration (no_budget_no_organs, no_gradient_no_organs); hostile world survivable iff income ≥ 1/2 (hostile_survivable_iff); Carnot bar T_h/T_c ≥ Q/(Q − c) (min_gradient, hostile_min_gradient). Carnot cap assumed
 WatcherKL.lean          stale code costs KL(p‖q) per step (excess_eq_kl, kl_nonneg, kl_eq_zero_iff); Watcher worth it iff c < (T − d)·KL (watcher_worth_iff); no shift, no Watcher (no_shift_no_watcher); a long horizon makes any shift worth watching (shift_makes_watcher_worth)
+WatcherTest.lean        the Watcher as a d-sample likelihood-ratio test: false alarm ≤ e^{−L} (false_alarm); miss ≤ e^{L/2}·BC^d (missed_detection); BC ≤ 1, < 1 after a shift (bc_le_one, bc_lt_one, miss_eventually_small); E[llr] = d·KL (llr_mean); worth it iff c < (1 − β)(T − d)·KL (test_worth_iff, worth_of_test)
 MaxSpend.lean           an affordable extra Brake kills a viable configuration without delay (spend_more_dies, more_is_not_better); below the price of all five, maximum spending is never viable while the empty configuration survives (poor_empty_survives)
 OverAdaptation.lean     capacity bought for a drift d₁ that switches to d₂ < d₁ after T steps and cannot be sold: survives iff T(d₁ − ρ) ≤ X and cρ ≤ g (survives_iff); full adaptation dies when cd₁ > g although it looks fine over a short horizon (full_adaptation_dies, full_adaptation_short_run); adapting only to d₂ dies once T(d₁ − d₂) > X; the surviving amount is interior (interior_optimum); a sooner switch needs less (sooner_switch_easier); with reversible capacity the reserve survives (reversible_reserve)
 BarrierPricing.lean     discrete Feynman–Kac on a binomial tree: backward induction = sum over paths (back_eq_paths); a knock-out barrier is the viability filter as a path weight (knock_eq_paths, knock_le_back)
@@ -511,7 +516,9 @@ modules (`InducibleCapacity`, `MurrayLaw`, `MurrayGeneral`, `SurvivalSelection`,
 `GoldenEdge`, `Stacking`, `StackClosure`, `Nesting`, `ReflexiveFive`, `LearnOnce`, `Theatre`, `Gradient`,
 `WatcherKL`, `MaxSpend`; 158 statements) were added on 2026-12-02 and the report regenerated the same way
 (1267 statements, 0 `sorryAx`). `NoisyProbeBound` moved to its own namespace `OWRV.NoisyProbeBound`, so its
-three audit lines changed name only.
+three audit lines changed name only. Later the same day `WatcherTest` (16 statements) and
+`GoldenEdge.kEdge_three_cubic` were added and `Memory`/`MemoryViability` moved into `Core/` without renaming
+(1284 statements, 0 `sorryAx`; the earlier 1267 lines unchanged).
 
 Experiments:
 
