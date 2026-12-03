@@ -17,9 +17,10 @@ Signal `x (n + d + 1) = x (n + d) - k * x n`, delay `d ≥ 1`.
   diverges. With `BrakeDelayD.delayD_bounded_small`, the delay-`d` safe range has its edge in
   `[d^d/(d+1)^(d+1), 1]`.
 
-Not proved: the exact edge `2 sin(π/(2(2d+1)))` for `d ≥ 3`, and divergence from a *specific*
-start (the theorem gives some start; for `d = 1, 2` the start `(0,…,0,1)` is shown in
-`BrakeDelay`, `BrakeDelay2`).
+Later closed: the exact edge `2 sin(π/(2(2d+1)))` for every `d ≥ 1` is proved in `BrakeDelayExact`
+(`exact_window`), and boundedness exactly at the edge in `BrakeDelayAtEdge`. Not proved here:
+divergence from a *specific* start for `d ≥ 3` (the theorems give some start; for `d = 1, 2` the
+start `(0,…,0,1)` is shown in `BrakeDelay`, `BrakeDelay2`).
 -/
 
 namespace OWRV.BrakeDelayUnstable

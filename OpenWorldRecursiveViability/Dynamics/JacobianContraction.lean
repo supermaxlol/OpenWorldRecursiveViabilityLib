@@ -13,7 +13,7 @@ derivative `f' x` at each point of a measurable set `s`.
   invariant set of positive finite volume: its attractors take up no volume.
 
 This is the discrete-time Liouville statement in the nonlinear case. The flow version
-(`d/dt log vol = div v`) is not proved here. Statements about the model.
+(`d/dt log vol = div v`) is not proved; for linear flows see `Liouville`. Statements about the model.
 -/
 
 namespace OWRV.JacobianContraction

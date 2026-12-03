@@ -15,7 +15,8 @@ probability `ε`, independently. The likelihood of the outcome word `y` in world
 * `guess_attains`: guessing a fixed world `ω₀` succeeds with probability `p ω₀`, so the bound is
   attained by not probing.
 
-The general noisy case (`0 < ε < 1/2`, a channel-capacity bound) is not proved here. A statement
+The general noisy case (`0 < ε < 1/2`) has a counting bound in `NoisyProbeBound`; the channel-capacity
+bound is not proved. A statement
 about the probe model only.
 -/
 

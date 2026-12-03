@@ -19,9 +19,10 @@ import OpenWorldRecursiveViability.Resources.EdgeSlack
   the state is viable, the start is viable. Combined with `edge_sufficient_eta` this gives
   climb-then-jump strategies.
 
-Not proved: the exact kernel for `e < X − v`. Faster climbing with `u < 0` costs `2 κ |u|` of the
-potential, slower climbing costs `κ η (X − e_k)` per step, and the optimum of this trade-off is
-not worked out. A statement about the model only.
+Not proved here: the exact kernel for `e < X − v`. Faster climbing with `u < 0` costs `2 κ |u|` of
+the potential, slower climbing costs `κ η (X − e_k)` per step. Later closed at zero slack in
+`ClimbKernel` (`climb_kern_iff`, `climb_kern_iff_buy`): climbing with no response is optimal.
+Positive slack (`g > κ d`) is still open; see `SlackHover`. A statement about the model only.
 -/
 
 namespace OWRV.EdgeClimb

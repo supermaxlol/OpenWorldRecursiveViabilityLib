@@ -13,7 +13,7 @@ import Mathlib
 * `invariant_null`: a finite-volume set that a dissipative map carries onto itself has volume `0`.
   An attractor of a dissipative linear system takes up no volume.
 
-Linear maps only; the nonlinear (Jacobian-determinant) version is not proved here.
+Linear maps only here; the nonlinear (Jacobian-determinant) version is in `JacobianContraction`.
 Statements about the model.
 -/
 

@@ -129,9 +129,10 @@ Six further modules extend the framework (43 statements):
   (`stabilizes`); under the rule "slow memory below gives skin above", a missing organ propagates upward. The
   build rule is a hypothesis, not derived from biology.
 
-Not yet in Lean: adaptive (optional-stopping) identification, infinite world classes, and the exact
-capacity kernel with income slack or with upkeep that grows with capacity. Below the edge at zero slack the kernel
-is exact (`ClimbKernel.lean`).
+Not yet in Lean: adaptive (optional-stopping) identification, uncountable world classes (countably many are
+covered in `CountableWorlds.lean`), and the exact capacity kernel with income slack (partial results in
+`SlackHover.lean`) or with upkeep that grows with capacity (a necessary condition only, `UpkeepConvex.lean`).
+Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
 
 ## What can be claimed (status 2026-12-03)
 
@@ -176,6 +177,39 @@ tested: no real counterpart was found); that the intervention predictions are ca
 In one sentence: a formally verified, reproducible viability model that proves general limits on prediction and
 separates worst-case from practical necessity; its real-world content is narrow (context-dependent need), and its
 fixed-cost assumption is falsified by real data.
+
+## Open questions (2026-12-03)
+
+Not proved, or not tested, anywhere in this repository:
+
+1. **Capacity kernel at positive income slack (C1).** For `g > κ·d` with `ρ < d` the exact kernel is not
+   derived. `SlackHover.lean` proves that more income never shrinks the kernel, that holding the error at any
+   affordable level is viable, and that slack strictly enlarges the kernel. The exact kernel with upkeep that
+   grows with capacity is also open (`UpkeepConvex.lean` gives a necessary condition).
+2. **"Exactly five."** No theorem says these five demands are the right or complete list. `OpenWorld.lean`
+   shows completeness holds only relative to a world class and fails for an open one.
+3. **Real systems.** The exact, deterministic cross-scale map φ is proved (`CrossScale.lean`), but no real
+   system has been shown to instantiate these models; the lumpability test has not been run on a real
+   logged agent. Most real-system predictions tested so far failed (see "Tests on real systems").
+4. **Open-ended novelty.** Unknown world classes are covered; a state space that grows over time is not.
+5. **Identification.** Adaptive (optional-stopping) identification of the world, and uncountable world classes.
+6. **Delayed Brake.** The exact window is proved for every delay (`BrakeDelayExact.lean`,
+   `BrakeDelayAtEdge.lean`); divergence from a specific start is shown only for `d = 1, 2`.
+7. **Classical results proved only in special cases:**
+   * fast–slow: the scalar linear fast variable (`FastSlowFlow.lean`) and discrete time (`SlowTracking.lean`),
+     not the general Tikhonov–Fenichel theorem;
+   * Liouville: linear flows and maps, not `d/dt log vol = div f` for nonlinear flows;
+   * internal model: controller form, not asymptotic tracking under feedback (Francis–Wonham);
+   * noisy probing: a counting bound, not the channel-capacity bound `1 − H₂(ε)`;
+   * data rate: scalar, linear, noise-free, uniform; not the pointwise or stochastic versions;
+   * Kuramoto: two oscillators and existence of a locked state for `N`; not its stability for `N > 2`
+     or the mean-field threshold `K_c = 2/(π g(0))`;
+   * phyllotaxis: golden-ratio approximation and Hurwitz's theorem; not packing optimality of the golden
+     angle (needs a growth model);
+   * coding: Kraft for prefix codes; not McMillan for uniquely decodable codes;
+   * also not proved: Wald's identity for the Watcher's stopping time, continuous barrier pricing
+     (Itô, Black–Scholes), the Routh–Hurwitz condition (assumed in `TuringInstability.lean`), the stationary
+     variance in `TwoSpeed.lean`, the law-of-large-numbers step in `GrowthValue.lean`.
 
 ## Layout
 

@@ -10,7 +10,8 @@ Discrete time, linear. While the slow variable is held at `y`, the fast variable
 * `fast_tendsto`: `xₙ → x*`, at geometric rate `|a|`. The fast variable forgets its start and
   becomes a function of the slow one.
 
-The continuous-time singular-perturbation theorem (Tikhonov, Fenichel) is not proved here.
+The continuous-time case with a scalar linear fast variable is in `FastSlowFlow`; the general
+singular-perturbation theorem (Tikhonov, Fenichel) is not proved.
 Statements about the model.
 -/
 
