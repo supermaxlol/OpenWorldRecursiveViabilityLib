@@ -166,6 +166,9 @@ import OpenWorldRecursiveViability.Dynamics.Liouville
 import OpenWorldRecursiveViability.Resources.SlackHover
 import OpenWorldRecursiveViability.Resources.SlackKernel
 import OpenWorldRecursiveViability.Resources.SlackDecay
+import OpenWorldRecursiveViability.Resources.DriftSigns
+import OpenWorldRecursiveViability.Resources.SlackFormula
+import OpenWorldRecursiveViability.Resources.DecayGreedy
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
 
@@ -1693,3 +1696,22 @@ open OWRV
 #print axioms OWRV.SlackDecay.kern_iff_kernN
 #print axioms OWRV.SlackDecay.kern_iff_horizon
 #print axioms OWRV.SlackDecay.rich_iff
+#print axioms OWRV.DriftSigns.clip_neg
+#print axioms OWRV.DriftSigns.empty_of_neg_income
+#print axioms OWRV.DriftSigns.free_iff
+#print axioms OWRV.DriftSigns.reflect_mem
+#print axioms OWRV.DriftSigns.kern_reflect
+#print axioms OWRV.DriftSigns.lower_iff_horizon
+#print axioms OWRV.DriftSigns.lower_rich_iff
+#print axioms OWRV.SlackFormula.tl_shift
+#print axioms OWRV.SlackFormula.tl_sub
+#print axioms OWRV.SlackFormula.tl_nonpos
+#print axioms OWRV.SlackFormula.step_ineq
+#print axioms OWRV.SlackFormula.necessary
+#print axioms OWRV.SlackFormula.sufficient
+#print axioms OWRV.SlackFormula.formula_iff
+#print axioms OWRV.SlackFormula.cheap_iff
+#print axioms OWRV.DecayGreedy.gstep_eq
+#print axioms OWRV.DecayGreedy.greedy_exits
+#print axioms OWRV.DecayGreedy.start_viable
+#print axioms OWRV.DecayGreedy.greedy_not_optimal

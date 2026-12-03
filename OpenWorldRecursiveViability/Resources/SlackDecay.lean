@@ -16,8 +16,9 @@ This extends `SlackKernel` (the case `η = 0`) to decay. Write `D = R − p (d �
 * `rich_iff` — closed form when `ρ ≤ d` and `p (d − ρ) ≤ R + s`: viable iff `|e| ≤ X`, `0 ≤ R` and
   `(1 − η) e + v − ρ ≤ X`.
 
-At `η = 0` these are the statements of `SlackKernel`. Not covered: a single closed formula for the
-whole kernel (the best plan can buy in instalments), and `d < 0`. Statements about the model.
+At `η = 0` these are the statements of `SlackKernel`. `d < 0` is in `DriftSigns`. Not covered: a
+closed formula for the whole kernel; `DecayGreedy` shows the greedy plan behind the no-decay formula
+(`SlackFormula`) is not optimal here. Statements about the model.
 -/
 
 namespace OWRV.SlackDecay

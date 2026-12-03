@@ -20,8 +20,8 @@ survive long enough can, at its last step, buy all missing capacity and then hol
 * `rich_iff` — closed form when the reserve already nearly covers the missing capacity
   (`p (v − ρ) ≤ R + s`, `ρ ≤ v`): viable iff `|e| ≤ X`, `0 ≤ R` and `e + (v − ρ) ≤ X`.
 
-Not covered here: a closed form for the whole kernel (numerically, the best plan can split purchases
-over several steps). Decay `η > 0` is in `SlackDecay`: there the last step buys capacity up to the
+The closed formula for the whole kernel (the best plan can split purchases over several steps) is in
+`SlackFormula`. Decay `η > 0` is in `SlackDecay`: there the last step buys capacity up to the
 drift `d = v − η X`, not `v`. Statements about the model.
 -/
 

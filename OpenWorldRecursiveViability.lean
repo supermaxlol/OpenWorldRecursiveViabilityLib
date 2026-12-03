@@ -169,6 +169,9 @@ import OpenWorldRecursiveViability.Dynamics.Liouville
 import OpenWorldRecursiveViability.Resources.SlackHover
 import OpenWorldRecursiveViability.Resources.SlackKernel
 import OpenWorldRecursiveViability.Resources.SlackDecay
+import OpenWorldRecursiveViability.Resources.DriftSigns
+import OpenWorldRecursiveViability.Resources.SlackFormula
+import OpenWorldRecursiveViability.Resources.DecayGreedy
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
 import OpenWorldRecursiveViability.Audit
