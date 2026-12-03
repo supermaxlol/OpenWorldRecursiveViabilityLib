@@ -1484,3 +1484,13 @@ open OWRV
 #print axioms OWRV.WatcherSequential.false_alarm_seq
 #print axioms OWRV.WatcherSequential.alpha_test
 #print axioms OWRV.WatcherSequential.worth_of_sequential
+#print axioms OWRV.WatcherSequential.psum_zero
+#print axioms OWRV.WatcherSequential.psum_cons_succ
+#print axioms OWRV.WatcherSequential.crossed_cons
+#print axioms OWRV.WatcherSequential.below_zero
+#print axioms OWRV.WatcherSequential.below_cons
+#print axioms OWRV.WatcherSequential.count_cons
+#print axioms OWRV.WatcherSequential.split_sum
+#print axioms OWRV.WatcherSequential.mass_one
+#print axioms OWRV.WatcherSequential.alarmP_eq
+#print axioms OWRV.WatcherSequential.steps_eq
