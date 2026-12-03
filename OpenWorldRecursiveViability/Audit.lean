@@ -164,6 +164,8 @@ import OpenWorldRecursiveViability.Classical.KuramotoLock
 import OpenWorldRecursiveViability.Classical.GoldenSharp
 import OpenWorldRecursiveViability.Dynamics.Liouville
 import OpenWorldRecursiveViability.Resources.SlackHover
+import OpenWorldRecursiveViability.Resources.SlackKernel
+import OpenWorldRecursiveViability.Resources.SlackDecay
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
 
@@ -1680,3 +1682,14 @@ open OWRV
 #print axioms OWRV.Hurwitz.sb_good
 #print axioms OWRV.Hurwitz.hurwitz
 #print axioms OWRV.Hurwitz.golden_limit
+#print axioms OWRV.SlackKernel.last_step
+#print axioms OWRV.SlackKernel.kern_of_kernN
+#print axioms OWRV.SlackKernel.kern_iff_kernN
+#print axioms OWRV.SlackKernel.kern_iff_horizon
+#print axioms OWRV.SlackKernel.rich_iff
+#print axioms OWRV.SlackDecay.hold_all
+#print axioms OWRV.SlackDecay.last_step
+#print axioms OWRV.SlackDecay.kern_of_kernN
+#print axioms OWRV.SlackDecay.kern_iff_kernN
+#print axioms OWRV.SlackDecay.kern_iff_horizon
+#print axioms OWRV.SlackDecay.rich_iff

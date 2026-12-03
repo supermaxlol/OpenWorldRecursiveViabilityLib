@@ -18,7 +18,8 @@ the pieces that are proved.
   zero slack (`g = 1`) but is viable at `g = 2` (buy one unit of capacity with the first step's
   surplus, then hold the edge).
 
-Still open: the exact kernel for `g > κ·d` with `ρ < d`. Statements about the model.
+The exact kernel as a finite-horizon kernel is in `SlackKernel` (no decay) and `SlackDecay` (decay).
+Statements about the model.
 -/
 
 namespace OWRV.SlackHover

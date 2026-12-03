@@ -141,7 +141,6 @@ import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherSequential
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.LearnOnce
 import OpenWorldRecursiveViability.Dynamics.InternalModel
 import OpenWorldRecursiveViability.Information.NoisyProbeBound
-import OpenWorldRecursiveViability.Audit
 import OpenWorldRecursiveViability.Information.FiniteEntropy
 import OpenWorldRecursiveViability.Information.NoisyCapacity
 import OpenWorldRecursiveViability.Dynamics.ShiftAnnihilator
@@ -168,5 +167,8 @@ import OpenWorldRecursiveViability.Classical.KuramotoLock
 import OpenWorldRecursiveViability.Classical.GoldenSharp
 import OpenWorldRecursiveViability.Dynamics.Liouville
 import OpenWorldRecursiveViability.Resources.SlackHover
+import OpenWorldRecursiveViability.Resources.SlackKernel
+import OpenWorldRecursiveViability.Resources.SlackDecay
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
+import OpenWorldRecursiveViability.Audit
