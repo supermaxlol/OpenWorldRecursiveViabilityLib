@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1301 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1459 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -133,14 +133,17 @@ Not yet in Lean: adaptive (optional-stopping) identification, infinite world cla
 capacity kernel with income slack or with upkeep that grows with capacity. Below the edge at zero slack the kernel
 is exact (`ClimbKernel.lean`).
 
-## What can be claimed (status 2026-12-02)
+## What can be claimed (status 2026-12-03)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1301 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1459 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
-   the information value of a Watcher, and stacking of levels.
+   the information value of a Watcher, and stacking of levels; plus classical upstream results (Shannon-type
+   limits, internal model principle in controller form, Liouville for linear flows, Kuramoto locking, Hurwitz's
+   theorem, fast–slow tracking). At positive income slack only partial results are proved; the exact kernel
+   there is open.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -185,8 +188,10 @@ OpenWorldRecursiveViability/
   Core/          viability kernels, stochastic viability, recursive viability, the OWRV sandwich, kernel bridges
   World/         unknown worlds under a prior: probabilistic sandwich, hazard mixtures, value and cost of identification
   Resources/     capacity cost, the edge kernel with buyable capacity, resource ecology, allocation
-  Dynamics/      agent and environment that change together, internal model, model revision, multi-agent evolution, traps
-  Classical/     Price–Fisher, consensus, homeostasis, requisite variety, error threshold, escape kernel, barrier pricing
+  Dynamics/      agent and environment that change together, internal model, model revision, multi-agent evolution, traps,
+                 linear stability, volume contraction, Liouville, bifurcations, fast–slow tracking
+  Classical/     Price–Fisher, consensus, homeostasis, requisite variety, error threshold, escape kernel, barrier pricing,
+                 Kuramoto, power laws, phyllotaxis and Hurwitz, entropy production, autocatalytic sets
   CrossScale/    the cross-scale map φ, lumpability, Markov order, fading memory
   Statistics/    concentration inequalities and anytime-valid tests used by the φ tests
   Information/   predictive compression, sensing rate, data rate, control and entropy, noisy probes, good regulator, witnesses
@@ -346,6 +351,34 @@ Homeostasis.lean        set-point control: proportional control leaves a steady 
 Variety.lean            Ashby's law of requisite variety: |D| ≤ |R|·|outcomes|; perfect regulation needs as many responses as disturbances
 ErrorThreshold.lean     Eigen error threshold for a master sequence: σq < 1 ⇒ extinction; σq > 1 ⇒ persistence at x* = (σq−1)/(σ−1); maximum genome length
 SystemsMath.lean        connects the classical results to the viability kernel: a regulator with band B survives disturbance δ iff δ ≤ B (band_kern, unregulable_empty); integral control and consensus as viable trajectories; master-sequence viability above and below the error threshold
+FiniteEntropy.lean      Shannon entropy on finite types: 0 ≤ H ≤ log card, grouping, Fano, entropy of i.i.d. words, invariance under bijections
+NoisyCapacity.lean      noisy probing with adaptive probes: success · log n ≤ T(log 2 − H₂(ε)) + log 2 (weak converse, Shannon rate)
+ShiftAnnihilator.lean   asymptotic internal model: tracking a non-decaying mode aⁿd₀ up to a vanishing error forces a to be an eigenvalue; distinct tracked modes ≤ dim
+ReserveShift.lean       reserve is an accumulator: more income or reserve never hurts; per-step slack s is worth at most n·s of up-front reserve (zero-slack conditions transfer)
+LinearStability.lean    ‖A‖ < 1 ⇒ orbits → 0; eigenvalue |μ| > 1 ⇒ unbounded orbit; C¹ map with ‖DF(x*)‖ < 1 has a local attractor
+VolumeContraction.lean  linear maps: μ(Aᵏ s) = |det A|ᵏ μ s; |det A| < 1 squeezes volume to 0; invariant finite-volume sets are null
+JacobianContraction.lean nonlinear maps: |det f′| ≤ c on s ⇒ μ(f s) ≤ c μ s; dissipative invariant finite-volume sets are null
+GrowthRate.lean         Gelfand: ‖aⁿ‖^{1/n} → spectral radius; any rate above it is eventually beaten
+Bifurcation1D.lean      saddle-node (x′ = μ + x²), pitchfork (x′ = μx − x³) with stability, logistic 2-cycle for r > 3
+HopfLinear.lean         Hopf normal form: eigenvalues μ ± iω; ρ′ = 2ρ(μ − ρ); stable circle of radius √μ for μ > 0, none for μ ≤ 0
+KuramotoTwo.lean        two oscillators: locking iff |Δω| ≤ 2K; locked state stable; phase slip otherwise
+KuramotoN.lean          N oscillators: locked frequency = mean ω; locking needs |ωᵢ − Ω| ≤ K, so spread > 2K forbids it
+SlowFast.lean           fast variable relaxes to the quasi-steady state at rate |a|
+SlowTracking.lean       with a drifting slow variable the fast one tracks it within |b|η/((1−a)(1−|a|))
+PowerLaw.lean           scale invariance ⇒ power law; unique similarity dimension D = log N / log(1/r); Cantor log 2/log 3
+Phyllotaxis.lean        golden angle 2π/φ² = (2 − φ) turns; never exactly aligns; F(n+1)/F(n) → φ
+GoldenApprox.lean       |qφ − p| ≥ 1/(1 + |q|√5): the n-th leaf stays ≥ 1/(1 + n√5) turns from alignment
+EntropyProduction.lean  σ = Σ(v⁺ − v⁻) log(v⁺/v⁻) ≥ 0, = 0 iff detailed balance
+Autocatalytic.lean      RAF sets: closure, unions of RAFs are RAFs, unique maximal RAF
+DivisionArea.lean       sphere arithmetic of division: daughters need 2^{1/3} × the mother's membrane; membrane must outpace surface growth
+FreeEnergy.lean         Gibbs inequality; F = KL(q‖posterior) − log p(y) ≥ −log p(y), equality iff q is the posterior
+ControllerModel.lean    Francis–Wonham, error-driven form: vanishing error + output carrying a non-decaying mode aⁿ ⇒ a is an eigenvalue of the controller's own map
+KuramotoLock.lean       N oscillators: a locked state exists when 4M ≤ √3 K (M = max frequency offset); critical coupling lies in [M, 4M/√3]
+GoldenSharp.lean        Fibonacci: F(n)·|F(n)φ − F(n+1)| → 1/√5, so the golden bound's constant is sharp
+Hurwitz.lean            Hurwitz: every irrational ξ has p/q arbitrarily close with |ξ − p/q| < 1/(√5 q²); √5 cannot be raised for φ
+Liouville.lean          det(exp A) = exp(trace A); linear flows scale volume by exp(t·trace A); negative trace ⇒ invariant sets have volume 0
+FastSlowFlow.lean       continuous time: ε x′ = y − x with |y′| ≤ L ⇒ |x − y| ≤ e^{−t/ε}|x₀ − y₀| + εL
+SlackHover.lean         income above upkeep: more income never shrinks the kernel; the error can be held below the edge; strict enlargement example
 Audit.lean        #print axioms for every theorem
 ```
 
@@ -528,7 +561,13 @@ three audit lines changed name only. Later the same day `WatcherTest` (16 statem
 (1284 statements, 0 `sorryAx`; the earlier 1267 lines unchanged). Then `WatcherSequential` (7 statements) was
 added (1291 statements, 0 `sorryAx`; the earlier 1284 lines unchanged). Then 10 statements showing the
 sequential recursions equal the explicit product-measure sums were added (1301 statements, 0 `sorryAx`; the
-earlier 1291 lines unchanged).
+earlier 1291 lines unchanged). On 2026-12-03, 28 modules (158 statements) were added: finite entropy and the
+noisy-probing weak converse, shift annihilators and the controller-form internal model principle, reserve shift,
+linear stability, volume contraction (linear, Jacobian, and Liouville `det (exp A) = exp (trace A)`), growth
+rate, bifurcations, Hopf normal form, Kuramoto (two, N, locking existence), slow–fast tracking (discrete and
+continuous), power laws, phyllotaxis, golden-ratio approximation, its sharpness and Hurwitz's theorem, entropy
+production, autocatalytic sets, division area, free energy, and partial positive-slack results (`SlackHover`)
+(1459 statements, 0 `sorryAx`; the earlier 1301 lines unchanged).
 
 Experiments:
 

@@ -138,6 +138,34 @@ import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherKL
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherTest
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.WatcherSequential
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.LearnOnce
+import OpenWorldRecursiveViability.Information.FiniteEntropy
+import OpenWorldRecursiveViability.Information.NoisyCapacity
+import OpenWorldRecursiveViability.Dynamics.ShiftAnnihilator
+import OpenWorldRecursiveViability.Resources.ReserveShift
+import OpenWorldRecursiveViability.Dynamics.LinearStability
+import OpenWorldRecursiveViability.Dynamics.VolumeContraction
+import OpenWorldRecursiveViability.Dynamics.GrowthRate
+import OpenWorldRecursiveViability.Dynamics.Bifurcation1D
+import OpenWorldRecursiveViability.Dynamics.HopfLinear
+import OpenWorldRecursiveViability.Classical.KuramotoTwo
+import OpenWorldRecursiveViability.Dynamics.SlowFast
+import OpenWorldRecursiveViability.Classical.PowerLaw
+import OpenWorldRecursiveViability.Classical.Phyllotaxis
+import OpenWorldRecursiveViability.Classical.EntropyProduction
+import OpenWorldRecursiveViability.Classical.Autocatalytic
+import OpenWorldRecursiveViability.Resources.DivisionArea
+import OpenWorldRecursiveViability.Information.FreeEnergy
+import OpenWorldRecursiveViability.Dynamics.JacobianContraction
+import OpenWorldRecursiveViability.Dynamics.SlowTracking
+import OpenWorldRecursiveViability.Classical.KuramotoN
+import OpenWorldRecursiveViability.Classical.GoldenApprox
+import OpenWorldRecursiveViability.Dynamics.ControllerModel
+import OpenWorldRecursiveViability.Classical.KuramotoLock
+import OpenWorldRecursiveViability.Classical.GoldenSharp
+import OpenWorldRecursiveViability.Dynamics.Liouville
+import OpenWorldRecursiveViability.Resources.SlackHover
+import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
+import OpenWorldRecursiveViability.Classical.Hurwitz
 
 open OWRV
 
@@ -1494,3 +1522,161 @@ open OWRV
 #print axioms OWRV.WatcherSequential.mass_one
 #print axioms OWRV.WatcherSequential.alarmP_eq
 #print axioms OWRV.WatcherSequential.steps_eq
+#print axioms OWRV.FiniteEntropy.sum_negMulLog_le
+#print axioms OWRV.FiniteEntropy.H_nonneg
+#print axioms OWRV.FiniteEntropy.H_le_log_card
+#print axioms OWRV.FiniteEntropy.group_two
+#print axioms OWRV.FiniteEntropy.fano
+#print axioms OWRV.FiniteEntropy.split_sum
+#print axioms OWRV.FiniteEntropy.prod_mass
+#print axioms OWRV.FiniteEntropy.H_iid
+#print axioms OWRV.FiniteEntropy.H_bij
+#print axioms OWRV.NoisyCapacity.flips_injective
+#print axioms OWRV.NoisyCapacity.flips_bijective
+#print axioms OWRV.NoisyCapacity.bsc_sum
+#print axioms OWRV.NoisyCapacity.H_bsc
+#print axioms OWRV.NoisyCapacity.lik_eq
+#print axioms OWRV.NoisyCapacity.lik_sum
+#print axioms OWRV.NoisyCapacity.lik_entropy
+#print axioms OWRV.NoisyCapacity.weak_converse
+#print axioms OWRV.ShiftAnnihilator.shift_sub
+#print axioms OWRV.ShiftAnnihilator.shift_geom
+#print axioms OWRV.ShiftAnnihilator.shift_output
+#print axioms OWRV.ShiftAnnihilator.shift_kills
+#print axioms OWRV.ShiftAnnihilator.shift_null
+#print axioms OWRV.ShiftAnnihilator.geom_null
+#print axioms OWRV.ShiftAnnihilator.asymptotic_internal_model
+#print axioms OWRV.ShiftAnnihilator.asymptotic_family
+#print axioms OWRV.ShiftAnnihilator.tracks_asymptotic
+#print axioms OWRV.ReserveShift.kernN_mono
+#print axioms OWRV.ReserveShift.kern_mono
+#print axioms OWRV.ReserveShift.slack_prepay
+#print axioms OWRV.ReserveShift.slack_sandwich
+#print axioms OWRV.ReserveShift.kern_slack_necessary
+#print axioms OWRV.LinearStability.pow_apply_norm_le
+#print axioms OWRV.LinearStability.orbit_tendsto_zero
+#print axioms OWRV.LinearStability.pow_eigen
+#print axioms OWRV.LinearStability.eigen_norm
+#print axioms OWRV.LinearStability.eigen_unbounded
+#print axioms OWRV.LinearStability.decay_eigen_lt_one
+#print axioms OWRV.LinearStability.iterate_contract
+#print axioms OWRV.LinearStability.attractor_of_bound
+#print axioms OWRV.LinearStability.local_attractor
+#print axioms OWRV.VolumeContraction.image_pow
+#print axioms OWRV.VolumeContraction.volume_shrinks
+#print axioms OWRV.VolumeContraction.volume_preserved
+#print axioms OWRV.VolumeContraction.image_pow_of_invariant
+#print axioms OWRV.VolumeContraction.invariant_null
+#print axioms OWRV.GrowthRate.growth_rate
+#print axioms OWRV.GrowthRate.eventually_rate_lt
+#print axioms OWRV.Bifurcation1D.sn_exists_iff
+#print axioms OWRV.Bifurcation1D.sn_lower_stable
+#print axioms OWRV.Bifurcation1D.sn_upper_unstable
+#print axioms OWRV.Bifurcation1D.pf_eq_iff
+#print axioms OWRV.Bifurcation1D.pf_only_zero
+#print axioms OWRV.Bifurcation1D.pf_branch_stable
+#print axioms OWRV.Bifurcation1D.logistic_two_cycle
+#print axioms OWRV.HopfLinear.eigen
+#print axioms OWRV.HopfLinear.radial_identity
+#print axioms OWRV.HopfLinear.circle_invariant
+#print axioms OWRV.HopfLinear.inside_grows
+#print axioms OWRV.HopfLinear.outside_shrinks
+#print axioms OWRV.HopfLinear.no_cycle
+#print axioms OWRV.KuramotoTwo.phase_diff
+#print axioms OWRV.KuramotoTwo.locked_iff
+#print axioms OWRV.KuramotoTwo.locked_stable
+#print axioms OWRV.KuramotoTwo.drift
+#print axioms OWRV.KuramotoTwo.drift_pos
+#print axioms OWRV.SlowFast.fast_closed
+#print axioms OWRV.SlowFast.fast_tendsto
+#print axioms OWRV.PowerLaw.homogeneous_power
+#print axioms OWRV.PowerLaw.sim_dim_iff
+#print axioms OWRV.PowerLaw.cantor_dim
+#print axioms OWRV.PowerLaw.cantor_count
+#print axioms OWRV.Phyllotaxis.one_sub_inv
+#print axioms OWRV.Phyllotaxis.golden_angle
+#print axioms OWRV.Phyllotaxis.golden_fraction_eq
+#print axioms OWRV.Phyllotaxis.never_aligns
+#print axioms OWRV.Phyllotaxis.fib_ratio
+#print axioms OWRV.EntropyProduction.term_nonneg
+#print axioms OWRV.EntropyProduction.term_eq_zero
+#print axioms OWRV.EntropyProduction.sigma_nonneg
+#print axioms OWRV.EntropyProduction.sigma_eq_zero
+#print axioms OWRV.EntropyProduction.sigma_pos
+#print axioms OWRV.Autocatalytic.food_sub
+#print axioms OWRV.Autocatalytic.cl_closed
+#print axioms OWRV.Autocatalytic.cl_mono
+#print axioms OWRV.Autocatalytic.raf_sUnion
+#print axioms OWRV.Autocatalytic.maxRAF_raf
+#print axioms OWRV.Autocatalytic.maxRAF_sub
+#print axioms OWRV.Autocatalytic.le_maxRAF
+#print axioms OWRV.DivisionArea.halves_area_cube
+#print axioms OWRV.DivisionArea.cube_lt
+#print axioms OWRV.DivisionArea.area_pos
+#print axioms OWRV.DivisionArea.halves_area_gt
+#print axioms OWRV.DivisionArea.grown_area_cube
+#print axioms OWRV.DivisionArea.membrane_outpaces
+#print axioms OWRV.FreeEnergy.term_le
+#print axioms OWRV.FreeEnergy.term_lt
+#print axioms OWRV.FreeEnergy.flip
+#print axioms OWRV.FreeEnergy.KL_eq_neg
+#print axioms OWRV.FreeEnergy.KL_nonneg
+#print axioms OWRV.FreeEnergy.KL_eq_zero
+#print axioms OWRV.FreeEnergy.Z_pos
+#print axioms OWRV.FreeEnergy.post_pos
+#print axioms OWRV.FreeEnergy.post_sum
+#print axioms OWRV.FreeEnergy.F_eq
+#print axioms OWRV.FreeEnergy.F_ge
+#print axioms OWRV.FreeEnergy.F_eq_iff
+#print axioms OWRV.JacobianContraction.image_le
+#print axioms OWRV.JacobianContraction.invariant_null
+#print axioms OWRV.SlowTracking.gronwall_step
+#print axioms OWRV.SlowTracking.step_error
+#print axioms OWRV.SlowTracking.tracking
+#print axioms OWRV.KuramotoN.coupling_sum_zero
+#print axioms OWRV.KuramotoN.sum_vel
+#print axioms OWRV.KuramotoN.locked_freq
+#print axioms OWRV.KuramotoN.locked_needs
+#print axioms OWRV.KuramotoN.spread_forbids
+#print axioms OWRV.GoldenApprox.norm_identity
+#print axioms OWRV.GoldenApprox.norm_ne_zero
+#print axioms OWRV.GoldenApprox.golden_far
+#print axioms OWRV.GoldenApprox.leaf_far
+#print axioms OWRV.ControllerModel.driven_null
+#print axioms OWRV.ControllerModel.controller_internal_model
+#print axioms OWRV.KuramotoLock.lock_exists
+#print axioms OWRV.KuramotoLock.critical_bracket
+#print axioms OWRV.GoldenSharp.fib_err
+#print axioms OWRV.GoldenSharp.fib_prod
+#print axioms OWRV.GoldenSharp.fib_abs
+#print axioms OWRV.GoldenSharp.psi_sq_lt
+#print axioms OWRV.GoldenSharp.psi_pow_bounds
+#print axioms OWRV.GoldenSharp.abs_bounds
+#print axioms OWRV.GoldenSharp.fib_sharp
+#print axioms OWRV.GoldenSharp.fib_tendsto
+#print axioms OWRV.Liouville.line_deriv
+#print axioms OWRV.Liouville.entry_differentiable
+#print axioms OWRV.Liouville.det_differentiable
+#print axioms OWRV.Liouville.flow_det_deriv0
+#print axioms OWRV.Liouville.flow_det_mul
+#print axioms OWRV.Liouville.flow_det_deriv
+#print axioms OWRV.Liouville.det_exp
+#print axioms OWRV.Liouville.flow_volume
+#print axioms OWRV.Liouville.flow_preserves
+#print axioms OWRV.Liouville.flow_squeezes
+#print axioms OWRV.Liouville.flow_invariant_null
+#print axioms OWRV.SlackHover.mem_of_step
+#print axioms OWRV.SlackHover.kern_mono_income
+#print axioms OWRV.SlackHover.hover_mem
+#print axioms OWRV.SlackHover.full_capacity_all
+#print axioms OWRV.SlackHover.slack_strict
+#print axioms OWRV.FastSlowFlow.exp_div_deriv
+#print axioms OWRV.FastSlowFlow.track_bound
+#print axioms OWRV.FastSlowFlow.track_const
+#print axioms OWRV.Hurwitz.crit
+#print axioms OWRV.Hurwitz.le_crit
+#print axioms OWRV.Hurwitz.sqrt5_irrational
+#print axioms OWRV.Hurwitz.three_candidates
+#print axioms OWRV.Hurwitz.sb_good
+#print axioms OWRV.Hurwitz.hurwitz
+#print axioms OWRV.Hurwitz.golden_limit
