@@ -184,4 +184,5 @@ import OpenWorldRecursiveViability.Resources.ExpTail
 import OpenWorldRecursiveViability.Resources.ChangePoint
 import OpenWorldRecursiveViability.Resources.MultiChange
 import OpenWorldRecursiveViability.Resources.AgentChain
+import OpenWorldRecursiveViability.Resources.DetectNecessary
 import OpenWorldRecursiveViability.Audit

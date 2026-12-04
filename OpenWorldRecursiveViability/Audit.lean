@@ -181,6 +181,7 @@ import OpenWorldRecursiveViability.Resources.ExpTail
 import OpenWorldRecursiveViability.Resources.ChangePoint
 import OpenWorldRecursiveViability.Resources.MultiChange
 import OpenWorldRecursiveViability.Resources.AgentChain
+import OpenWorldRecursiveViability.Resources.DetectNecessary
 
 open OWRV
 
@@ -1849,3 +1850,25 @@ open OWRV
 #print axioms OWRV.AgentChain.robust_instance
 #print axioms OWRV.AgentChain.instance_chain
 #print axioms OWRV.AgentChain.instance_no_detection
+#print axioms OWRV.DetectNecessary.clip_min
+#print axioms OWRV.DetectNecessary.dstep_eq
+#print axioms OWRV.DetectNecessary.hold_one
+#print axioms OWRV.DetectNecessary.blind_one
+#print axioms OWRV.DetectNecessary.pend_one
+#print axioms OWRV.DetectNecessary.hold_iter
+#print axioms OWRV.DetectNecessary.blind_iter
+#print axioms OWRV.DetectNecessary.blind_exact
+#print axioms OWRV.DetectNecessary.no_buy_error
+#print axioms OWRV.DetectNecessary.no_buy_fails
+#print axioms OWRV.DetectNecessary.late_not_kern
+#print axioms OWRV.DetectNecessary.early_kern
+#print axioms OWRV.DetectNecessary.alarm_late
+#print axioms OWRV.DetectNecessary.alarm_early
+#print axioms OWRV.DetectNecessary.mem_K
+#print axioms OWRV.DetectNecessary.q_nonneg
+#print axioms OWRV.DetectNecessary.entry
+#print axioms OWRV.DetectNecessary.ncert
+#print axioms OWRV.DetectNecessary.nchain_survive
+#print axioms OWRV.DetectNecessary.rI_nonneg
+#print axioms OWRV.DetectNecessary.inst_cert
+#print axioms OWRV.DetectNecessary.inst_late
