@@ -185,6 +185,8 @@ import OpenWorldRecursiveViability.Resources.DetectNecessary
 import OpenWorldRecursiveViability.Resources.AnytimeDetect
 import OpenWorldRecursiveViability.Resources.ValueOfInfo
 import OpenWorldRecursiveViability.Resources.GrowState
+import OpenWorldRecursiveViability.Resources.AnytimeChain
+import OpenWorldRecursiveViability.Resources.Integrated
 
 open OWRV
 
@@ -1905,3 +1907,50 @@ open OWRV
 #print axioms OWRV.GrowState.grow_iff
 #print axioms OWRV.GrowState.budget_empty
 #print axioms OWRV.GrowState.budget_full
+#print axioms OWRV.ValueOfInfo.traj_congr
+#print axioms OWRV.ValueOfInfo.policy_must_differ
+#print axioms OWRV.ValueOfInfo.inst_policy
+#print axioms OWRV.ValueOfInfo.gRule_inst
+#print axioms OWRV.AnytimeChain.bound_nonneg
+#print axioms OWRV.AnytimeChain.idle_le
+#print axioms OWRV.AnytimeChain.post_le
+#print axioms OWRV.AnytimeChain.pre_le
+#print axioms OWRV.AnytimeChain.good_shift
+#print axioms OWRV.AnytimeChain.chain_le
+#print axioms OWRV.AnytimeChain.agent_chain
+#print axioms OWRV.GrowState.compose
+#print axioms OWRV.GrowState.weak_coupling
+#print axioms OWRV.GrowState.strong_coupling
+#print axioms OWRV.GrowState.kern_K
+#print axioms OWRV.GrowState.kern_step
+#print axioms OWRV.GrowState.grow_length
+#print axioms OWRV.GrowState.grow_sub
+#print axioms OWRV.GrowState.grow_kern
+#print axioms OWRV.GrowState.grow_doomed
+#print axioms OWRV.GrowState.paid_viable
+#print axioms OWRV.GrowState.paid_reach
+#print axioms OWRV.GrowState.paid_doomed
+#print axioms OWRV.GrowState.crowd_viable
+#print axioms OWRV.GrowState.crowd_doomed
+#print axioms OWRV.GrowState.paid_uniform
+#print axioms OWRV.GrowState.opt_viable
+#print axioms OWRV.GrowState.opt_doomed
+#print axioms OWRV.GrowState.learn_known
+#print axioms OWRV.GrowState.learn_new
+#print axioms OWRV.GrowState.sign_learn
+#print axioms OWRV.GrowState.sign_blind
+#print axioms OWRV.Integrated.iter_r
+#print axioms OWRV.Integrated.iter_e_match
+#print axioms OWRV.Integrated.iter_e_short
+#print axioms OWRV.Integrated.iter_e_bound
+#print axioms OWRV.Integrated.hold_good
+#print axioms OWRV.Integrated.cert
+#print axioms OWRV.Integrated.integrated_survival
+#print axioms OWRV.Integrated.never_detect_rise
+#print axioms OWRV.Integrated.never_detect_drop
+#print axioms OWRV.Integrated.fixed_fails
+#print axioms OWRV.Integrated.inst_v
+#print axioms OWRV.Integrated.inst_n
+#print axioms OWRV.Integrated.inst_survival
+#print axioms OWRV.Integrated.inst_fixed_fails
+#print axioms OWRV.Integrated.inst_never_detect_fails

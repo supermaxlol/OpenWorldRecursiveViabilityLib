@@ -188,4 +188,6 @@ import OpenWorldRecursiveViability.Resources.DetectNecessary
 import OpenWorldRecursiveViability.Resources.AnytimeDetect
 import OpenWorldRecursiveViability.Resources.ValueOfInfo
 import OpenWorldRecursiveViability.Resources.GrowState
+import OpenWorldRecursiveViability.Resources.AnytimeChain
+import OpenWorldRecursiveViability.Resources.Integrated
 import OpenWorldRecursiveViability.Audit

@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1665 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1712 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -140,7 +140,7 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
 ## What can be claimed (status 2026-12-04)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1665 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1712 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -173,13 +173,27 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
    needs (`g_A < c₁ w_B`), no action plan fixed in advance survives both worlds, even when the second
    world is identical to the first for any number of steps before it switches (`no_blind_plan`,
    `no_blind_plan_at`); an instance where both worlds are survivable with information is built
-   (`instA_hold`, `instB_cert`, `inst_no_plan`). `AnytimeDetect.lean` drops independence and the bound on the
+   (`instA_hold`, `instB_cert`, `inst_no_plan`). Every policy, of any form, that survives both worlds
+   acts differently in them after the switch (`policy_must_differ`); in the instance both worlds use the
+   same income rule `g(w) = 3/2 + 3w/4` and differ only in demand (`inst_policy`). `AnytimeDetect.lean` drops independence and the bound on the
    quiet period: observations may depend on the whole history, and a weighted Shiryaev–Roberts detector
    has false-alarm probability at most `1/A` over any horizon (`fa_anytime`) and joint failure at most
    `1/A + √(A(T+1)(T+2)) β^(W+1)` for a change at any time `T` (`bad_anytime`, `agent_anytime`).
+   `AnytimeChain.lean` runs it through several changes with the agent's state carried forward: the
+   probability that some epoch has a false alarm, a miss or an unsafe agent is at most the sum of the
+   per-epoch terms (`chain_le`, `agent_chain`).
    `GrowState.lean` lets the state space grow: with decoupled components (any number) the kernel is the
    product of the component kernels (`kern_pi`); with one shared budget, `n` components costing `c` each
-   on income `g` are viable iff `n c ≤ g` (`budget_empty`, `budget_full`).
+   on income `g` are viable iff `n c ≤ g` (`budget_empty`, `budget_full`); with interacting components
+   the product of robust invariant sets is viable when the interaction stays within each one's tolerance
+   (`compose`), and in a two-component instance interaction shrinks the viable set from the whole box
+   to the origin (`weak_coupling`, `strong_coupling`). Components can also be added while the agent runs
+   (the state is a list that grows): if every possible newcomer starts viable, the kernel is the lists of
+   viable components, and one unmanageable possible newcomer makes nothing viable (`grow_kern`,
+   `grow_doomed`). With upkeep `c` per component from income `g`, a cap `m` on arrivals, and interaction,
+   it is viable when the components tolerate the inputs from up to `m` of them and `m c ≤ g`
+   (`paid_viable`), and nothing is viable when `g < m c` (`paid_doomed`); in a crowding instance the
+   newcomers break components that were viable alone (`crowd_viable`, `crowd_doomed`).
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -278,23 +292,34 @@ Not proved, or not tested, anywhere in this repository:
    deterministic within a regime and only rises; the certificate needs income to cover upkeep at every
    capacity in the chain, so with `κ > 0` capacity must stay bounded, and the deadline condition allows
    demand to stop rising (`γ = 0`, even with no spare capacity); `inst_cert` checks that all conditions
-   hold together in one instance. That detection (not only buying) is needed is shown in `ValueOfInfo`
-   only against plans fixed in advance; policies that react to the error or the reserve already use
-   information and are not compared, and the two worlds differ in income after the switch. The detector in
-   `AgentChain` restarts each epoch and false alarms count as failure. `AnytimeDetect` gives an anytime
-   bound for an unbounded quiet period and history-dependent observations (Markov, higher order, or
-   reacting to the agent's past actions when those are functions of past observations), for one change;
-   it needs a finite alphabet, full support, a uniform bound `β < 1` on the per-step Bhattacharyya
-   coefficient, and the detector must know both laws as functions of the history. The window must then
-   grow like `log T`. Joining it to a multi-change agent run (as `AgentChain` does for the restarting
-   detector) is not done. `GrowState` covers decoupled components and components coupled only through
-   one budget; components whose dynamics interact are not covered.
+   hold together in one instance. `ValueOfInfo` shows detection is needed: every deterministic causal
+   policy that survives both worlds must act differently in them after the switch; randomized policies
+   are not covered, and the worlds share one income rule but income still depends on demand (with the
+   same income in both worlds, buying in advance would be affordable and no information would be
+   needed in this model). False alarms count as failure. `AnytimeDetect` and `AnytimeChain` give
+   anytime bounds for an unbounded quiet period and history-dependent observations (Markov, higher
+   order, or reacting to the agent's past actions when those are functions of past observations), for
+   one change or several; they need a finite alphabet, full support, a uniform bound `β < 1` on the
+   per-step Bhattacharyya coefficient, and the detector must know the laws as functions of the history.
+   The window must grow like `log T`. In `agent_chain` every epoch has the same quiet length `T₀`
+   (the agent certificate is for one `T₀`), though the thresholds do not depend on it. `GrowState`
+   gives a sufficient condition for interacting components (`compose`) and one instance where
+   interaction destroys viability; no exact kernel for general interaction is given. Components can be added
+   during the run (`growSys`, `paidSys`); one rule works without knowing `N` or `m` (`paid_uniform`); the
+   agent may decline newcomers and retire components (`optSys`); a newcomer's hidden type can be learned
+   after one step (`learnSys`). Learning is per component, is not combined with `growSys`, and the type is
+   revealed in full after exactly one step. `Integrated` puts dependent observations, an anytime detector,
+   capacity upkeep, sensing cost and a growing component count in one agent with one failure bound, and
+   shows that fixed preparation and never switching both fail in the same instance. There, sensing runs
+   every step (its cost is paid, not chosen), capacity changes only at alarms, the component schedule
+   is known, and no optimal adaptive policy is computed, so "detector vs best adaptive policy" is not
+   compared.
    The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
    lower bound shows the detect-and-survive bound is tight.
 
 ## Classification of results (draft, 2026-12-04)
 
-The statement count (1665) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1712) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -433,9 +458,11 @@ ChangePoint.lean        CUSUM from time zero: false alarm ≤ e^{z−L} + k e^{�
 MultiChange.lean        several changes: the product law factorises (multi_factor); ∏ aᵢ ≥ 1 − ∑ δᵢ (one_sub_sum_le_prod); all changes detected and survived ≥ 1 − ∑ per-change terms (multi_change)
 AgentChain.lean         one agent, state carried forward: certificate ⇒ safe every epoch (run_safe, cert_of_robust); coupled run survives with prob ≥ 1 − ∑ per-change terms (chain_survive); threshold from T ≤ T_max (change_point_horizon); upkeep instance without decay (robust_instance, instance_chain; detection not needed there: instance_no_detection)
 DetectNecessary.lean    capacity purchase required: no purchase ⇒ failure for every policy (no_buy_fails); exact alarm deadline (alarm_late, alarm_early, blind_exact); time-varying certificate with pending purchases (ncert) ⇒ chain bound (nchain_survive); concrete instance with κ > 0 meeting all conditions, window tight (inst_cert, inst_late)
-ValueOfInfo.lean        two worlds: if the quiet world cannot afford the other's capacity (g_A < c₁w_B), no plan fixed in advance survives both (no_blind_plan), even if they agree for T steps (no_blind_plan_at); instance with information survives both (instA_hold, instB_cert, inst_no_plan)
+ValueOfInfo.lean        two worlds: if the quiet world cannot afford the other's capacity (g_A < c₁w_B), no plan fixed in advance survives both (no_blind_plan), even if they agree for T steps (no_blind_plan_at); instance with information survives both (instA_hold, instB_cert, inst_no_plan); every surviving policy acts differently after the switch (policy_must_differ, inst_policy with one income rule)
 AnytimeDetect.lean      history-dependent observations, weighted Shiryaev–Roberts detector: false alarm ≤ 1/A at every horizon (fa_le, fa_anytime); miss ≤ β^n/√M (miss_le, miss_first); joint ≤ 1/A + √(A(T+1)(T+2))β^(W+1) for every change time (bad_le, bad_anytime); loss and agent versions (outcome_le, agent_anytime)
-GrowState.lean          growing state: kernel of side-by-side components = product of kernels, any index set (kern_pi, grow_iff, new_doomed); shared budget: n components at cost c on income g viable iff nc ≤ g (budget_empty, budget_full)
+GrowState.lean          growing state: kernel of side-by-side components = product of kernels, any index set (kern_pi, grow_iff, new_doomed); shared budget: n components at cost c on income g viable iff nc ≤ g (budget_empty, budget_full); interacting components: robust invariant sets compose when inputs stay in tolerance (compose); interaction can collapse the box to the origin (weak_coupling, strong_coupling); components added during the run (growSys: grow_kern, grow_doomed) with upkeep and interaction (paidSys: paid_viable, paid_doomed; crowding: crowd_viable, crowd_doomed); unknown arrivals (paid_uniform), decline/retire (opt_viable, opt_doomed), learning a newcomer's type (learn_new, sign_learn, sign_blind)
+Integrated.lean         one agent: dependent observations, anytime detector, capacity upkeep, sensing cost, growing components; one failure bound (integrated_survival); never switching fails (never_detect_rise, never_detect_drop); fixed preparation fails (fixed_fails); instance with all three (inst_survival, inst_fixed_fails, inst_never_detect_fails)
+AnytimeChain.lean       several changes, anytime detector restarting at each alarm, dependent observations across epochs: failure ≤ ∑ per-epoch bounds (post_le, pre_le, idle_le, chain_le); agent with certificate through all epochs (agent_chain)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
 Predict.lean            Bayes mixture regret ≤ log(1/prior) at every horizon (mix_regret, uniform_regret); noiseless identification needs ⌈log₂|Ω|⌉ probes (identify_steps) and costs survival (identify_cost); (1−e)^k thresholds (window_high, window_low)
@@ -743,6 +770,22 @@ detected. `ValueOfInfo` adds two worlds in which buying in advance is unaffordab
 fixed in advance survives both. `AnytimeDetect` gives an anytime false-alarm bound and a joint bound for
 history-dependent observations, and `GrowState` covers a growing state space (product kernels, shared budget)
 (1665 statements, 0 `sorryAx`; the earlier 1635 lines unchanged).
+Then the three remaining gaps: `ValueOfInfo.policy_must_differ` shows that every policy (history-dependent,
+reacting to error or reserve) that survives both worlds acts differently in them after the switch, with one
+income rule for both worlds (`inst_policy`); `AnytimeChain` joins the anytime detector to a run of several
+changes and to the agent's certificate (`chain_le`, `agent_chain`); `GrowState` adds interacting components
+(`compose`, and an instance where interaction collapses the viable box to the origin: `strong_coupling`)
+(1679 statements, 0 `sorryAx`; the earlier 1665 lines unchanged).
+Then components added during the run: `GrowState.growSys` lets the environment append new components while
+the agent runs (`grow_kern`, `grow_doomed`), and `paidSys` makes each one cost upkeep from a shared reserve and
+interact with the others (`paid_viable`, `paid_doomed`; crowding instance `crowd_viable`, `crowd_doomed`)
+(1690 statements, 0 `sorryAx`; the earlier 1679 lines unchanged).
+Then the "still not covered" list and an integrated model: one rule works for unknown arrival sets and caps
+(`paid_uniform`); the agent may decline and retire (`opt_viable`, `opt_doomed`); a hidden newcomer type can be
+learned after one step (`learn_new`, `sign_learn`, `sign_blind`); `Integrated` gives one agent with dependent
+observations, an anytime detector, capacity upkeep, sensing cost and growing components, with one failure bound
+(`integrated_survival`), and an instance where fixed preparation and never switching both fail
+(1712 statements, 0 `sorryAx`; the earlier 1690 lines unchanged).
 
 Experiments:
 

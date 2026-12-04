@@ -161,4 +161,62 @@ theorem inst_no_plan (a : ℕ → ℝ × {j : ℝ // 0 ≤ j}) {s : ℝ × ℝ �
         (upkeepSys 0 2 4 (1 / 2) 3 1 (fun ρ => ρ)).K :=
   no_blind_plan (by norm_num) (by norm_num) zero_le_one (by norm_num) a hs
 
+/-! ### Every surviving policy must react to the switch
+
+A policy of any kind (history-dependent, reacting to the error or the reserve) produces one action
+sequence in each world. If it is causal, the two sequences agree before the switch, because nothing
+differs before it. -/
+
+theorem traj_congr {g w : ℝ} {c : ℝ → ℝ} {a b : ℕ → ℝ × {j : ℝ // 0 ≤ j}} (s : ℝ × ℝ × ℝ) :
+    ∀ k, (∀ j < k, a j = b j) → traj X κ g p c w a s k = traj X κ g p c w b s k := by
+  intro k
+  induction k with
+  | zero => intro _; rfl
+  | succ k ih =>
+    intro h
+    simp only [traj]
+    rw [ih fun j hj => h j (by omega), h k (by omega)]
+
+/-- **Detection is necessary:** if the quiet world cannot afford the other's capacity, any policy
+that survives world A and the world that switches to B after `T` steps, and acts the same in both
+before the switch, acts differently in them at some time `≥ T`. -/
+theorem policy_must_differ (hκ : 0 ≤ κ) (hp : 0 ≤ p) {wA gA c₁ wB gB : ℝ} {cB : ℝ → ℝ}
+    (hc₁ : 0 ≤ c₁) (hgap : gA < c₁ * wB) {s : ℝ × ℝ × ℝ} (hs : 0 ≤ s.2.2) {T : ℕ}
+    (aA aB : ℕ → ℝ × {j : ℝ // 0 ≤ j})
+    (hA : ∀ k, traj X κ gA p (fun ρ => c₁ * ρ) wA aA s k ∈
+      (upkeepSys 0 wA X κ gA p (fun ρ => c₁ * ρ)).K)
+    (hB : ∀ k, traj X κ gB p cB wB (fun j => aB (T + j))
+      (traj X κ gA p (fun ρ => c₁ * ρ) wA aB s T) k ∈ (upkeepSys 0 wB X κ gB p cB).K)
+    (hpre : ∀ j < T, aA j = aB j) : ∃ k, T ≤ k ∧ aA k ≠ aB k := by
+  by_contra hno
+  simp only [not_exists, not_and, not_not] at hno
+  have heq : aA = aB := funext fun k => by
+    rcases lt_or_ge k T with h | h
+    · exact hpre k h
+    · exact hno k h
+  subst heq
+  rcases no_blind_plan_at (cB := cB) (gB := gB) hκ hp hc₁ hgap aA hs T with ⟨k, hk⟩ | ⟨k, hk⟩
+  · exact hk (hA k)
+  · exact hk (hB k)
+
+/-- Income set by one rule for both worlds: `g(w) = 3/2 + (3/4) w`; the worlds differ only in
+demand. -/
+noncomputable def gRule (w : ℝ) : ℝ := 3 / 2 + 3 / 4 * w
+
+/-- **Instance, same income rule:** world A (demand `0`) and world B (demand `2`) both earn
+`gRule`; world A is survivable by holding, world B by the certified detect-and-buy agent, and any
+policy surviving both acts differently in them after the switch. -/
+theorem inst_policy {T : ℕ} (aA aB : ℕ → ℝ × {j : ℝ // 0 ≤ j}) {s : ℝ × ℝ × ℝ}
+    (hs : 0 ≤ s.2.2)
+    (hA : ∀ k, traj 4 (1 / 2) (gRule 0) 1 (fun ρ => 1 * ρ) 0 aA s k ∈
+      (upkeepSys 0 0 4 (1 / 2) (gRule 0) 1 (fun ρ => 1 * ρ)).K)
+    (hB : ∀ k, traj 4 (1 / 2) (gRule 2) 1 (fun ρ => ρ) 2 (fun j => aB (T + j))
+      (traj 4 (1 / 2) (gRule 0) 1 (fun ρ => 1 * ρ) 0 aB s T) k ∈
+        (upkeepSys 0 2 4 (1 / 2) (gRule 2) 1 (fun ρ => ρ)).K)
+    (hpre : ∀ j < T, aA j = aB j) : ∃ k, T ≤ k ∧ aA k ≠ aB k :=
+  policy_must_differ (by norm_num) (by norm_num) zero_le_one (by norm_num [gRule]) hs aA aB hA hB
+    hpre
+
+theorem gRule_inst : gRule 0 = 3 / 2 ∧ gRule 2 = 3 := by norm_num [gRule]
+
 end OWRV.ValueOfInfo
