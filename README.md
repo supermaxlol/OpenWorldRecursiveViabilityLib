@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1562 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1602 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -140,7 +140,7 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
 ## What can be claimed (status 2026-12-04)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1562 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1602 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -153,7 +153,12 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
    closed formula with the answer cost raised by the upkeep slope (`UpkeepFormula.lean`); otherwise it is
    bracketed. A transition after a jump in demand is characterised for a given detection delay
    (`NoveltyTransition.lean`): earlier detection never hurts, and a system holding at its band edge tolerates no
-   delay.
+   delay. Detection and survival are joined in one probability bound (`DetectSurvive.lean`, `ExpTail.lean`,
+   `ChangePoint.lean`, `MultiChange.lean`): with a CUSUM detector running from time zero, `T` quiet steps and
+   a survivable delay `W`, the probability of no false alarm, an alarm within `W` and survival is at least
+   `1 − (T+1)e^{−L} − e^{L/2} BC^W` (`BC < 1` the Bhattacharyya coefficient of the two laws), and over several
+   changes at least one minus the sum of the per-change terms. This is a model result (i.i.d. finite
+   alphabet, fixed block lengths, a false alarm counted as failure), not a claim about real systems.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -237,10 +242,16 @@ Not proved, or not tested, anywhere in this repository:
    * also not proved: Wald's identity for the Watcher's stopping time, continuous barrier pricing
      (Itô, Black–Scholes), the Routh–Hurwitz condition (assumed in `TuringInstability.lean`), the stationary
      variance in `TwoSpeed.lean`, the law-of-large-numbers step in `GrowthValue.lean`.
+8. **Detection and survival.** The joined bounds assume i.i.d. outcomes from a finite alphabet with full
+   support, a fixed (unknown) change time, fixed block lengths per change, and a pre-alarm policy that
+   ignores observations; the state at each change is a hypothesis, not derived from the previous epoch.
+   The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
+   lower bound shows the detect-and-survive bound is tight; Markov-dependent or adaptive environments are
+   not covered.
 
 ## Classification of results (draft, 2026-12-04)
 
-The statement count (1562) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1602) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -373,6 +384,10 @@ EdgeClimb.lean          same model away from the edge: a holding strategy is suf
 UpkeepConvex.lean       capacity that costs upkeep c(ρ) per step and can be resized: a non-empty kernel needs κd + c(d) ≤ g when c has a supporting line at d (upkeep_convex_necessary)
 UpkeepKernel.lean       same model: exact kernel for free buying (kern_iff_free) and for capacity at or above the drift (kern_iff_covered); otherwise a bracket of width at most p(d − ρ) (kern_bracket), and the gap is real (gap_real)
 UpkeepFormula.lean      same model, affine upkeep c₀ + γρ: kernel ⊆ fixed-upkeep kernel at answer cost κ + γ for any decay (kern_le_reconf); exact closed formula without decay (affine_iff, affine_cheap_iff)
+DetectSurvive.lean      joins WatcherSequential and NoveltyTransition: alarm within W with probability ≥ 1 − (L+M)/(KL·W) (detect_within, Markov tail); acting at the first alarm survives (detect_imp); two worlds: survival ≥ 1 − α − (log(1/α)+M)/(KL·W) (two_world_survive)
+ExpTail.lean            exponential tail: P(no alarm within W) ≤ e^{L/2} BC^W (exp_tail); BC < 1 iff the laws differ (bc_lt_one); BC^W ≤ e^{−W(1−BC)} (tail_rate); two worlds: survival ≥ 1 − α − α^{−1/2} BC^W (two_world_exp)
+ChangePoint.lean        CUSUM from time zero: false alarm ≤ e^{z−L} + k e^{−L} (cusum_false); after the change it alarms whenever a fresh test would (calarm_of_crossed); detect-and-survive ≥ 1 − (T+1)e^{−L} − e^{L/2} BC^W (change_point, change_point_alpha)
+MultiChange.lean        several changes: the product law factorises (multi_factor); ∏ aᵢ ≥ 1 − ∑ δᵢ (one_sub_sum_le_prod); all changes detected and survived ≥ 1 − ∑ per-change terms (multi_change)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
 Predict.lean            Bayes mixture regret ≤ log(1/prior) at every horizon (mix_regret, uniform_regret); noiseless identification needs ⌈log₂|Ω|⌉ probes (identify_steps) and costs survival (identify_cost); (1−e)^k thresholds (window_high, window_low)
@@ -666,7 +681,10 @@ not optimal with decay (1489 statements, 0 `sorryAx`; the earlier 1470 lines unc
 statements, 0 `sorryAx`; the earlier 1489 lines unchanged). Later on 2026-12-04, `UpkeepKernel` gave the
 upkeep kernel exactly for free buying or covered capacity and bracketed it otherwise, `UpkeepFormula` closed
 affine upkeep without decay, and `NoveltyTransition` characterised transitions after a demand jump for a given
-detection delay (1562 statements, 0 `sorryAx`; the earlier 1523 lines unchanged).
+detection delay (1562 statements, 0 `sorryAx`; the earlier 1523 lines unchanged). Then `DetectSurvive`,
+`ExpTail`, `ChangePoint` and `MultiChange` joined detection and survival in one probability bound: Markov and
+exponential tails, a CUSUM change-point version, and several changes (1602 statements, 0 `sorryAx`; the
+earlier 1562 lines unchanged).
 
 Experiments:
 

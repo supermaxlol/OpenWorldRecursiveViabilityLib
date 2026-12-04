@@ -179,4 +179,8 @@ import OpenWorldRecursiveViability.Classical.Hurwitz
 import OpenWorldRecursiveViability.Resources.UpkeepKernel
 import OpenWorldRecursiveViability.Resources.NoveltyTransition
 import OpenWorldRecursiveViability.Resources.UpkeepFormula
+import OpenWorldRecursiveViability.Resources.DetectSurvive
+import OpenWorldRecursiveViability.Resources.ExpTail
+import OpenWorldRecursiveViability.Resources.ChangePoint
+import OpenWorldRecursiveViability.Resources.MultiChange
 import OpenWorldRecursiveViability.Audit

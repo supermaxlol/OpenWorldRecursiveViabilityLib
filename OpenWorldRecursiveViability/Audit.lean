@@ -176,6 +176,10 @@ import OpenWorldRecursiveViability.Classical.Hurwitz
 import OpenWorldRecursiveViability.Resources.UpkeepKernel
 import OpenWorldRecursiveViability.Resources.NoveltyTransition
 import OpenWorldRecursiveViability.Resources.UpkeepFormula
+import OpenWorldRecursiveViability.Resources.DetectSurvive
+import OpenWorldRecursiveViability.Resources.ExpTail
+import OpenWorldRecursiveViability.Resources.ChangePoint
+import OpenWorldRecursiveViability.Resources.MultiChange
 
 open OWRV
 
@@ -1793,3 +1797,43 @@ open OWRV
 #print axioms OWRV.UpkeepFormula.affine_sufficient
 #print axioms OWRV.UpkeepFormula.affine_iff
 #print axioms OWRV.UpkeepFormula.affine_cheap_iff
+#print axioms OWRV.DetectSurvive.weight_nonneg
+#print axioms OWRV.DetectSurvive.prob_compl
+#print axioms OWRV.DetectSurvive.prob_mono
+#print axioms OWRV.DetectSurvive.count_nonneg
+#print axioms OWRV.DetectSurvive.count_of_not_crossed
+#print axioms OWRV.DetectSurvive.miss_le_steps
+#print axioms OWRV.DetectSurvive.detect_within
+#print axioms OWRV.DetectSurvive.detect_imp
+#print axioms OWRV.DetectSurvive.detect_survive
+#print axioms OWRV.DetectSurvive.quiet_bound
+#print axioms OWRV.DetectSurvive.two_world_survive
+#print axioms OWRV.ExpTail.bc_nonneg
+#print axioms OWRV.ExpTail.pow_sum
+#print axioms OWRV.ExpTail.psum_full
+#print axioms OWRV.ExpTail.tail_point
+#print axioms OWRV.ExpTail.exp_tail
+#print axioms OWRV.ExpTail.bc_term
+#print axioms OWRV.ExpTail.bc_le_one
+#print axioms OWRV.ExpTail.bc_lt_one
+#print axioms OWRV.ExpTail.tail_rate
+#print axioms OWRV.ExpTail.detect_exp
+#print axioms OWRV.ExpTail.detect_survive_exp
+#print axioms OWRV.ExpTail.two_world_exp
+#print axioms OWRV.ChangePoint.calarm_cons
+#print axioms OWRV.ChangePoint.ctime_le
+#print axioms OWRV.ChangePoint.cstate_nonneg
+#print axioms OWRV.ChangePoint.prob_cons
+#print axioms OWRV.ChangePoint.prob_nonneg
+#print axioms OWRV.ChangePoint.prob_true
+#print axioms OWRV.ChangePoint.lr_mean
+#print axioms OWRV.ChangePoint.cusum_false
+#print axioms OWRV.ChangePoint.calarm_of_crossed
+#print axioms OWRV.ChangePoint.cusum_detect
+#print axioms OWRV.ChangePoint.probCP_eq
+#print axioms OWRV.ChangePoint.probCP_nonneg
+#print axioms OWRV.ChangePoint.change_point
+#print axioms OWRV.ChangePoint.change_point_alpha
+#print axioms OWRV.MultiChange.multi_factor
+#print axioms OWRV.MultiChange.one_sub_sum_le_prod
+#print axioms OWRV.MultiChange.multi_change
