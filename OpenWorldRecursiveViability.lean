@@ -190,4 +190,5 @@ import OpenWorldRecursiveViability.Resources.ValueOfInfo
 import OpenWorldRecursiveViability.Resources.GrowState
 import OpenWorldRecursiveViability.Resources.AnytimeChain
 import OpenWorldRecursiveViability.Resources.Integrated
+import OpenWorldRecursiveViability.Resources.AdaptiveSense
 import OpenWorldRecursiveViability.Audit

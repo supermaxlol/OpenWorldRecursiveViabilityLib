@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1712 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1730 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -140,7 +140,7 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
 ## What can be claimed (status 2026-12-04)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1712 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1730 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -310,16 +310,18 @@ Not proved, or not tested, anywhere in this repository:
    after one step (`learnSys`). Learning is per component, is not combined with `growSys`, and the type is
    revealed in full after exactly one step. `Integrated` puts dependent observations, an anytime detector,
    capacity upkeep, sensing cost and a growing component count in one agent with one failure bound, and
-   shows that fixed preparation and never switching both fail in the same instance. There, sensing runs
-   every step (its cost is paid, not chosen), capacity changes only at alarms, the component schedule
-   is known, and no optimal adaptive policy is computed, so "detector vs best adaptive policy" is not
-   compared.
+   shows that fixed preparation and never switching both fail in the same instance. There, capacity changes
+   only at alarms and the component schedule is known. `AdaptiveSense` makes sensing a choice of
+   period (fixed, not history-adapted; changes aligned with sensing times) and gives a lower bound for
+   every history-dependent switching rule, `ρ^(2n)/2`, against the detector's `1/A + C β^(W+1)`: both
+   exponential in the window, with different exponents, so the detector is not shown optimal; the
+   lower bound covers one change between two worlds.
    The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
    lower bound shows the detect-and-survive bound is tight.
 
 ## Classification of results (draft, 2026-12-04)
 
-The statement count (1712) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1730) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -462,6 +464,7 @@ ValueOfInfo.lean        two worlds: if the quiet world cannot afford the other's
 AnytimeDetect.lean      history-dependent observations, weighted Shiryaev–Roberts detector: false alarm ≤ 1/A at every horizon (fa_le, fa_anytime); miss ≤ β^n/√M (miss_le, miss_first); joint ≤ 1/A + √(A(T+1)(T+2))β^(W+1) for every change time (bad_le, bad_anytime); loss and agent versions (outcome_le, agent_anytime)
 GrowState.lean          growing state: kernel of side-by-side components = product of kernels, any index set (kern_pi, grow_iff, new_doomed); shared budget: n components at cost c on income g viable iff nc ≤ g (budget_empty, budget_full); interacting components: robust invariant sets compose when inputs stay in tolerance (compose); interaction can collapse the box to the origin (weak_coupling, strong_coupling); components added during the run (growSys: grow_kern, grow_doomed) with upkeep and interaction (paidSys: paid_viable, paid_doomed; crowding: crowd_viable, crowd_doomed); unknown arrivals (paid_uniform), decline/retire (opt_viable, opt_doomed), learning a newcomer's type (learn_new, sign_learn, sign_blind)
 Integrated.lean         one agent: dependent observations, anytime detector, capacity upkeep, sensing cost, growing components; one failure bound (integrated_survival); never switching fails (never_detect_rise, never_detect_drop); fixed preparation fails (fixed_fails); instance with all three (inst_survival, inst_fixed_fails, inst_never_detect_fails)
+AdaptiveSense.lean      choosing when to sense: a sensing period is one Integrated step (blk_eq, sense_survival, between_safe); too dense (dense_fails) and too sparse (sparse_fails) both fail, instance where only period 2 survives; any history-dependent switching rule has false + missed switches ≥ ρ^(2n)/2 (test_lower, adaptive_lower)
 AnytimeChain.lean       several changes, anytime detector restarting at each alarm, dependent observations across epochs: failure ≤ ∑ per-epoch bounds (post_le, pre_le, idle_le, chain_le); agent with certificate through all epochs (agent_chain)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
@@ -786,6 +789,12 @@ learned after one step (`learn_new`, `sign_learn`, `sign_blind`); `Integrated` g
 observations, an anytime detector, capacity upkeep, sensing cost and growing components, with one failure bound
 (`integrated_survival`), and an instance where fixed preparation and never switching both fail
 (1712 statements, 0 `sorryAx`; the earlier 1690 lines unchanged).
+Then the two gaps left by `Integrated`: `AdaptiveSense` lets the agent sense once every `q + 1` steps; a sensing
+period is one `Integrated` step with rescaled parameters (`blk_eq`), so the same bound holds (`sense_survival`,
+`between_safe`); sensing every step can drain the reserve (`dense_fails`) and sensing too rarely is fatal after
+a rise (`sparse_fails`), with an instance where only the middle choice survives. For every switching rule that is
+any function of the history, false switches plus missed switches have probability at least `ρ^(2n)/2`
+(`test_lower`, `adaptive_lower`) (1730 statements, 0 `sorryAx`; the earlier 1712 lines unchanged).
 
 Experiments:
 

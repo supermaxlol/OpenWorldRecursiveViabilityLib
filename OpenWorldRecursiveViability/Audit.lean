@@ -187,6 +187,7 @@ import OpenWorldRecursiveViability.Resources.ValueOfInfo
 import OpenWorldRecursiveViability.Resources.GrowState
 import OpenWorldRecursiveViability.Resources.AnytimeChain
 import OpenWorldRecursiveViability.Resources.Integrated
+import OpenWorldRecursiveViability.Resources.AdaptiveSense
 
 open OWRV
 
@@ -1954,3 +1955,21 @@ open OWRV
 #print axioms OWRV.Integrated.inst_survival
 #print axioms OWRV.Integrated.inst_fixed_fails
 #print axioms OWRV.Integrated.inst_never_detect_fails
+#print axioms OWRV.AdaptiveSense.hm_le_left
+#print axioms OWRV.AdaptiveSense.hm_le_right
+#print axioms OWRV.AdaptiveSense.test_lower_w
+#print axioms OWRV.AdaptiveSense.test_lower
+#print axioms OWRV.AdaptiveSense.adaptive_lower
+#print axioms OWRV.AdaptiveSense.iterS_r
+#print axioms OWRV.AdaptiveSense.iterS_e
+#print axioms OWRV.AdaptiveSense.blk_eq
+#print axioms OWRV.AdaptiveSense.blockAgent_eq
+#print axioms OWRV.AdaptiveSense.sense_survival
+#print axioms OWRV.AdaptiveSense.between_safe
+#print axioms OWRV.AdaptiveSense.dense_fails
+#print axioms OWRV.AdaptiveSense.sparse_fails
+#print axioms OWRV.AdaptiveSense.instS_v
+#print axioms OWRV.AdaptiveSense.instS_n
+#print axioms OWRV.AdaptiveSense.inst_dense_fails
+#print axioms OWRV.AdaptiveSense.inst_period_two
+#print axioms OWRV.AdaptiveSense.inst_sparse_fails
