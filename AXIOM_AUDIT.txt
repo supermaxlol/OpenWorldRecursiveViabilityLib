@@ -1600,3 +1600,14 @@
 'OWRV.MultiChange.multi_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRV.MultiChange.one_sub_sum_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OWRV.MultiChange.multi_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.run_safe' does not depend on any axioms
+'OWRV.AgentChain.cert_of_robust' does not depend on any axioms
+'OWRV.AgentChain.cp_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.probMulti_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.delays_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.chain_survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.change_point_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.dstep_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.robust_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.instance_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OWRV.AgentChain.instance_no_detection' depends on axioms: [propext, Classical.choice, Quot.sound]

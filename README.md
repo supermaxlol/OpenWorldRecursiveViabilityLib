@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1602 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1613 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -140,7 +140,7 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
 ## What can be claimed (status 2026-12-04)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1602 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1613 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -157,7 +157,10 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
    `ChangePoint.lean`, `MultiChange.lean`): with a CUSUM detector running from time zero, `T` quiet steps and
    a survivable delay `W`, the probability of no false alarm, an alarm within `W` and survival is at least
    `1 − (T+1)e^{−L} − e^{L/2} BC^W` (`BC < 1` the Bhattacharyya coefficient of the two laws), and over several
-   changes at least one minus the sum of the per-change terms. This is a model result (i.i.d. finite
+   changes at least one minus the sum of the per-change terms. `AgentChain.lean` runs one agent through the
+   changes without resetting its state: the state evolves through each quiet period, adaptation starts at the
+   actual alarm state, and each epoch ends where the next begins; given an invariant-set certificate the same
+   bound holds for the whole run, and the threshold can be set from a known bound `T ≤ T_max`. This is a model result (i.i.d. finite
    alphabet, fixed block lengths, a false alarm counted as failure), not a claim about real systems.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
@@ -239,19 +242,28 @@ Not proved, or not tested, anywhere in this repository:
    * phyllotaxis: golden-ratio approximation and Hurwitz's theorem; not packing optimality of the golden
      angle (needs a growth model);
    * coding: Kraft for prefix codes; not McMillan for uniquely decodable codes;
-   * also not proved: Wald's identity for the Watcher's stopping time, continuous barrier pricing
+   * Wald's identity: proved for the truncated (finite-horizon) stopping time of the sequential test
+     (`WatcherSequential.wald`); not proved for an unbounded stopping time on an infinite sequence;
+   * also not proved: continuous barrier pricing
      (Itô, Black–Scholes), the Routh–Hurwitz condition (assumed in `TuringInstability.lean`), the stationary
      variance in `TwoSpeed.lean`, the law-of-large-numbers step in `GrowthValue.lean`.
 8. **Detection and survival.** The joined bounds assume i.i.d. outcomes from a finite alphabet with full
    support, a fixed (unknown) change time, fixed block lengths per change, and a pre-alarm policy that
-   ignores observations; the state at each change is a hypothesis, not derived from the previous epoch.
+   ignores observations. In `ChangePoint`/`MultiChange` the state at each change is a hypothesis;
+   `AgentChain` removes that for one agent: the state evolves through the quiet period, adaptation starts
+   at the actual alarm state, and each epoch ends where the next begins, provided a certificate (sets
+   `Y i` mapped into `Y (i+1)` for every delay `≤ W`) is given. The one instance built (`upkeepSys`, no
+   decay, fixed capacity, error feedback) meets the certificate without needing detection; an instance
+   where detection is necessary is not built. The detector restarts each epoch and false alarms count
+   as failure. The threshold can be set from a known bound `T ≤ T_max` (`change_point_horizon`); an
+   anytime guarantee for an unbounded quiet period is not proved.
    The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
    lower bound shows the detect-and-survive bound is tight; Markov-dependent or adaptive environments are
    not covered.
 
 ## Classification of results (draft, 2026-12-04)
 
-The statement count (1602) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1613) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -388,6 +400,7 @@ DetectSurvive.lean      joins WatcherSequential and NoveltyTransition: alarm wit
 ExpTail.lean            exponential tail: P(no alarm within W) ≤ e^{L/2} BC^W (exp_tail); BC < 1 iff the laws differ (bc_lt_one); BC^W ≤ e^{−W(1−BC)} (tail_rate); two worlds: survival ≥ 1 − α − α^{−1/2} BC^W (two_world_exp)
 ChangePoint.lean        CUSUM from time zero: false alarm ≤ e^{z−L} + k e^{−L} (cusum_false); after the change it alarms whenever a fresh test would (calarm_of_crossed); detect-and-survive ≥ 1 − (T+1)e^{−L} − e^{L/2} BC^W (change_point, change_point_alpha)
 MultiChange.lean        several changes: the product law factorises (multi_factor); ∏ aᵢ ≥ 1 − ∑ δᵢ (one_sub_sum_le_prod); all changes detected and survived ≥ 1 − ∑ per-change terms (multi_change)
+AgentChain.lean         one agent, state carried forward: certificate ⇒ safe every epoch (run_safe, cert_of_robust); coupled run survives with prob ≥ 1 − ∑ per-change terms (chain_survive); threshold from T ≤ T_max (change_point_horizon); upkeep instance without decay (robust_instance, instance_chain; detection not needed there: instance_no_detection)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
 Predict.lean            Bayes mixture regret ≤ log(1/prior) at every horizon (mix_regret, uniform_regret); noiseless identification needs ⌈log₂|Ω|⌉ probes (identify_steps) and costs survival (identify_cost); (1−e)^k thresholds (window_high, window_low)
@@ -684,7 +697,10 @@ affine upkeep without decay, and `NoveltyTransition` characterised transitions a
 detection delay (1562 statements, 0 `sorryAx`; the earlier 1523 lines unchanged). Then `DetectSurvive`,
 `ExpTail`, `ChangePoint` and `MultiChange` joined detection and survival in one probability bound: Markov and
 exponential tails, a CUSUM change-point version, and several changes (1602 statements, 0 `sorryAx`; the
-earlier 1562 lines unchanged).
+earlier 1562 lines unchanged). `AgentChain` then carried one agent's state through all changes (pre-change
+evolution, adaptation from the alarm state, no reset between epochs) under an invariant-set certificate, set the
+threshold from a known horizon bound, and fixed the README's Wald entry (1613 statements, 0 `sorryAx`; the
+earlier 1602 lines unchanged).
 
 Experiments:
 

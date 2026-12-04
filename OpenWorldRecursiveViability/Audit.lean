@@ -180,6 +180,7 @@ import OpenWorldRecursiveViability.Resources.DetectSurvive
 import OpenWorldRecursiveViability.Resources.ExpTail
 import OpenWorldRecursiveViability.Resources.ChangePoint
 import OpenWorldRecursiveViability.Resources.MultiChange
+import OpenWorldRecursiveViability.Resources.AgentChain
 
 open OWRV
 
@@ -1837,3 +1838,14 @@ open OWRV
 #print axioms OWRV.MultiChange.multi_factor
 #print axioms OWRV.MultiChange.one_sub_sum_le_prod
 #print axioms OWRV.MultiChange.multi_change
+#print axioms OWRV.AgentChain.run_safe
+#print axioms OWRV.AgentChain.cert_of_robust
+#print axioms OWRV.AgentChain.cp_detect
+#print axioms OWRV.AgentChain.probMulti_mono
+#print axioms OWRV.AgentChain.delays_le
+#print axioms OWRV.AgentChain.chain_survive
+#print axioms OWRV.AgentChain.change_point_horizon
+#print axioms OWRV.AgentChain.dstep_maps
+#print axioms OWRV.AgentChain.robust_instance
+#print axioms OWRV.AgentChain.instance_chain
+#print axioms OWRV.AgentChain.instance_no_detection
