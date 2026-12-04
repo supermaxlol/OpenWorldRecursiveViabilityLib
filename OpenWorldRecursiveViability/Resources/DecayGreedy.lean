@@ -18,8 +18,9 @@ empty reserve, capacity `ρ = 1/4`.
 Why: with decay, climbing early is partly undone later, so holding back the answer early to save
 reserve for capacity can beat answering fully. Numerically (scratch LP), the minimum reserve of the
 greedy plan exceeds the true minimum in 10 of 67 random cases, and a two-phase family (hold back
-for some steps, then greedy) still loses in 3 of 67. A closed formula for the decay kernel stays
-open; the exact kernel is the finite-horizon one of `SlackDecay`. Statements about the model.
+for some steps, then greedy) still loses in 3 of 67. Greedy alone is therefore not enough, but the
+decay kernel is now exact: `DecayValue.decay_exact` gives it by an explicit optimal plan with a dual
+certificate (the finite-horizon kernel of `SlackDecay` made explicit). Statements about the model.
 -/
 
 namespace OWRV.DecayGreedy

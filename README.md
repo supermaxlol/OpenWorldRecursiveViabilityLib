@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1523 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1562 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -63,7 +63,7 @@ inside this framework, not its assumption.** `OpenWorldViability.lean` proves:
   one viable state lacking one organ (`fiveOrgan_refuted`). The real-system tests below are tests of this
   hypothesis under hand-mapped capacities.
 
-Six further modules extend the framework (43 statements):
+Further modules extend the framework:
 
 * **Kernel bridges** (`KernelBridges.lean`): a deterministic kernel is the set of states with an infinite safe
   run (`kern_iff_run`). The drift and resource thresholds are exact kernels of `Sys` instances
@@ -130,23 +130,30 @@ Six further modules extend the framework (43 statements):
   build rule is a hypothesis, not derived from biology.
 
 Not yet in Lean: adaptive (optional-stopping) identification, uncountable world classes (countably many are
-covered in `CountableWorlds.lean`), or the capacity kernel with upkeep that grows with capacity (a necessary
-condition only, `UpkeepConvex.lean`). The capacity kernel with income slack is now exact in every case: without
+covered in `CountableWorlds.lean`), or the capacity kernel with upkeep that grows with capacity when buying is
+costly and either the upkeep is strictly convex or there is decay (bracketed in `UpkeepKernel.lean`; exact for
+free buying, for capacity at or above the drift, and for affine upkeep without decay, `UpkeepFormula.lean`). The capacity kernel with income slack is now exact in every case: without
 decay by a closed formula (`SlackFormula.lean`), with decay by an explicit optimal plan and dual certificate
 (`DecayValue.lean`; the greedy plan alone is not optimal, `DecayGreedy.lean`).
 Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
 
-## What can be claimed (status 2026-12-03)
+## What can be claimed (status 2026-12-04)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1523 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1562 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
    the information value of a Watcher, and stacking of levels; plus classical upstream results (Shannon-type
    limits, internal model principle in controller form, Liouville for linear flows, Kuramoto locking, Hurwitz's
-   theorem, fast–slow tracking). At positive income slack only partial results are proved; the exact kernel
-   there is open.
+   theorem, fast–slow tracking). At positive income slack the capacity kernel is exact for fixed upkeep: by a
+   closed formula without decay (`SlackFormula.lean`) and by an explicit optimal plan with dual certificate
+   with decay (`DecayValue.lean`). With upkeep that grows with capacity the kernel is exact when buying is free
+   or capacity already covers the drift (`UpkeepKernel.lean`), and for affine upkeep without decay by the same
+   closed formula with the answer cost raised by the upkeep slope (`UpkeepFormula.lean`); otherwise it is
+   bracketed. A transition after a jump in demand is characterised for a given detection delay
+   (`NoveltyTransition.lean`): earlier detection never hurts, and a system holding at its band edge tolerates no
+   delay.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -201,8 +208,11 @@ Not proved, or not tested, anywhere in this repository:
    viable state that greedy loses at step 7). This is an exact characterisation, not a single-line closed formula:
    the plan's length and switch point depend on the state.
    `SlackHover.lean` proves that more income never shrinks
-   the kernel, that holding the error at any affordable level is viable, and that slack strictly enlarges it. The exact kernel with upkeep that
-   grows with capacity is also open (`UpkeepConvex.lean` gives a necessary condition).
+   the kernel, that holding the error at any affordable level is viable, and that slack strictly enlarges it. With upkeep that grows with
+   capacity, `UpkeepKernel.lean` gives the exact kernel for free buying or capacity at or above the drift and a
+   bracket of width at most p(d − ρ) otherwise; `UpkeepFormula.lean` closes affine upkeep without decay. Strictly
+   convex upkeep and upkeep with decay remain open (a scratch LP found greedy optimal in 145 random convex cases
+   without decay and not optimal in 13 of 56 with decay; numerical only).
 2. **"Exactly five."** No theorem says these five demands are the right or complete list. `OpenWorld.lean`
    shows completeness holds only relative to a world class and fails for an open one.
 3. **Real systems.** The exact, deterministic cross-scale map φ is proved (`CrossScale.lean`), but no real
@@ -228,9 +238,9 @@ Not proved, or not tested, anywhere in this repository:
      (Itô, Black–Scholes), the Routh–Hurwitz condition (assumed in `TuringInstability.lean`), the stationary
      variance in `TwoSpeed.lean`, the law-of-large-numbers step in `GrowthValue.lean`.
 
-## Classification of results (draft, 2026-12-03)
+## Classification of results (draft, 2026-12-04)
 
-The statement count (1523) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1562) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -361,6 +371,9 @@ LearnCost.lean          cost of identification: learning loss is real (learn_los
 EdgeSlack.lean          buyable capacity with decay η: headroom worth κ(1−η) (capacity_necessary_eta); exact kernel where the error can reach the edge in one step (edge_kern_iff_eta); η = 0 recovers edge_kern_iff
 EdgeClimb.lean          same model away from the edge: a holding strategy is sufficient everywhere (hold_sufficient); the necessary bound holds everywhere (necessary_everywhere); climbing with zero response extends the kernel backwards (climb_sufficient). Exact kernel below X − v: see ClimbKernel
 UpkeepConvex.lean       capacity that costs upkeep c(ρ) per step and can be resized: a non-empty kernel needs κd + c(d) ≤ g when c has a supporting line at d (upkeep_convex_necessary)
+UpkeepKernel.lean       same model: exact kernel for free buying (kern_iff_free) and for capacity at or above the drift (kern_iff_covered); otherwise a bracket of width at most p(d − ρ) (kern_bracket), and the gap is real (gap_real)
+UpkeepFormula.lean      same model, affine upkeep c₀ + γρ: kernel ⊆ fixed-upkeep kernel at answer cost κ + γ for any decay (kern_le_reconf); exact closed formula without decay (affine_iff, affine_cheap_iff)
+NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
 Predict.lean            Bayes mixture regret ≤ log(1/prior) at every horizon (mix_regret, uniform_regret); noiseless identification needs ⌈log₂|Ω|⌉ probes (identify_steps) and costs survival (identify_cost); (1−e)^k thresholds (window_high, window_low)
 MaxEntropy.lean         entropy ≤ log|Ω|, attained by the uniform prior; price_of_not_knowing puts the three appearances of log|Ω| in one statement
@@ -650,7 +663,10 @@ formula without decay, `DriftSigns` the case `d < 0`, and `DecayGreedy` the coun
 not optimal with decay (1489 statements, 0 `sorryAx`; the earlier 1470 lines unchanged). On 2026-12-04,
 `DecayValue` closed the decay case exactly (explicit optimal plans with dual certificates, `decay_exact`) and
 `RequisiteThresholds` added per-capacity necessity thresholds and the no-single-cut-off theorem (1523
-statements, 0 `sorryAx`; the earlier 1489 lines unchanged).
+statements, 0 `sorryAx`; the earlier 1489 lines unchanged). Later on 2026-12-04, `UpkeepKernel` gave the
+upkeep kernel exactly for free buying or covered capacity and bracketed it otherwise, `UpkeepFormula` closed
+affine upkeep without decay, and `NoveltyTransition` characterised transitions after a demand jump for a given
+detection delay (1562 statements, 0 `sorryAx`; the earlier 1523 lines unchanged).
 
 Experiments:
 

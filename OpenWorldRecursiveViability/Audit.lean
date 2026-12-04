@@ -173,6 +173,9 @@ import OpenWorldRecursiveViability.Resources.DecayValue
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.RequisiteThresholds
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
+import OpenWorldRecursiveViability.Resources.UpkeepKernel
+import OpenWorldRecursiveViability.Resources.NoveltyTransition
+import OpenWorldRecursiveViability.Resources.UpkeepFormula
 
 open OWRV
 
@@ -1751,3 +1754,42 @@ open OWRV
 #print axioms OWRV.RequisiteThresholds.single_rate_iff
 #print axioms OWRV.RequisiteThresholds.memoryless_iff
 #print axioms OWRV.RequisiteThresholds.memory_demanded_iff
+#print axioms OWRV.UpkeepKernel.clip_of_abs_le
+#print axioms OWRV.UpkeepKernel.F_eq
+#print axioms OWRV.UpkeepKernel.m_nonneg
+#print axioms OWRV.UpkeepKernel.m_le_d
+#print axioms OWRV.UpkeepKernel.lazy_band
+#print axioms OWRV.UpkeepKernel.lazy_step
+#print axioms OWRV.UpkeepKernel.hold_inv
+#print axioms OWRV.UpkeepKernel.kern_necessary
+#print axioms OWRV.UpkeepKernel.kern_sufficient
+#print axioms OWRV.UpkeepKernel.kern_iff_free
+#print axioms OWRV.UpkeepKernel.kern_iff_covered
+#print axioms OWRV.UpkeepKernel.kern_bracket
+#print axioms OWRV.UpkeepKernel.kern_empty
+#print axioms OWRV.UpkeepKernel.kern_nonempty_iff
+#print axioms OWRV.UpkeepKernel.kern_of_step
+#print axioms OWRV.UpkeepKernel.gap_real
+#print axioms OWRV.NoveltyTransition.blind_succ
+#print axioms OWRV.NoveltyTransition.blindStep_eq_F
+#print axioms OWRV.NoveltyTransition.blind_rho
+#print axioms OWRV.NoveltyTransition.blind_R
+#print axioms OWRV.NoveltyTransition.blind_e
+#print axioms OWRV.NoveltyTransition.blind_e_zero
+#print axioms OWRV.NoveltyTransition.survives_zero
+#print axioms OWRV.NoveltyTransition.survives_pred
+#print axioms OWRV.NoveltyTransition.survives_mono
+#print axioms OWRV.NoveltyTransition.dead_after
+#print axioms OWRV.NoveltyTransition.blind_exits
+#print axioms OWRV.NoveltyTransition.deadline
+#print axioms OWRV.NoveltyTransition.never_identify
+#print axioms OWRV.NoveltyTransition.edge_no_delay
+#print axioms OWRV.NoveltyTransition.margin_capacity
+#print axioms OWRV.NoveltyTransition.deadline_zero
+#print axioms OWRV.NoveltyTransition.transition_necessary
+#print axioms OWRV.NoveltyTransition.transition_sufficient
+#print axioms OWRV.NoveltyTransition.transition_iff_free
+#print axioms OWRV.UpkeepFormula.kern_le_reconf
+#print axioms OWRV.UpkeepFormula.affine_sufficient
+#print axioms OWRV.UpkeepFormula.affine_iff
+#print axioms OWRV.UpkeepFormula.affine_cheap_iff

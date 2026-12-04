@@ -176,4 +176,7 @@ import OpenWorldRecursiveViability.Resources.DecayValue
 import OpenWorldRecursiveViability.Architectures.FiveOrgan.RequisiteThresholds
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
+import OpenWorldRecursiveViability.Resources.UpkeepKernel
+import OpenWorldRecursiveViability.Resources.NoveltyTransition
+import OpenWorldRecursiveViability.Resources.UpkeepFormula
 import OpenWorldRecursiveViability.Audit
