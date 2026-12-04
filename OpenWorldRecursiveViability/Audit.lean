@@ -182,6 +182,9 @@ import OpenWorldRecursiveViability.Resources.ChangePoint
 import OpenWorldRecursiveViability.Resources.MultiChange
 import OpenWorldRecursiveViability.Resources.AgentChain
 import OpenWorldRecursiveViability.Resources.DetectNecessary
+import OpenWorldRecursiveViability.Resources.AnytimeDetect
+import OpenWorldRecursiveViability.Resources.ValueOfInfo
+import OpenWorldRecursiveViability.Resources.GrowState
 
 open OWRV
 
@@ -1872,3 +1875,33 @@ open OWRV
 #print axioms OWRV.DetectNecessary.rI_nonneg
 #print axioms OWRV.DetectNecessary.inst_cert
 #print axioms OWRV.DetectNecessary.inst_late
+#print axioms OWRV.AnytimeDetect.wt_eq
+#print axioms OWRV.AnytimeDetect.wt_pos
+#print axioms OWRV.AnytimeDetect.tail_nonneg
+#print axioms OWRV.AnytimeDetect.upd_nonneg
+#print axioms OWRV.AnytimeDetect.fa_le
+#print axioms OWRV.AnytimeDetect.fa_anytime
+#print axioms OWRV.AnytimeDetect.bc_step
+#print axioms OWRV.AnytimeDetect.miss_le
+#print axioms OWRV.AnytimeDetect.miss_first
+#print axioms OWRV.AnytimeDetect.missP_nonneg
+#print axioms OWRV.AnytimeDetect.bad_le
+#print axioms OWRV.AnytimeDetect.bad_anytime
+#print axioms OWRV.AnytimeDetect.post_le_miss
+#print axioms OWRV.AnytimeDetect.outcome_le
+#print axioms OWRV.AnytimeDetect.agent_anytime
+#print axioms OWRV.ValueOfInfo.traj_cap
+#print axioms OWRV.ValueOfInfo.cap_nonneg
+#print axioms OWRV.ValueOfInfo.err_lower
+#print axioms OWRV.ValueOfInfo.res_upper
+#print axioms OWRV.ValueOfInfo.no_blind_plan
+#print axioms OWRV.ValueOfInfo.traj_shift
+#print axioms OWRV.ValueOfInfo.no_blind_plan_at
+#print axioms OWRV.ValueOfInfo.instA_hold
+#print axioms OWRV.ValueOfInfo.instB_cert
+#print axioms OWRV.ValueOfInfo.inst_no_plan
+#print axioms OWRV.GrowState.kern_pi
+#print axioms OWRV.GrowState.new_doomed
+#print axioms OWRV.GrowState.grow_iff
+#print axioms OWRV.GrowState.budget_empty
+#print axioms OWRV.GrowState.budget_full

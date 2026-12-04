@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1635 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1665 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -140,7 +140,7 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
 ## What can be claimed (status 2026-12-04)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1635 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1665 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -161,13 +161,25 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
    changes without resetting its state: the state evolves through each quiet period, adaptation starts at the
    actual alarm state, and each epoch ends where the next begins; given an invariant-set certificate the same
    bound holds for the whole run, and the threshold can be set from a known bound `T ≤ T_max`.
-   `DetectNecessary.lean` builds a case where detection is required: demand rises past capacity, so every
+   `DetectNecessary.lean` builds a case where buying capacity is required: demand rises past capacity, so every
    policy that does not buy capacity fails in finite time (`no_buy_fails`); an alarm after `n ≥ 1` steps can
    be rescued only if `μ + (n+1)γ ≤ X` (spare `μ`, excess `γ`, band `X`; `alarm_late`, `alarm_early`); and
    a chain of rising demands with purchases paid from saved reserve meets a time-varying certificate
    (`ncert`), so the joined bound applies (`nchain_survive`). A concrete instance with upkeep `κ > 0`
    meets every condition (`inst_cert`), and there the window `W = 2` cannot be widened (`inst_late`). This is a model result (i.i.d. finite
    alphabet, fixed block lengths, a false alarm counted as failure), not a claim about real systems.
+   `ValueOfInfo.lean` shows that buying in advance does not replace detection when it is unaffordable in
+   the world where nothing changes: if income there is below the upkeep of the capacity the other world
+   needs (`g_A < c₁ w_B`), no action plan fixed in advance survives both worlds, even when the second
+   world is identical to the first for any number of steps before it switches (`no_blind_plan`,
+   `no_blind_plan_at`); an instance where both worlds are survivable with information is built
+   (`instA_hold`, `instB_cert`, `inst_no_plan`). `AnytimeDetect.lean` drops independence and the bound on the
+   quiet period: observations may depend on the whole history, and a weighted Shiryaev–Roberts detector
+   has false-alarm probability at most `1/A` over any horizon (`fa_anytime`) and joint failure at most
+   `1/A + √(A(T+1)(T+2)) β^(W+1)` for a change at any time `T` (`bad_anytime`, `agent_anytime`).
+   `GrowState.lean` lets the state space grow: with decoupled components (any number) the kernel is the
+   product of the component kernels (`kern_pi`); with one shared budget, `n` components costing `c` each
+   on income `g` are viable iff `n c ≤ g` (`budget_empty`, `budget_full`).
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -260,22 +272,29 @@ Not proved, or not tested, anywhere in this repository:
    at the actual alarm state, and each epoch ends where the next begins, provided a certificate (sets
    `Y i` mapped into `Y (i+1)` for every delay `≤ W`) is given. The one instance built (`upkeepSys`, no
    decay, fixed capacity, error feedback) meets the certificate without needing detection.
-   `DetectNecessary` adds an instance where it is necessary (demand rises past capacity, capacity must
+   `DetectNecessary` adds an instance where buying capacity is necessary (demand rises past capacity, capacity must
    be bought from reserve, with a one-step lag before it can be used). There the error deadline is exact
    from a settled pre-change state, but the reserve conditions are only sufficient. Demand is
    deterministic within a regime and only rises; the certificate needs income to cover upkeep at every
    capacity in the chain, so with `κ > 0` capacity must stay bounded, and the deadline condition allows
    demand to stop rising (`γ = 0`, even with no spare capacity); `inst_cert` checks that all conditions
-   hold together in one instance. New kinds of demand, which would need a larger state space, are not modelled. The detector restarts each epoch and false alarms count
-   as failure. The threshold can be set from a known bound `T ≤ T_max` (`change_point_horizon`); an
-   anytime guarantee for an unbounded quiet period is not proved.
+   hold together in one instance. That detection (not only buying) is needed is shown in `ValueOfInfo`
+   only against plans fixed in advance; policies that react to the error or the reserve already use
+   information and are not compared, and the two worlds differ in income after the switch. The detector in
+   `AgentChain` restarts each epoch and false alarms count as failure. `AnytimeDetect` gives an anytime
+   bound for an unbounded quiet period and history-dependent observations (Markov, higher order, or
+   reacting to the agent's past actions when those are functions of past observations), for one change;
+   it needs a finite alphabet, full support, a uniform bound `β < 1` on the per-step Bhattacharyya
+   coefficient, and the detector must know both laws as functions of the history. The window must then
+   grow like `log T`. Joining it to a multi-change agent run (as `AgentChain` does for the restarting
+   detector) is not done. `GrowState` covers decoupled components and components coupled only through
+   one budget; components whose dynamics interact are not covered.
    The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
-   lower bound shows the detect-and-survive bound is tight; Markov-dependent or adaptive environments are
-   not covered.
+   lower bound shows the detect-and-survive bound is tight.
 
 ## Classification of results (draft, 2026-12-04)
 
-The statement count (1635) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1665) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -413,7 +432,10 @@ ExpTail.lean            exponential tail: P(no alarm within W) ≤ e^{L/2} BC^W 
 ChangePoint.lean        CUSUM from time zero: false alarm ≤ e^{z−L} + k e^{−L} (cusum_false); after the change it alarms whenever a fresh test would (calarm_of_crossed); detect-and-survive ≥ 1 − (T+1)e^{−L} − e^{L/2} BC^W (change_point, change_point_alpha)
 MultiChange.lean        several changes: the product law factorises (multi_factor); ∏ aᵢ ≥ 1 − ∑ δᵢ (one_sub_sum_le_prod); all changes detected and survived ≥ 1 − ∑ per-change terms (multi_change)
 AgentChain.lean         one agent, state carried forward: certificate ⇒ safe every epoch (run_safe, cert_of_robust); coupled run survives with prob ≥ 1 − ∑ per-change terms (chain_survive); threshold from T ≤ T_max (change_point_horizon); upkeep instance without decay (robust_instance, instance_chain; detection not needed there: instance_no_detection)
-DetectNecessary.lean    detection required: no purchase ⇒ failure for every policy (no_buy_fails); exact alarm deadline (alarm_late, alarm_early, blind_exact); time-varying certificate with pending purchases (ncert) ⇒ chain bound (nchain_survive); concrete instance with κ > 0 meeting all conditions, window tight (inst_cert, inst_late)
+DetectNecessary.lean    capacity purchase required: no purchase ⇒ failure for every policy (no_buy_fails); exact alarm deadline (alarm_late, alarm_early, blind_exact); time-varying certificate with pending purchases (ncert) ⇒ chain bound (nchain_survive); concrete instance with κ > 0 meeting all conditions, window tight (inst_cert, inst_late)
+ValueOfInfo.lean        two worlds: if the quiet world cannot afford the other's capacity (g_A < c₁w_B), no plan fixed in advance survives both (no_blind_plan), even if they agree for T steps (no_blind_plan_at); instance with information survives both (instA_hold, instB_cert, inst_no_plan)
+AnytimeDetect.lean      history-dependent observations, weighted Shiryaev–Roberts detector: false alarm ≤ 1/A at every horizon (fa_le, fa_anytime); miss ≤ β^n/√M (miss_le, miss_first); joint ≤ 1/A + √(A(T+1)(T+2))β^(W+1) for every change time (bad_le, bad_anytime); loss and agent versions (outcome_le, agent_anytime)
+GrowState.lean          growing state: kernel of side-by-side components = product of kernels, any index set (kern_pi, grow_iff, new_doomed); shared budget: n components at cost c on income g viable iff nc ≤ g (budget_empty, budget_full)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
 Predict.lean            Bayes mixture regret ≤ log(1/prior) at every horizon (mix_regret, uniform_regret); noiseless identification needs ⌈log₂|Ω|⌉ probes (identify_steps) and costs survival (identify_cost); (1−e)^k thresholds (window_high, window_low)
@@ -716,6 +738,11 @@ threshold from a known horizon bound, and fixed the README's Wald entry (1613 st
 earlier 1602 lines unchanged). `DetectNecessary` built a case where detection is required: without buying
 capacity every policy fails, the alarm deadline is exact (`μ + (n+1)γ ≤ X`), and a chain of purchases paid from
 saved reserve meets a time-varying certificate, checked satisfiable in a concrete instance with upkeep (1635 statements, 0 `sorryAx`; the earlier 1613 lines unchanged).
+A fourth review pointed out that `no_buy_fails` shows capacity must be bought, not that the change must be
+detected. `ValueOfInfo` adds two worlds in which buying in advance is unaffordable in the quiet one, so no plan
+fixed in advance survives both. `AnytimeDetect` gives an anytime false-alarm bound and a joint bound for
+history-dependent observations, and `GrowState` covers a growing state space (product kernels, shared budget)
+(1665 statements, 0 `sorryAx`; the earlier 1635 lines unchanged).
 
 Experiments:
 

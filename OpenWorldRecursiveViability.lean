@@ -185,4 +185,7 @@ import OpenWorldRecursiveViability.Resources.ChangePoint
 import OpenWorldRecursiveViability.Resources.MultiChange
 import OpenWorldRecursiveViability.Resources.AgentChain
 import OpenWorldRecursiveViability.Resources.DetectNecessary
+import OpenWorldRecursiveViability.Resources.AnytimeDetect
+import OpenWorldRecursiveViability.Resources.ValueOfInfo
+import OpenWorldRecursiveViability.Resources.GrowState
 import OpenWorldRecursiveViability.Audit
