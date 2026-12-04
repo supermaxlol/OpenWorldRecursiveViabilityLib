@@ -169,6 +169,8 @@ import OpenWorldRecursiveViability.Resources.SlackDecay
 import OpenWorldRecursiveViability.Resources.DriftSigns
 import OpenWorldRecursiveViability.Resources.SlackFormula
 import OpenWorldRecursiveViability.Resources.DecayGreedy
+import OpenWorldRecursiveViability.Resources.DecayValue
+import OpenWorldRecursiveViability.Architectures.FiveOrgan.RequisiteThresholds
 import OpenWorldRecursiveViability.Dynamics.FastSlowFlow
 import OpenWorldRecursiveViability.Classical.Hurwitz
 
@@ -1715,3 +1717,37 @@ open OWRV
 #print axioms OWRV.DecayGreedy.greedy_exits
 #print axioms OWRV.DecayGreedy.start_viable
 #print axioms OWRV.DecayGreedy.greedy_not_optimal
+#print axioms OWRV.DecayValue.necessary_of_bellman
+#print axioms OWRV.DecayValue.viable_le
+#print axioms OWRV.DecayValue.sufficient_of_policy
+#print axioms OWRV.DecayValue.cheap_iff
+#print axioms OWRV.DecayValue.dual_bound
+#print axioms OWRV.DecayValue.plan_sufficient
+#print axioms OWRV.DecayValue.exact_of_match
+#print axioms OWRV.DecayValue.greedy_exact
+#print axioms OWRV.DecayValue.exact_of_cs
+#print axioms OWRV.DecayValue.fullspend_exact
+#print axioms OWRV.DecayValue.deadline_exact
+#print axioms OWRV.DecayValue.capgreedy_exact
+#print axioms OWRV.DecayValue.decay_exact
+#print axioms OWRV.RequisiteThresholds.adequate_iff
+#print axioms OWRV.RequisiteThresholds.minimal_adequate
+#print axioms OWRV.RequisiteThresholds.necessary_iff
+#print axioms OWRV.RequisiteThresholds.adequate_survives
+#print axioms OWRV.RequisiteThresholds.inadequate_dies
+#print axioms OWRV.RequisiteThresholds.viable_iff
+#print axioms OWRV.RequisiteThresholds.profile_demanded
+#print axioms OWRV.RequisiteThresholds.cutoff_nested
+#print axioms OWRV.RequisiteThresholds.no_single_cutoff
+#print axioms OWRV.RequisiteThresholds.exists_delay_below
+#print axioms OWRV.RequisiteThresholds.brake_delay_threshold
+#print axioms OWRV.RequisiteThresholds.brake_threshold
+#print axioms OWRV.RequisiteThresholds.coupled_threshold
+#print axioms OWRV.RequisiteThresholds.sensing_demanded_iff
+#print axioms OWRV.RequisiteThresholds.observation_demanded_iff
+#print axioms OWRV.RequisiteThresholds.sensing_scale_free
+#print axioms OWRV.RequisiteThresholds.skin_demanded_iff
+#print axioms OWRV.RequisiteThresholds.skin_threshold
+#print axioms OWRV.RequisiteThresholds.single_rate_iff
+#print axioms OWRV.RequisiteThresholds.memoryless_iff
+#print axioms OWRV.RequisiteThresholds.memory_demanded_iff

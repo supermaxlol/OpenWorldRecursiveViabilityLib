@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1489 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1523 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -130,15 +130,16 @@ Six further modules extend the framework (43 statements):
   build rule is a hypothesis, not derived from biology.
 
 Not yet in Lean: adaptive (optional-stopping) identification, uncountable world classes (countably many are
-covered in `CountableWorlds.lean`), a closed formula for the capacity kernel with income slack and decay
-(without decay there is one, `SlackFormula.lean`; with decay the kernel is exact as a finite-horizon kernel,
-`SlackDecay.lean`, and the greedy plan is provably not optimal, `DecayGreedy.lean`), or with upkeep that grows with capacity (a necessary condition only, `UpkeepConvex.lean`).
+covered in `CountableWorlds.lean`), or the capacity kernel with upkeep that grows with capacity (a necessary
+condition only, `UpkeepConvex.lean`). The capacity kernel with income slack is now exact in every case: without
+decay by a closed formula (`SlackFormula.lean`), with decay by an explicit optimal plan and dual certificate
+(`DecayValue.lean`; the greedy plan alone is not optimal, `DecayGreedy.lean`).
 Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
 
 ## What can be claimed (status 2026-12-03)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1489 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1523 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -179,11 +180,11 @@ In one sentence: a formally verified, reproducible viability model that proves g
 separates worst-case from practical necessity; its real-world content is narrow (context-dependent need), and its
 fixed-cost assumption is falsified by real data.
 
-## Open questions (2026-12-03)
+## Open questions (2026-12-04)
 
 Not proved, or not tested, anywhere in this repository:
 
-1. **Capacity kernel at positive income slack (C1) with decay: a closed formula.** `SlackKernel.lean` (`η = 0`)
+1. **Capacity kernel at positive income slack (C1) with decay (now closed, see end of item).** `SlackKernel.lean` (`η = 0`)
    and `SlackDecay.lean` (`0 ≤ η ≤ 1`, drift `d = v − η X ≥ 0`) prove the kernel equals the kernel for a finite
    number of steps, `⌈p (d − ρ)/s⌉ + 1`, so computing it means solving a finite linear programme; with capacity
    at least `d` every state of `K` is viable; and when the reserve nearly covers the missing capacity there is a
@@ -191,9 +192,14 @@ Not proved, or not tested, anywhere in this repository:
    (answer fully, spend the whole reserve on capacity) is optimal, so a state is viable iff its greedy climb
    `e + m⁺ + Σ_k M_k⁺` stays within `X` (for `κ ≤ p`; for `κ ≥ p` iff `e + (v − ρ) ≤ X`). The case `d < 0` is
    closed (`DriftSigns.lean`): negative income empties the kernel, `|v| ≤ η X` needs no capacity, and
-   `v < −η X` reduces to `SlackDecay` by reflecting the error. Still open: a closed formula with decay.
-   `DecayGreedy.lean` proves the greedy plan is not optimal there (an explicit viable state that greedy
-   loses at step 7); numerically the best plans answer partially, so a simple formula looks unlikely.
+   `v < −η X` reduces to `SlackDecay` by reflecting the error. **Closed 2026-12-04 with decay**
+   (`DecayValue.lean`, `decay_exact`): for `0 < η < 1`, `κ < p`, `d ≥ 0`, the kernel is `|e| ≤ X` plus one
+   weighted sum `Σ_{k<n} (1−η)^{−(k+1)} z_k ≤ X − e` along an explicit plan `z` (greedy if greedy closes within
+   `M + 1` steps, where `M` is the sign change of `φ(m) = 1 − rλ Σ_{t<m} ((1−r)λ)^t`; otherwise capped steps then
+   a deadline plan or an overshooting greedy tail). Optimality is proved by complementary slackness with explicit
+   dual weights. `κ ≥ p` is `cheap_iff`. `DecayGreedy.lean` shows greedy alone is not optimal (an explicit
+   viable state that greedy loses at step 7). This is an exact characterisation, not a single-line closed formula:
+   the plan's length and switch point depend on the state.
    `SlackHover.lean` proves that more income never shrinks
    the kernel, that holding the error at any affordable level is viable, and that slack strictly enlarges it. The exact kernel with upkeep that
    grows with capacity is also open (`UpkeepConvex.lean` gives a necessary condition).
@@ -224,7 +230,7 @@ Not proved, or not tested, anywhere in this repository:
 
 ## Classification of results (draft, 2026-12-03)
 
-The statement count (1489) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1523) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -233,7 +239,7 @@ means the mathematics is published, and the contribution is only the Lean proof.
 |---|---|---|
 | **1. Known mathematics, formalised** | Published results, proved in Lean | `Statistics/*` (Hoeffding, Bennett, Chernoff–KL, Poisson bounds, Ville); `Classical/` Consensus, Homeostasis, Variety, ErrorThreshold, PriceFisher, TuringInstability, BarrierPricing (discrete), KuramotoTwo, KuramotoN, KuramotoLock, GoldenApprox, GoldenSharp, Hurwitz, Phyllotaxis, PowerLaw, EntropyProduction, Autocatalytic; `Dynamics/` LinearStability, VolumeContraction, JacobianContraction, Liouville, Bifurcation1D, HopfLinear, GrowthRate, SlowFast, SlowTracking, FastSlowFlow, InternalModel, ShiftAnnihilator, ControllerModel; `Information/` FiniteEntropy, MaxEntropy, CompressionCode, NoisyCapacity, FreeEnergy, GoodRegulator, ControlEntropy, DataRate; `Resources/` MurrayLaw, MurrayGeneral, DivisionArea; `World/IdentifyShannon`; the delayed-brake stability window (`BrakeDelay*`, `GoldenEdge`: the edge `2 sin(π/(2(2d+1)))` of `x(n+1) = x(n) − k x(n−d)` is known from the difference-delay literature) |
 | **2. Known tools, new statements** | Standard techniques applied to the project's own questions | `Core/ViabilityUndecidable` (halting reduction); `Classical/` SystemsMath, EscapeKernel, SurvivalSelection (classical results restated as viability-kernel facts); `Information/` SensingRate, KnownStart, Scrambling, NoisyProbe, NoisyProbeBound, GrowthValue, Witness; `CrossScale/` DiffContrast, BlockConcentration, MarkovOrder, MarkovOrderK, FadingMemory; `Statistics/VilleTwoArm`; `Architectures/FiveOrgan/` WatcherKL, WatcherTest, WatcherSequential (sequential-test bounds applied to the Watcher) |
-| **3. OWRV results** | Statements specific to open-world recursive viability | `Core/*` (except ViabilityUndecidable); `World/*` (except IdentifyShannon): probabilistic sandwich, hazard mixtures, value and cost of identification, countable worlds; `Resources/*` (except Murray, DivisionArea): capacity cost, edge kernels, ClimbKernel (exact zero-slack kernel), OverAdaptation, SlackHover, SlackKernel, SlackDecay, SlackFormula, DriftSigns, DecayGreedy, UpkeepConvex, shared reserves; `CrossScale/` CrossScale, CrossScaleApprox, CrossScaleContract, CrossScaleHazard, CrossScaleLongRun, CrossScaleMarkov, CrossScaleTest, CrossScaleContrast; `Dynamics/` CoupledEndogenous, ModelRevision, MultiAgentEvolution, EvolutionaryTrap, AdaptiveCompression; `Information/` Compression, CompressionInfo, UsefulCompression; `Architectures/FiveOrgan/*` not listed above (the five-capacity agent as one architecture, including OpenWorld, OrganCount, JointViability, MaxSpend, Stacking, Nesting) |
+| **3. OWRV results** | Statements specific to open-world recursive viability | `Core/*` (except ViabilityUndecidable); `World/*` (except IdentifyShannon): probabilistic sandwich, hazard mixtures, value and cost of identification, countable worlds; `Resources/*` (except Murray, DivisionArea): capacity cost, edge kernels, ClimbKernel (exact zero-slack kernel), OverAdaptation, SlackHover, SlackKernel, SlackDecay, SlackFormula, DriftSigns, DecayGreedy, DecayValue, UpkeepConvex, shared reserves; `CrossScale/` CrossScale, CrossScaleApprox, CrossScaleContract, CrossScaleHazard, CrossScaleLongRun, CrossScaleMarkov, CrossScaleTest, CrossScaleContrast; `Dynamics/` CoupledEndogenous, ModelRevision, MultiAgentEvolution, EvolutionaryTrap, AdaptiveCompression; `Information/` Compression, CompressionInfo, UsefulCompression; `Architectures/FiveOrgan/*` not listed above (the five-capacity agent as one architecture, including OpenWorld, OrganCount, JointViability, MaxSpend, Stacking, Nesting) |
 | **4. Empirical findings** | Pre-registered tests, not Lean | `analysis/` (see "Tests on real systems": most non-trivial real-system predictions failed) |
 
 **How the known mathematics connects to OWRV.** Only some kind-1 modules are used by an OWRV module. By
@@ -312,6 +318,7 @@ CrossScaleMarkov.lean   state-level stochastic φ: lumpable chain ⇒ micro surv
 CrossScaleTest.lean     data-side φ test: estimated defect η (computed from logs) + row error δ (sampling bound) ⇒ true survival gap ≤ n(η+δ); within-block gap > 2δ refutes lumpability onto every Q. Runner: analysis/lumpability_test.py
 CrossScaleContract.lean horizon-free φ bound: if the macro chain leaves the alive set w.p. ≥ q per step, gap ≤ η/q (data form (η+δ)/q) at EVERY n; sharp: with no exit the gap → 1 (no_uniform_without_exit)
 OrganCount.lean         why five: lasting viability forces every demand to be served; single-purpose organs ⇒ #organs ≥ #demands (five_demands_need_five); k-purpose ⇒ d ≤ k·m; one generalist organ suffices (generalist_survives)
+RequisiteThresholds.lean each capacity has its own trigger: k is necessary iff feature f_k passes θ_k (necessary_iff, viable_iff); every demand profile is realisable, so no single scalar complexity score with cut-offs reproduces them (no_single_cutoff); bridges: delay for the Brake (brake_threshold, coupled_threshold), instability and observation error for sensing/Watcher (sensing_demanded_iff, observation_demanded_iff; scaling the system alone changes nothing, sensing_scale_free), disturbance size for the Skin (skin_threshold), catch-up precision for two speeds (single_rate_iff), aliasing for Memory (memory_demanded_iff). Model statements; that real systems add organs at these thresholds is EMP?
 BrakeWatcherLatency.lean Watcher gating the Brake adds delay: stable edge kEdge strictly falls with delay (kEdge_strictAnti) and → 0; some gains stable without review are unstable with it (latency_destabilizes); every fixed gain breaks under enough latency (latency_breaks_any_gain)
 RowConcentration.lean   the runner's δ, proved: ℓ¹ concentration P(‖p̂−p‖₁ ≥ ε) ≤ 2^m·exp(−Nε²/2) from Mathlib's Hoeffding (l1_tail), union over rows (rows_tail), δ formula solves it (delta_solves). Assumed: each state's successors are N i.i.d. draws
 CrossScaleContrast.lean one pre-registered contrast: two-sided Hoeffding for one set (set_tail), radius formula (t_solves), a gap beyond t₁+t₂ refutes exact lumpability (contrast_refutes). Smaller δ than the full test, but it tests one contrast only
@@ -369,6 +376,7 @@ GoodRegulator.lean      finite Conant–Ashby: among regulators minimising outco
 InternalModel.lean      discrete linear internal model principle: exactly tracking a^k forces a to be an eigenvalue of the internal dynamics (internal_model); s tracked generators need dimension ≥ s (internal_model_family)
 EscapeKernel.lean       the filled Julia set of z² + c (‖c‖ ≤ 2) is the viability kernel of the radius-2 disc (filled_eq_kern); a perturbing world can only shrink it (noisy_sub_filled)
 ClimbKernel.lean        exact kernel below the edge at zero slack: a potential bound is necessary at every horizon (climb_necessary); viable iff the bound holds at the landing horizon and the landing capacity is affordable by then (climb_kern_iff_buy; timing_necessary): climb with no response, buy on the last step, land
+DecayValue.lean         exact capacity kernel at positive slack with decay (0 < η < 1, κ < p, d ≥ 0): kernel = |e| ≤ X plus one weighted sum along an explicit plan (greedy, deadline, or capped-then-overshooting greedy), proved optimal by complementary slackness with explicit dual weights (decay_exact; deadline_exact, capgreedy_exact, greedy_exact)
 InducibleCapacity.lean  switch capacity off when demand is low, latency L to re-induce: episode safe iff L(d₁ − d₂) ≤ X (episode_safe_iff); inducible saves c(d₁ − d₂)(L + U) per cycle (saving); each policy can be the only survivor (inducible_wins, constitutive_wins); longest latency X/(d₁ − d₂) (max_latency)
 MurrayLaw.lean          Murray's law: optimal radius iff r³ = KQ (opt_iff_cube); r₀³ = Σ rᵢ³ at junctions (murray); a segment is optimal iff it senses one fixed wall shear, so the local rule is the global optimum (network_opt_iff)
 MurrayGeneral.lean      general exponents: transport W·r^(−m), upkeep B r², weighted AM–GM minimum (cost_min); branch law r₀^α = Σ rᵢ^α with α = (m+2)/p (branch_law); laminar α = 3, rough 7/3, Blasius 27/11
@@ -639,7 +647,10 @@ production, autocatalytic sets, division area, free energy, and partial positive
 the exact positive-slack kernel without decay as a finite-horizon kernel, and `SlackDecay` the same with decay
 (1470 statements, 0 `sorryAx`; the earlier 1459 lines unchanged). Then `SlackFormula` added the closed
 formula without decay, `DriftSigns` the case `d < 0`, and `DecayGreedy` the counterexample showing greedy is
-not optimal with decay (1489 statements, 0 `sorryAx`; the earlier 1470 lines unchanged).
+not optimal with decay (1489 statements, 0 `sorryAx`; the earlier 1470 lines unchanged). On 2026-12-04,
+`DecayValue` closed the decay case exactly (explicit optimal plans with dual certificates, `decay_exact`) and
+`RequisiteThresholds` added per-capacity necessity thresholds and the no-single-cut-off theorem (1523
+statements, 0 `sorryAx`; the earlier 1489 lines unchanged).
 
 Experiments:
 
