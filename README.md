@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1730 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**1775 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -137,10 +137,10 @@ decay by a closed formula (`SlackFormula.lean`), with decay by an explicit optim
 (`DecayValue.lean`; the greedy plan alone is not optimal, `DecayGreedy.lean`).
 Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
 
-## What can be claimed (status 2026-12-04)
+## What can be claimed (status 2026-12-05)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1730 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 1775 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -194,6 +194,22 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
    it is viable when the components tolerate the inputs from up to `m` of them and `m c ≤ g`
    (`paid_viable`), and nothing is viable when `g < m c` (`paid_doomed`); in a crowding instance the
    newcomers break components that were viable alone (`crowd_viable`, `crowd_doomed`).
+   `IntegratedGrow.lean` joins these in one agent and one theorem (`unified`). The components are in the
+   agent's state: they arrive on any stream fixed in advance, interact, cost `c` each, are declined beyond a
+   cap `m`, and carry a hidden type that the rule may use only after their first step. The agent senses once
+   every `q i + 1` steps at cost `σ`, pays capacity upkeep, and switches capacity at the detector's alarm.
+   Over infinitely many changes, if the per-change terms have partial sums at most `ε`, the probability of any
+   modelled failure (false alarm, miss, unmet demand beyond `X`, negative reserve, a component outside its
+   constraint) at sensing times within the first `N` changes is at most `ε`, for every `N` (`unified`,
+   `grow_forever`; `within_block` covers the steps between sensing times). Such windows exist for every
+   `ε > 0` and `β < 1` (`unified_exists`, via `Forever.windows_exist`); with one fixed window the sum of terms
+   grows at least linearly (`Forever.fixed_window_sum`). The windows must grow, so the conditions
+   `(Wf i + 1)(q i + 1)|v_{i+1} − v_i| ≤ X` and `Tf i · a_i + k · b_i ≥ 0` require demand jumps to shrink, or quiet
+   periods to lengthen when blind operation loses money. Each budget condition is needed in the model:
+   a block that loses money with `m` components fails when newcomers keep coming (`deficit_fails`: cap too
+   high, or sensing too often), and sensing too rarely fails after a rise (`sparse_fails`). An instance with
+   crowding components, cap 3 and sensing every second step meets every condition for every arrival stream in
+   `[0, 1]` (`inst_forever`).
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -258,7 +274,19 @@ Not proved, or not tested, anywhere in this repository:
 3. **Real systems.** The exact, deterministic cross-scale map φ is proved (`CrossScale.lean`), but no real
    system has been shown to instantiate these models; the lumpability test has not been run on a real
    logged agent. Most real-system predictions tested so far failed (see "Tests on real systems").
-4. **Open-ended novelty.** Unknown world classes are covered; a state space that grows over time is not.
+4. **Open-ended novelty.** Unknown world classes are covered. Component growth is formalised in restricted
+   models (`GrowState`): unbounded appending without costs or interaction (`growSys`); costs and
+   interaction with a cap (`paidSys`); declining and retiring (`optSys`); a hidden newcomer type revealed after
+   one step (`learnSys`). `IntegratedGrow` composes these (components in the state, a cap, interaction, costs,
+   declining, hidden types learned after one step) with periodic sensing, the reserve and infinitely many
+   changes in one theorem (`unified`). What remains open there: the arrival stream is fixed in advance and does
+   not react to the agent (an oblivious, not an adaptive, adversary); retiring components is not in that model;
+   types are revealed after exactly one step, not inferred from data; the sensing period is fixed per change
+   in advance, not chosen from the observations; the cap and the rules are given, not optimised; the bound is
+   for the first `N` changes for every `N`, which the windows can only meet if demand jumps shrink or quiet
+   periods lengthen (with a fixed window and `β > 0` each per-change term is bounded below by a positive
+   constant, `Forever.bound_floor`). General open-ended novelty (unbounded kinds of components, types that
+   never reveal themselves) is not solved.
 5. **Identification.** Adaptive (optional-stopping) identification of the world, and uncountable world classes.
 6. **Delayed Brake.** The exact window is proved for every delay (`BrakeDelayExact.lean`,
    `BrakeDelayAtEdge.lean`); divergence from a specific start is shown only for `d = 1, 2`.
@@ -315,13 +343,16 @@ Not proved, or not tested, anywhere in this repository:
    period (fixed, not history-adapted; changes aligned with sensing times) and gives a lower bound for
    every history-dependent switching rule, `ρ^(2n)/2`, against the detector's `1/A + C β^(W+1)`: both
    exponential in the window, with different exponents, so the detector is not shown optimal; the
-   lower bound covers one change between two worlds.
+   lower bound covers one change between two worlds. `IntegratedGrow` removes the known schedule and the
+   finite list of changes (components in the state, any fixed arrival stream, infinitely many changes) but
+   keeps the other limits: the stream does not react to the agent, the sensing period is fixed per change,
+   types are revealed after one step, and retiring is not included.
    The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
    lower bound shows the detect-and-survive bound is tight.
 
 ## Classification of results (draft, 2026-12-04)
 
-The statement count (1730) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (1775) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
@@ -465,6 +496,9 @@ AnytimeDetect.lean      history-dependent observations, weighted Shiryaev–Robe
 GrowState.lean          growing state: kernel of side-by-side components = product of kernels, any index set (kern_pi, grow_iff, new_doomed); shared budget: n components at cost c on income g viable iff nc ≤ g (budget_empty, budget_full); interacting components: robust invariant sets compose when inputs stay in tolerance (compose); interaction can collapse the box to the origin (weak_coupling, strong_coupling); components added during the run (growSys: grow_kern, grow_doomed) with upkeep and interaction (paidSys: paid_viable, paid_doomed; crowding: crowd_viable, crowd_doomed); unknown arrivals (paid_uniform), decline/retire (opt_viable, opt_doomed), learning a newcomer's type (learn_new, sign_learn, sign_blind)
 Integrated.lean         one agent: dependent observations, anytime detector, capacity upkeep, sensing cost, growing components; one failure bound (integrated_survival); never switching fails (never_detect_rise, never_detect_drop); fixed preparation fails (fixed_fails); instance with all three (inst_survival, inst_fixed_fails, inst_never_detect_fails)
 AdaptiveSense.lean      choosing when to sense: a sensing period is one Integrated step (blk_eq, sense_survival, between_safe); too dense (dense_fails) and too sparse (sparse_fails) both fail, instance where only period 2 survives; any history-dependent switching rule has false + missed switches ≥ ρ^(2n)/2 (test_lower, adaptive_lower)
+Forever.lean            infinitely many changes: windows and quiet lengths may differ per change (runV, CertV, agent_chain_var); total failure ≤ ε for every horizon when the per-change terms sum to ≤ ε (agent_forever); growing windows achieving this exist for every ε > 0, β < 1 (windows_exist); a fixed window makes the sum grow linearly (bound_floor, fixed_window_sum)
+IntegratedGrow.lean     the integrated theorem (unified): components in the state (arrivals on any fixed stream, interaction, per-component cost, cap with declining, hidden types learned after one step), sensing every q+1 steps at cost σ, reserve, capacity switched at the detector's alarm, infinitely many changes with total failure ≤ ε; each budget condition needed (deficit_fails, sparse_fails); instance meeting every condition for every arrival stream (inst_forever)
+Domains.lean            linear income: closed-form survival conditions (lin_survival); one inequality decides between adapt-or-fail (lin_fixed_fails, lin_adapt_needed) and nothing-to-detect (lin_no_adapt_needed); readings for a cell, a firm and a public agency (interpretations, no data)
 AnytimeChain.lean       several changes, anytime detector restarting at each alarm, dependent observations across epochs: failure ≤ ∑ per-epoch bounds (post_le, pre_le, idle_le, chain_le); agent with certificate through all epochs (agent_chain)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
@@ -656,6 +690,42 @@ confirm). Pinned versions are in `analysis/requirements.txt`.
 Limits: every model is low-dimensional with stated noise. Nothing in the simulations validates the
 theory on a real organism, firm or institution. For the real-system tests, see the next section.
 
+## Readings of the integrated model: cell, firm, agency (no data)
+
+`Domains` takes income linear in served demand, `G v = g₀ + g₁ v`, with demand in `[lo, hi]` and at most `N`
+components. Then the integrated agent's conditions are explicit inequalities in seven quantities, and one
+inequality sorts systems:
+
+* `κ hi + c m + σ ≤ g₀ + g₁ lo`: full capacity is affordable at low demand; holding it forever is safe and
+  there is nothing to detect (`lin_no_adapt_needed`);
+* `g₀ + g₁ lo < κ hi + c m + σ`: every fixed capacity fails in one of the two worlds (`lin_fixed_fails`); a
+  detecting agent survives with the failure bound when matched operation pays and `T₀` quiet steps fund
+  `W + 1` blind ones (`lin_survival`, `lin_adapt_needed`); sensing too often or too rarely fails
+  (`AdaptiveSense`).
+
+| quantity | cell (diauxic shift) | firm | public agency |
+|---|---|---|---|
+| `v` demand | flux of the available substrate | orders | caseload |
+| `k` capacity | enzyme level for that substrate | staff / plant | caseworkers |
+| `g₁` | yield per unit flux | margin per order | appropriation per case |
+| `g₀` | income independent of the switch | fixed revenue | base budget |
+| `κ` | synthesis and upkeep per enzyme unit | cost per capacity unit | salary per caseworker |
+| `c`, `n` | cost per expressed pathway | fixed cost per product line | overhead per mandated program |
+| `σ` | cost of the regulator / sensor | market research | statistics and audits |
+| reserve | stored energy | cash | budget balance |
+| `X` | tolerable unprocessed load | backlog limit | backlog limit |
+
+These are interpretations. **They are not measurements, and no prediction from them has been tested.** The
+proved statements are about the model; whether a cell, firm or agency satisfies its assumptions (linear
+income, bounded jumps, changes the observations can separate with a uniform Bhattacharyya bound, a known
+component schedule) is an empirical question. A test would need, for one kind of system: measured `g₀, g₁, κ,
+c, σ` and demand range per unit; a pre-registered split into units where the sorting inequality holds and
+where it fails; and an outcome (keeps capacity fixed vs. regulates it; survival after demand shifts)
+compared with a rival model, for example plain cost-benefit without detection. One existing result is
+consistent with the sorting after the fact: on Keio growth rates, deleting a capacity the medium does not need
+gives no gain, which fits a cell that switches unneeded capacity off (next section). That observation was
+not a test of this prediction and does not count as one.
+
 ## Tests on real systems (mapped capacities)
 
 Twelve pre-registered tests map model capacities onto measured quantities in real systems. Each
@@ -795,6 +865,16 @@ period is one `Integrated` step with rescaled parameters (`blk_eq`), so the same
 a rise (`sparse_fails`), with an instance where only the middle choice survives. For every switching rule that is
 any function of the history, false switches plus missed switches have probability at least `ρ^(2n)/2`
 (`test_lower`, `adaptive_lower`) (1730 statements, 0 `sorryAx`; the earlier 1712 lines unchanged).
+Then `Domains`: with income linear in served demand, every budget condition of the integrated agent becomes an
+explicit inequality in seven quantities (`lin_survival`), and one inequality, `g₀ + g₁ lo` against `κ hi + c m + σ`,
+decides whether fixed preparation fails (`lin_fixed_fails`, `lin_adapt_needed`) or there is nothing to detect
+(`lin_no_adapt_needed`) (1736 statements, 0 `sorryAx`; the earlier 1730 lines unchanged).
+Then one integrated theorem instead of separate pieces: `Forever` lets windows and quiet lengths vary per change
+and bounds total failure over infinitely many changes by `ε` (`agent_forever`, `windows_exist`), and
+`IntegratedGrow` puts the growing, interacting, costly, capped components with hidden types into the agent's state,
+together with periodic sensing and the reserve, under that bound (`unified`, `inst_forever`); the conditions are
+each needed (`deficit_fails`, `sparse_fails`, `fixed_window_sum`) (1775 statements, 0 `sorryAx`; the earlier 1736
+lines unchanged).
 
 Experiments:
 

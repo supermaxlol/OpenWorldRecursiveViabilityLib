@@ -188,6 +188,9 @@ import OpenWorldRecursiveViability.Resources.GrowState
 import OpenWorldRecursiveViability.Resources.AnytimeChain
 import OpenWorldRecursiveViability.Resources.Integrated
 import OpenWorldRecursiveViability.Resources.AdaptiveSense
+import OpenWorldRecursiveViability.Resources.Domains
+import OpenWorldRecursiveViability.Resources.Forever
+import OpenWorldRecursiveViability.Resources.IntegratedGrow
 
 open OWRV
 
@@ -1973,3 +1976,48 @@ open OWRV
 #print axioms OWRV.AdaptiveSense.inst_dense_fails
 #print axioms OWRV.AdaptiveSense.inst_period_two
 #print axioms OWRV.AdaptiveSense.inst_sparse_fails
+#print axioms OWRV.Domains.lin_a
+#print axioms OWRV.Domains.lin_b
+#print axioms OWRV.Domains.lin_survival
+#print axioms OWRV.Domains.lin_fixed_fails
+#print axioms OWRV.Domains.lin_no_adapt_needed
+#print axioms OWRV.Domains.lin_adapt_needed
+#print axioms OWRV.Forever.certV_const
+#print axioms OWRV.Forever.runV_safe
+#print axioms OWRV.Forever.chain_le_var
+#print axioms OWRV.Forever.agent_chain_var
+#print axioms OWRV.Forever.sum_range_list
+#print axioms OWRV.Forever.agent_forever
+#print axioms OWRV.Forever.windows_exist
+#print axioms OWRV.Forever.bound_floor
+#print axioms OWRV.Forever.fixed_window_sum
+#print axioms OWRV.IntegratedGrow.step_comp
+#print axioms OWRV.IntegratedGrow.step_props
+#print axioms OWRV.IntegratedGrow.quiet_props
+#print axioms OWRV.IntegratedGrow.blk_props
+#print axioms OWRV.IntegratedGrow.iter_blk
+#print axioms OWRV.IntegratedGrow.blk_match
+#print axioms OWRV.IntegratedGrow.iter_blk_match
+#print axioms OWRV.IntegratedGrow.hold_Y
+#print axioms OWRV.IntegratedGrow.Y_K
+#print axioms OWRV.IntegratedGrow.certV
+#print axioms OWRV.IntegratedGrow.within_block
+#print axioms OWRV.IntegratedGrow.grow_forever
+#print axioms OWRV.IntegratedGrow.polH_blind
+#print axioms OWRV.IntegratedGrow.hidden_ok
+#print axioms OWRV.IntegratedGrow.unified
+#print axioms OWRV.IntegratedGrow.bound_le
+#print axioms OWRV.IntegratedGrow.unified_exists
+#print axioms OWRV.IntegratedGrow.full_step
+#print axioms OWRV.IntegratedGrow.len_mono
+#print axioms OWRV.IntegratedGrow.len_full
+#print axioms OWRV.IntegratedGrow.quiet_full
+#print axioms OWRV.IntegratedGrow.blk_full
+#print axioms OWRV.IntegratedGrow.iter_blk_full
+#print axioms OWRV.IntegratedGrow.step_upper
+#print axioms OWRV.IntegratedGrow.blk_upper
+#print axioms OWRV.IntegratedGrow.deficit_fails
+#print axioms OWRV.IntegratedGrow.quiet_e_short
+#print axioms OWRV.IntegratedGrow.sparse_fails
+#print axioms OWRV.IntegratedGrow.inst_ok
+#print axioms OWRV.IntegratedGrow.inst_forever

@@ -191,4 +191,7 @@ import OpenWorldRecursiveViability.Resources.GrowState
 import OpenWorldRecursiveViability.Resources.AnytimeChain
 import OpenWorldRecursiveViability.Resources.Integrated
 import OpenWorldRecursiveViability.Resources.AdaptiveSense
+import OpenWorldRecursiveViability.Resources.Domains
+import OpenWorldRecursiveViability.Resources.Forever
+import OpenWorldRecursiveViability.Resources.IntegratedGrow
 import OpenWorldRecursiveViability.Audit
