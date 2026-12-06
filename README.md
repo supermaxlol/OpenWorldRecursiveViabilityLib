@@ -12,7 +12,7 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**1775 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**2039 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
 
@@ -129,18 +129,12 @@ Further modules extend the framework:
   (`stabilizes`); under the rule "slow memory below gives skin above", a missing organ propagates upward. The
   build rule is a hypothesis, not derived from biology.
 
-Not yet in Lean: adaptive (optional-stopping) identification, uncountable world classes (countably many are
-covered in `CountableWorlds.lean`), or the capacity kernel with upkeep that grows with capacity when buying is
-costly and either the upkeep is strictly convex or there is decay (bracketed in `UpkeepKernel.lean`; exact for
-free buying, for capacity at or above the drift, and for affine upkeep without decay, `UpkeepFormula.lean`). The capacity kernel with income slack is now exact in every case: without
-decay by a closed formula (`SlackFormula.lean`), with decay by an explicit optimal plan and dual certificate
-(`DecayValue.lean`; the greedy plan alone is not optimal, `DecayGreedy.lean`).
-Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
+Adaptive (optional-stopping) Bayesian identification and uncountable `[0,1]` world classes (exact impossibility and `ε`-net identification) are covered in `AdaptiveIdentify.lean`. The capacity kernel with income slack is exact for fixed upkeep: without decay by a closed formula (`SlackFormula.lean`), with decay by an explicit optimal plan and dual certificate (`DecayValue.lean`; the greedy plan alone is not optimal, `DecayGreedy.lean`). With upkeep that grows with capacity, the kernel is exact for free buying or capacity at or above the drift (`UpkeepKernel.lean`), for affine upkeep without decay (`UpkeepFormula.lean`), and for arbitrary convex non-decreasing upkeep without decay via greedy optimality (`UpkeepConvexFormula.lean`, which also gives sharp counterexamples for concave upkeep and for convex upkeep with positive decay; nonlinear convex upkeep with positive decay remains bracketed). Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
 
-## What can be claimed (status 2026-12-05)
+## What can be claimed (status 2026-12-06)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 1775 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 2039 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -210,6 +204,69 @@ Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open
    high, or sensing too often), and sensing too rarely fails after a rise (`sparse_fails`). An instance with
    crowding components, cap 3 and sensing every second step meets every condition for every arrival stream in
    `[0, 1]` (`inst_forever`).
+   `TwoStageSense.lean` extends the sensing-and-switching results to randomized adaptive policies and
+   observation-driven sensing frequency. Any randomized policy that adaptively chooses both whether to sense
+   (up to `k` post-change observations) and whether to switch has total failure across the unchanged and changed
+   worlds at least `ρ^(2k)/2` (`rand_sense_lower`, `two_world_rand_lower`, `two_world_rand_max`), even after an
+   arbitrary quiet period with unlimited sensing. Observation-adaptive two-stage sensing patrols slowly (every
+   `q + 1` steps) and escalates to every-step burst verification on an alert observation, aborting back to patrol
+   immediately on a quiet observation; a two-mode exponential supermartingale gives an anytime reserve-solvency
+   bound `α^((r₀ − B)/u)` independent of the quiet horizon `T` (`solvency_anytime`, `patrol_bound`,
+   `two_stage_world1`, `two_stage_physical`). On one concrete system, every fixed sensing period either goes
+   bankrupt deterministically (`q + 1 < 10`) or caps post-change observations at `2` and forces worst-case
+   failure `≥ 1/64` for every randomized policy (`10 ≤ q + 1`), while the two-stage adaptive policy achieves
+   worst-case failure `≤ 1/256 < 1/64` (`adaptive_beats_all_fixed`).
+   `OpenWorldUnified.lean` closes four remaining structural limits of `IntegratedGrow`: (i) a mixture
+   Shiryaev–Roberts detector handles unknown post-change laws drawn from a finite family (`mix_fa_anytime`
+   `≤ 1/A`, `mix_bad_anytime` with `A / π(θ₀)`, `mix_agent_forever`, `mix_windows_exist`); (ii) newcomer hidden
+   types are inferred over multiple steps by eliminating types inconsistent with observed outputs rather than
+   revealed after one step (`belief_sound`, `belief_ok`, `polB_blind`), and on a 3-type binary-observation family
+   a 2-step belief policy stabilises all three while no 1-step binary rule can (`multistep_beats_onestep`);
+   (iii) arrivals come from an arbitrary state- and time-reacting adversary (`adv : OSt → Option _`); and
+   (iv) components can be retired when regime caps tighten (`retire_necessary`). All four combine in one
+   indefinite-viability theorem (`unified_open_world`) with a non-vacuous boom/bust instance oscillating across
+   the 3-component affordability threshold (`inst_open_world`, `inst_open_world_satisfiable`,
+   `inst_no_retire_fails`).
+   `AdaptiveForever.lean` combines observation-adaptive two-stage sensing with indefinitely many changes and
+   unaligned change times using a logarithmic burst schedule (`anytime_burst_exists`, `anytime_two_stage`,
+   `unaligned_physical`, `adap_forever`, `adap_forever_exists`). `CompositeNoisy.lean` replaces the Bhattacharyya
+   exponent (`s = 1/2`) with any Chernoff exponent `s ∈ (0, 1)` (strictly tighter, `chernoff_strictly_better_than_bc`),
+   replaces known pre-change laws with uncountable dominating envelopes `μ ≤ q` (`env_uncountable_family`,
+   `env_agent_forever`), and adds noisy stochastic hidden-type inference (`noisy_ident_error`,
+   `joint_env_and_noisy_types`). `ChernoffLower.lean` proves the matching Chernoff–Stein lower bound for both
+   batch tests and arbitrary randomized sequential stopping rules (`chernoff_lower_batch`, `chernoff_lower_seq`,
+   `chernoff_exponent_tight`). `GrandUnified.lean` adds multi-attempt patrol confirmation with Stage-2
+   Envelope-Mixture-SR (`multiPost_bound`, `srAttempt_bound`, `grand_unified_open_world`) and endogenous
+   optimal cap and sensing-period design (`optimal_cap_formula`, `optimal_period`, `optimal_design`).
+   Whereas the earlier indefinite-change theorems (`Forever`, `IntegratedGrow`, `OpenWorldUnified`,
+   `AdaptiveForever`, `CompositeNoisy`, `GrandUnified`) bound failure on every finite prefix of `N` changes,
+   `InfiniteSurvival.lean` constructs the genuine Ionescu–Tulcea probability measure `trajLaw` on infinite
+   trajectories `ℕ → Ω` for history-dependent reactive laws (`trajLaw_prefix_integral`,
+   `infinite_survival_of_prefix_bound`) and proves the limiting infinite-horizon survival theorem
+   `exists_policy_forall_env_infinite_survival`: there exists a single adaptive policy `π = (As, Wf)` such that
+   for every reactive environment `E` in the uncountable envelope class (history-dependent `E.μ i ≤ qs i`,
+   unknown post-change regimes `E.θ₀ i`, and state-reacting component arrival adversary `E.adv`),
+   `(trajLaw (epochLaw E) (SurviveForever π)).toReal ≥ 1 - ε` and every surviving trajectory keeps the full
+   open-world agent viable at every step of every epoch forever.
+   Six further modules close mathematical open questions across the library: `UpkeepConvexFormula.lean` proves
+   exact greedy optimality for arbitrary convex non-decreasing upkeep at `η = 0` (`convex_iff`, `convex_cheap_iff`)
+   with sharp counterexamples for concave upkeep (`concave_greedy_fails`) and convex upkeep with decay
+   (`convex_decay_greedy_fails`); `AdaptiveIdentify.lean` covers optional-stopping Bayesian identification and
+   uncountable `[0,1]` world classes (`bayes_opt_stop_error`, `uncountable_exact_impossible`,
+   `uncountable_eps_net_ident`); `BrakeDelayDiverge.lean` proves explicit divergence for every `d ≥ 1` and
+   `k > kEdge d` from `(0,…,0,1)`, every standard basis start, and every nonzero constant start
+   (`imp_unbounded`, `basis_unbounded`, `const_unbounded`, `exists_decaying_nonzero`); `McMillan.lean` proves
+   the Karush–McMillan inequality for uniquely decodable codes; `NoisyCapacityGeneral.lean` extends `NoisyCapacity`
+   to arbitrary priors (`weak_converse_general`) and proves random-coding achievability on `BSC(ε)`
+   (`bsc_achievable`, `cutoff_lt_one`); `StochasticLimits.lean` proves the exact `TwoSpeed` EMA stationary
+   variance `η σ² / (2 − η)` and the `GrowthValue` weak LLN via Chebyshev; `WaldUnbounded.lean` proves general
+   measure-theoretic unbounded Wald's identity (`wald_unbounded_general`) and unbounded-horizon sequential
+   Watcher limits (`delay_bound_unbounded`, `false_alarm_unbounded`, `no_stop_prob_tendsto_zero`);
+   `InternalModelFeedback.lean` proves closed-loop Francis–Wonham necessity (`closed_loop_internal_model`,
+   `closed_loop_output_disturbance`) and constructive deadbeat/robust tracking (`feedback_deadbeat_tracking`,
+   `feedback_robust_tracking`); and `ClassicalKernelBridges.lean` proves the 2×2 and 3×3 Routh–Hurwitz criteria
+   (`routh_hurwitz_2`, `routh_hurwitz_3`) and bridges Kuramoto, Turing, Liouville, FreeEnergy, FastSlow,
+   EntropyProduction and Autocatalytic RAF directly to `OWRV.RecursiveViability.Kern`.
 2. Viability is not predictable in general: for computable deterministic systems "never fails" is undecidable and
    not even semi-decidable; it is decidable over a finite horizon or a finite state space
    (`ViabilityUndecidable.lean`). Every prediction here lives in such a fragment.
@@ -243,11 +300,11 @@ In one sentence: a formally verified, reproducible viability model that proves g
 separates worst-case from practical necessity; its real-world content is narrow (context-dependent need), and its
 fixed-cost assumption is falsified by real data.
 
-## Open questions (2026-12-04)
+## Open questions (2026-12-06)
 
 Not proved, or not tested, anywhere in this repository:
 
-1. **Capacity kernel at positive income slack (C1) with decay (now closed, see end of item).** `SlackKernel.lean` (`η = 0`)
+1. **Capacity kernel at positive income slack (C1) with decay and convex upkeep (mostly closed).** `SlackKernel.lean` (`η = 0`)
    and `SlackDecay.lean` (`0 ≤ η ≤ 1`, drift `d = v − η X ≥ 0`) prove the kernel equals the kernel for a finite
    number of steps, `⌈p (d − ρ)/s⌉ + 1`, so computing it means solving a finite linear programme; with capacity
    at least `d` every state of `K` is viable; and when the reserve nearly covers the missing capacity there is a
@@ -266,112 +323,114 @@ Not proved, or not tested, anywhere in this repository:
    `SlackHover.lean` proves that more income never shrinks
    the kernel, that holding the error at any affordable level is viable, and that slack strictly enlarges it. With upkeep that grows with
    capacity, `UpkeepKernel.lean` gives the exact kernel for free buying or capacity at or above the drift and a
-   bracket of width at most p(d − ρ) otherwise; `UpkeepFormula.lean` closes affine upkeep without decay. Strictly
-   convex upkeep and upkeep with decay remain open (a scratch LP found greedy optimal in 145 random convex cases
-   without decay and not optimal in 13 of 56 with decay; numerical only).
+   bracket of width at most p(d − ρ) otherwise; `UpkeepFormula.lean` closes affine upkeep without decay.
+   **Closed 2026-12-06 for arbitrary convex non-decreasing upkeep at `η = 0`** (`UpkeepConvexFormula.lean`,
+   `convex_iff`, `convex_cheap_iff`): greedy optimality holds for every convex non-decreasing upkeep `c` without
+   decay, and both boundaries are sharp—greedy fails for concave upkeep at `η = 0` (`concave_greedy_fails`) and
+   for convex upkeep `c(r) = r²` with positive decay `η > 0` (`convex_decay_greedy_fails`). Only an exact
+   characterisation of nonlinear convex upkeep with positive decay `η > 0` remains open (bracketed in
+   `UpkeepKernel.lean`).
 2. **"Exactly five."** No theorem says these five demands are the right or complete list. `OpenWorld.lean`
    shows completeness holds only relative to a world class and fails for an open one.
 3. **Real systems.** The exact, deterministic cross-scale map φ is proved (`CrossScale.lean`), but no real
    system has been shown to instantiate these models; the lumpability test has not been run on a real
    logged agent. Most real-system predictions tested so far failed (see "Tests on real systems").
 4. **Open-ended novelty.** Unknown world classes are covered. Component growth is formalised in restricted
-   models (`GrowState`): unbounded appending without costs or interaction (`growSys`); costs and
-   interaction with a cap (`paidSys`); declining and retiring (`optSys`); a hidden newcomer type revealed after
-   one step (`learnSys`). `IntegratedGrow` composes these (components in the state, a cap, interaction, costs,
-   declining, hidden types learned after one step) with periodic sensing, the reserve and infinitely many
-   changes in one theorem (`unified`). What remains open there: the arrival stream is fixed in advance and does
-   not react to the agent (an oblivious, not an adaptive, adversary); retiring components is not in that model;
-   types are revealed after exactly one step, not inferred from data; the sensing period is fixed per change
-   in advance, not chosen from the observations; the cap and the rules are given, not optimised; the bound is
-   for the first `N` changes for every `N`, which the windows can only meet if demand jumps shrink or quiet
-   periods lengthen (with a fixed window and `β > 0` each per-change term is bounded below by a positive
-   constant, `Forever.bound_floor`). General open-ended novelty (unbounded kinds of components, types that
-   never reveal themselves) is not solved.
-5. **Identification.** Adaptive (optional-stopping) identification of the world, and uncountable world classes.
-6. **Delayed Brake.** The exact window is proved for every delay (`BrakeDelayExact.lean`,
-   `BrakeDelayAtEdge.lean`); divergence from a specific start is shown only for `d = 1, 2`.
-7. **Classical results proved only in special cases:**
-   * fast–slow: the scalar linear fast variable (`FastSlowFlow.lean`) and discrete time (`SlowTracking.lean`),
-     not the general Tikhonov–Fenichel theorem;
-   * Liouville: linear flows and maps, not `d/dt log vol = div f` for nonlinear flows;
-   * internal model: controller form, not asymptotic tracking under feedback (Francis–Wonham);
-   * noisy probing: a counting bound, not the channel-capacity bound `1 − H₂(ε)`;
-   * data rate: scalar, linear, noise-free, uniform; not the pointwise or stochastic versions;
-   * Kuramoto: two oscillators and existence of a locked state for `N`; not its stability for `N > 2`
-     or the mean-field threshold `K_c = 2/(π g(0))`;
-   * phyllotaxis: golden-ratio approximation and Hurwitz's theorem; not packing optimality of the golden
-     angle (needs a growth model);
-   * coding: Kraft for prefix codes; not McMillan for uniquely decodable codes;
-   * Wald's identity: proved for the truncated (finite-horizon) stopping time of the sequential test
-     (`WatcherSequential.wald`); not proved for an unbounded stopping time on an infinite sequence;
-   * also not proved: continuous barrier pricing
-     (Itô, Black–Scholes), the Routh–Hurwitz condition (assumed in `TuringInstability.lean`), the stationary
-     variance in `TwoSpeed.lean`, the law-of-large-numbers step in `GrowthValue.lean`.
-8. **Detection and survival.** The joined bounds assume i.i.d. outcomes from a finite alphabet with full
-   support, a fixed (unknown) change time, fixed block lengths per change, and a pre-alarm policy that
-   ignores observations. In `ChangePoint`/`MultiChange` the state at each change is a hypothesis;
-   `AgentChain` removes that for one agent: the state evolves through the quiet period, adaptation starts
-   at the actual alarm state, and each epoch ends where the next begins, provided a certificate (sets
-   `Y i` mapped into `Y (i+1)` for every delay `≤ W`) is given. The one instance built (`upkeepSys`, no
-   decay, fixed capacity, error feedback) meets the certificate without needing detection.
-   `DetectNecessary` adds an instance where buying capacity is necessary (demand rises past capacity, capacity must
-   be bought from reserve, with a one-step lag before it can be used). There the error deadline is exact
-   from a settled pre-change state, but the reserve conditions are only sufficient. Demand is
-   deterministic within a regime and only rises; the certificate needs income to cover upkeep at every
-   capacity in the chain, so with `κ > 0` capacity must stay bounded, and the deadline condition allows
-   demand to stop rising (`γ = 0`, even with no spare capacity); `inst_cert` checks that all conditions
-   hold together in one instance. `ValueOfInfo` shows detection is needed: every deterministic causal
-   policy that survives both worlds must act differently in them after the switch; randomized policies
-   are not covered, and the worlds share one income rule but income still depends on demand (with the
-   same income in both worlds, buying in advance would be affordable and no information would be
-   needed in this model). False alarms count as failure. `AnytimeDetect` and `AnytimeChain` give
-   anytime bounds for an unbounded quiet period and history-dependent observations (Markov, higher
-   order, or reacting to the agent's past actions when those are functions of past observations), for
-   one change or several; they need a finite alphabet, full support, a uniform bound `β < 1` on the
-   per-step Bhattacharyya coefficient, and the detector must know the laws as functions of the history.
-   The window must grow like `log T`. In `agent_chain` every epoch has the same quiet length `T₀`
-   (the agent certificate is for one `T₀`), though the thresholds do not depend on it. `GrowState`
-   gives a sufficient condition for interacting components (`compose`) and one instance where
-   interaction destroys viability; no exact kernel for general interaction is given. Components can be added
-   during the run (`growSys`, `paidSys`); one rule works without knowing `N` or `m` (`paid_uniform`); the
-   agent may decline newcomers and retire components (`optSys`); a newcomer's hidden type can be learned
-   after one step (`learnSys`). Learning is per component, is not combined with `growSys`, and the type is
-   revealed in full after exactly one step. `Integrated` puts dependent observations, an anytime detector,
-   capacity upkeep, sensing cost and a growing component count in one agent with one failure bound, and
-   shows that fixed preparation and never switching both fail in the same instance. There, capacity changes
-   only at alarms and the component schedule is known. `AdaptiveSense` makes sensing a choice of
-   period (fixed, not history-adapted; changes aligned with sensing times) and gives a lower bound for
-   every history-dependent switching rule, `ρ^(2n)/2`, against the detector's `1/A + C β^(W+1)`: both
-   exponential in the window, with different exponents, so the detector is not shown optimal; the
-   lower bound covers one change between two worlds. `IntegratedGrow` removes the known schedule and the
-   finite list of changes (components in the state, any fixed arrival stream, infinitely many changes) but
-   keeps the other limits: the stream does not react to the agent, the sensing period is fixed per change,
-   types are revealed after one step, and retiring is not included.
-   The tail exponent is the Bhattacharyya one (Chernoff at 1/2), not the optimal Chernoff exponent; no
-   lower bound shows the detect-and-survive bound is tight.
+   models (`GrowState`), composed with periodic sensing, reserve and indefinitely many changes in `IntegratedGrow`,
+   and extended in `OpenWorldUnified`, `AdaptiveForever`, `CompositeNoisy`, `GrandUnified`, and `InfiniteSurvival`:
+   the arrival adversary reacts arbitrarily to the agent's current state and clock; components can be retired when
+   regime caps shrink (`retire_necessary`); hidden newcomer types are inferred over multiple steps with either
+   deterministic belief elimination (`OpenWorldUnified`) or noisy stochastic observations (`CompositeNoisy`);
+   pre-change laws may be any history-dependent law inside an uncountable dominating envelope `μ ≤ q` and
+   post-change laws are drawn from a finite family using general Chernoff exponents `s ∈ (0, 1)`; observation-adaptive
+   two-stage sensing with multi-attempt patrol confirmation and anytime logarithmic burst schedules works across
+   indefinitely many unaligned changes (`AdaptiveForever`, `GrandUnified`); component caps and sensing periods are
+   endogenously optimised (`optimal_cap_formula`, `optimal_period`, `optimal_design`); and `InfiniteSurvival`
+   lifts finite-prefix risk bounds to a genuine Ionescu–Tulcea probability measure on `ℕ → Ω`
+   (`exists_policy_forall_env_infinite_survival`: `∃ π, ∀ E ∈ ℰ, P_{π,E}(SurviveForever) ≥ 1 − ε`).
+   What remains open: indefinitely many changes with growing windows still require demand jumps to shrink or quiet
+   periods to lengthen (with a fixed window and `β > 0` each per-change term is bounded below by a positive
+   constant, `Forever.bound_floor`); post-change candidate families remain finite (with positive prior floor); and
+   general open-ended novelty (unbounded new component kinds, unidentifiable/non-separable types, or real-world
+   instantiation) is not solved.
+5. **Identification (closed 2026-12-06 on the stated model targets).** `AdaptiveIdentify.lean` proves
+   optional-stopping Bayesian identification (`bayes_opt_stop_error`, `opt_stop_timeout_bound`), impossibility of
+   exact finite-time identification on uncountable `[0, 1]` (`uncountable_exact_impossible`), and finite-sample
+   `ε`-net identification (`eps_net_cover`, `uncountable_eps_net_ident`). General nonparametric / infinite-dimensional
+   world classes remain open.
+6. **Delayed Brake (closed 2026-12-06).** The exact window is proved for every delay (`BrakeDelayExact.lean`,
+   `BrakeDelayAtEdge.lean`); `BrakeDelayDiverge.lean` now proves explicit divergence for every `d ≥ 1` and
+   `k > kEdge d` from the impulse start `(0,…,0,1)` (`imp_unbounded`), every standard basis start `e_j`
+   (`basis_unbounded`), and every nonzero constant start `(c,…,c)` (`const_unbounded`), while
+   `exists_decaying_nonzero` explains why `d ≥ 2` admits decaying nonzero trajectories unlike `d = 1`.
+7. **Classical results proved only in special cases (several closed 2026-12-06):**
+   * fast–slow: scalar linear fast variable (`FastSlowFlow.lean`) and discrete time (`SlowTracking.lean`),
+     bridged to `Kern` in `ClassicalKernelBridges.fast_slow_kern_eq`; general Tikhonov–Fenichel remains open;
+   * Liouville: linear flows and maps (`Liouville.lean`, bridged to `Kern` in `ClassicalKernelBridges.liouville_kern_volume`/`null`);
+     `d/dt log vol = div f` for general nonlinear flows remains open;
+   * internal model: **closed in feedback form 2026-12-06** (`InternalModelFeedback.lean`: closed-loop Francis–Wonham
+     necessity `closed_loop_internal_model`, `closed_loop_output_disturbance`, constructive deadbeat tracking
+     `feedback_deadbeat_tracking`, and structural stability `feedback_robust_tracking`); multivariable MIMO
+     extensions remain open;
+   * noisy probing: **extended 2026-12-06** (`NoisyCapacityGeneral.lean`: general non-uniform prior weak converse
+     `weak_converse_general` and BSC random-coding achievability `bsc_achievable` with Gallager cutoff factor
+     `cutoff_lt_one`; exact strong converse / capacity-achieving typicality remains open);
+   * data rate: scalar, linear, noise-free, uniform; pointwise and stochastic versions remain open;
+   * Kuramoto: two oscillators (bridged to `Kern` in `ClassicalKernelBridges.kuramoto_kern_iff`) and existence of a
+     locked state for `N`; stability for `N > 2` and the mean-field threshold `K_c = 2/(π g(0))` remain open;
+   * phyllotaxis: golden-ratio approximation and Hurwitz's theorem; packing optimality of the golden angle remains open;
+   * coding: **closed 2026-12-06** (`McMillan.lean` proves Karush–McMillan `mcmillan_inequality`, `mcmillan_binary`,
+     and `ud_expected_length_ge` for arbitrary uniquely decodable codes);
+   * Wald's identity: **closed 2026-12-06** (`WaldUnbounded.lean` proves general measure-theoretic unbounded Wald's
+     identity `wald_unbounded_general` and unbounded-horizon sequential Watcher limits `steps_tendsto_inf`,
+     `gain_tendsto_inf`, `delay_bound_unbounded`, `false_alarm_unbounded`, `no_stop_prob_tendsto_zero`);
+   * Routh–Hurwitz, `TwoSpeed` stationary variance, and `GrowthValue` LLN: **closed 2026-12-06**
+     (`ClassicalKernelBridges.routh_hurwitz_2`/`routh_hurwitz_3`, `StochasticLimits.emaVar_formula`/`emaVar_tendsto`,
+     `StochasticLimits.growth_lln_chebyshev`/`growth_lln_tendsto`); continuous barrier pricing (Itô, Black–Scholes)
+     remains open.
+8. **Detection and survival.** `DetectSurvive`, `ExpTail`, `ChangePoint`, `MultiChange`, `AgentChain`,
+   `DetectNecessary`, `ValueOfInfo`, `AnytimeDetect`, `AnytimeChain`, `GrowState`, `Integrated`, `AdaptiveSense`,
+   `Domains`, `Forever`, `IntegratedGrow`, `TwoStageSense`, and `OpenWorldUnified` built up finite-prefix risk
+   bounds for joint detection and viability. Four new modules close the remaining theoretical gaps noted earlier:
+   * `AdaptiveForever.lean` removes the linear-in-`T` false-alarm term and one-change restriction of two-stage
+     sensing (logarithmic burst schedule, unaligned change times, indefinite multi-change bound `adap_forever`);
+   * `CompositeNoisy.lean` replaces known pre-change laws with uncountable dominating envelopes `μ ≤ q`, replaces
+     the fixed Bhattacharyya exponent `s = 1/2` with general Chernoff exponents `s ∈ (0, 1)`
+     (`chernoff_strictly_better_than_bc`), and adds noisy stochastic hidden-type inference (`noisy_ident_error`,
+     `joint_env_and_noisy_types`);
+   * `ChernoffLower.lean` proves the matching Chernoff–Stein converse for both batch tests and arbitrary randomized
+     sequential stopping rules (`chernoff_lower_batch`, `chernoff_lower_seq`, `chernoff_exponent_tight`), showing
+     the optimal Chernoff exponent is tight;
+   * `GrandUnified.lean` adds multi-attempt patrol confirmation + Stage-2 Envelope-Mixture-SR
+     (`grand_unified_open_world`) and endogenous optimal cap and sensing-period selection (`optimal_design`);
+   * `InfiniteSurvival.lean` removes the finite-prefix-only probability limit by constructing the Ionescu–Tulcea
+     infinite-trajectory probability measure `trajLaw` on `ℕ → Ω` and proving
+     `exists_policy_forall_env_infinite_survival` (`∃ π, ∀ E ∈ ℰ, P_{π,E}(SurviveForever) ≥ 1 − ε`).
+   Still open in detection and survival: exact viability kernels for general nonlinear multi-component interaction,
+   continuous-state / infinite-alphabet observation laws without finite-alphabet reductions, and empirical
+   validation on real systems.
 
-## Classification of results (draft, 2026-12-04)
+## Classification of results (2026-12-06)
 
-The statement count (1775) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (2039) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
 
 | Kind | What it establishes | Modules |
 |---|---|---|
-| **1. Known mathematics, formalised** | Published results, proved in Lean | `Statistics/*` (Hoeffding, Bennett, Chernoff–KL, Poisson bounds, Ville); `Classical/` Consensus, Homeostasis, Variety, ErrorThreshold, PriceFisher, TuringInstability, BarrierPricing (discrete), KuramotoTwo, KuramotoN, KuramotoLock, GoldenApprox, GoldenSharp, Hurwitz, Phyllotaxis, PowerLaw, EntropyProduction, Autocatalytic; `Dynamics/` LinearStability, VolumeContraction, JacobianContraction, Liouville, Bifurcation1D, HopfLinear, GrowthRate, SlowFast, SlowTracking, FastSlowFlow, InternalModel, ShiftAnnihilator, ControllerModel; `Information/` FiniteEntropy, MaxEntropy, CompressionCode, NoisyCapacity, FreeEnergy, GoodRegulator, ControlEntropy, DataRate; `Resources/` MurrayLaw, MurrayGeneral, DivisionArea; `World/IdentifyShannon`; the delayed-brake stability window (`BrakeDelay*`, `GoldenEdge`: the edge `2 sin(π/(2(2d+1)))` of `x(n+1) = x(n) − k x(n−d)` is known from the difference-delay literature) |
-| **2. Known tools, new statements** | Standard techniques applied to the project's own questions | `Core/ViabilityUndecidable` (halting reduction); `Classical/` SystemsMath, EscapeKernel, SurvivalSelection (classical results restated as viability-kernel facts); `Information/` SensingRate, KnownStart, Scrambling, NoisyProbe, NoisyProbeBound, GrowthValue, Witness; `CrossScale/` DiffContrast, BlockConcentration, MarkovOrder, MarkovOrderK, FadingMemory; `Statistics/VilleTwoArm`; `Architectures/FiveOrgan/` WatcherKL, WatcherTest, WatcherSequential (sequential-test bounds applied to the Watcher) |
-| **3. OWRV results** | Statements specific to open-world recursive viability | `Core/*` (except ViabilityUndecidable); `World/*` (except IdentifyShannon): probabilistic sandwich, hazard mixtures, value and cost of identification, countable worlds; `Resources/*` (except Murray, DivisionArea): capacity cost, edge kernels, ClimbKernel (exact zero-slack kernel), OverAdaptation, SlackHover, SlackKernel, SlackDecay, SlackFormula, DriftSigns, DecayGreedy, DecayValue, UpkeepConvex, shared reserves; `CrossScale/` CrossScale, CrossScaleApprox, CrossScaleContract, CrossScaleHazard, CrossScaleLongRun, CrossScaleMarkov, CrossScaleTest, CrossScaleContrast; `Dynamics/` CoupledEndogenous, ModelRevision, MultiAgentEvolution, EvolutionaryTrap, AdaptiveCompression; `Information/` Compression, CompressionInfo, UsefulCompression; `Architectures/FiveOrgan/*` not listed above (the five-capacity agent as one architecture, including OpenWorld, OrganCount, JointViability, MaxSpend, Stacking, Nesting) |
+| **1. Known mathematics, formalised** | Published results, proved in Lean | `Statistics/*` (Hoeffding, Bennett, Chernoff–KL, Poisson bounds, Ville); `Classical/` Consensus, Homeostasis, Variety, ErrorThreshold, PriceFisher, TuringInstability, BarrierPricing (discrete), KuramotoTwo, KuramotoN, KuramotoLock, GoldenApprox, GoldenSharp, Hurwitz, Phyllotaxis, PowerLaw, EntropyProduction, Autocatalytic; `Dynamics/` LinearStability, VolumeContraction, JacobianContraction, Liouville, Bifurcation1D, HopfLinear, GrowthRate, SlowFast, SlowTracking, FastSlowFlow, InternalModel, ShiftAnnihilator, ControllerModel, InternalModelFeedback; `Information/` FiniteEntropy, MaxEntropy, CompressionCode, NoisyCapacity, NoisyCapacityGeneral, StochasticLimits, FreeEnergy, GoodRegulator, ControlEntropy, DataRate; `Resources/` MurrayLaw, MurrayGeneral, DivisionArea; `World/` IdentifyShannon, McMillan; `Architectures/FiveOrgan/` BrakeDelay* (including BrakeDelayDiverge), GoldenEdge, WaldUnbounded (general Wald identity) |
+| **2. Known tools, new statements** | Standard techniques applied to the project's own questions | `Core/ViabilityUndecidable` (halting reduction); `Classical/` SystemsMath, EscapeKernel, SurvivalSelection, ClassicalKernelBridges (Routh–Hurwitz + classical results bridged to viability kernels); `Information/` SensingRate, KnownStart, Scrambling, NoisyProbe, NoisyProbeBound, GrowthValue, Witness; `CrossScale/` DiffContrast, BlockConcentration, MarkovOrder, MarkovOrderK, FadingMemory; `Statistics/VilleTwoArm`; `Architectures/FiveOrgan/` WatcherKL, WatcherTest, WatcherSequential, WaldUnbounded (unbounded Watcher limits) |
+| **3. OWRV results** | Statements specific to open-world recursive viability | `Core/*` (except ViabilityUndecidable); `World/*` (except IdentifyShannon, McMillan): probabilistic sandwich, hazard mixtures, value and cost of identification, countable worlds; `Resources/*` (except Murray, DivisionArea): capacity cost, edge kernels, ClimbKernel, OverAdaptation, SlackHover, SlackKernel, SlackDecay, SlackFormula, DriftSigns, DecayGreedy, DecayValue, UpkeepConvex, UpkeepKernel, UpkeepFormula, UpkeepConvexFormula, shared reserves, DetectSurvive, ExpTail, ChangePoint, MultiChange, AgentChain, DetectNecessary, AnytimeDetect, ValueOfInfo, GrowState, AnytimeChain, Integrated, AdaptiveSense, Domains, Forever, IntegratedGrow, TwoStageSense, OpenWorldUnified, AdaptiveForever, CompositeNoisy, ChernoffLower, AdaptiveIdentify, GrandUnified, InfiniteSurvival; `CrossScale/` CrossScale, CrossScaleApprox, CrossScaleContract, CrossScaleHazard, CrossScaleLongRun, CrossScaleMarkov, CrossScaleTest, CrossScaleContrast; `Dynamics/` CoupledEndogenous, ModelRevision, MultiAgentEvolution, EvolutionaryTrap, AdaptiveCompression; `Information/` Compression, CompressionInfo, UsefulCompression; `Architectures/FiveOrgan/*` not listed above (the five-capacity agent as one architecture, including OpenWorld, OrganCount, JointViability, MaxSpend, Stacking, Nesting) |
 | **4. Empirical findings** | Pre-registered tests, not Lean | `analysis/` (see "Tests on real systems": most non-trivial real-system predictions failed) |
 
 **How the known mathematics connects to OWRV.** Only some kind-1 modules are used by an OWRV module. By
 import: the Statistics modules feed the CrossScale tests; `MaxEntropy` feeds `IdentifyAverage`;
-`SystemsMath` restates Consensus, Homeostasis, Variety, ErrorThreshold and PriceFisher as kernel facts. The
-2026-12-03 additions (Kuramoto, golden ratio and Hurwitz, phyllotaxis, power laws, entropy production,
-autocatalytic sets, division area, free energy, linear stability, volume contraction, Liouville,
-bifurcations, fast–slow tracking, the internal model principle) are **not yet used** by any OWRV module.
-They are candidate tools; until a module links one to a viability kernel, it counts as formalised
-background, not as part of the framework.
+`SystemsMath` restates Consensus, Homeostasis, Variety, ErrorThreshold and PriceFisher as kernel facts; and
+`ClassicalKernelBridges.lean` directly links `KuramotoTwo`, `TuringInstability`, `Liouville`, `FreeEnergy`,
+`FastSlowFlow`, `EntropyProduction` and `Autocatalytic` to `OWRV.RecursiveViability.Kern`. Other kind-1
+additions (`GoldenApprox`, `GoldenSharp`, `Hurwitz`, `Phyllotaxis`, `PowerLaw`, `DivisionArea`, `Bifurcation1D`,
+`HopfLinear`, `BarrierPricing`) remain formalised background not yet linked to a viability kernel.
 
 ## Layout
 
@@ -499,6 +558,8 @@ AdaptiveSense.lean      choosing when to sense: a sensing period is one Integrat
 Forever.lean            infinitely many changes: windows and quiet lengths may differ per change (runV, CertV, agent_chain_var); total failure ≤ ε for every horizon when the per-change terms sum to ≤ ε (agent_forever); growing windows achieving this exist for every ε > 0, β < 1 (windows_exist); a fixed window makes the sum grow linearly (bound_floor, fixed_window_sum)
 IntegratedGrow.lean     the integrated theorem (unified): components in the state (arrivals on any fixed stream, interaction, per-component cost, cap with declining, hidden types learned after one step), sensing every q+1 steps at cost σ, reserve, capacity switched at the detector's alarm, infinitely many changes with total failure ≤ ε; each budget condition needed (deficit_fails, sparse_fails); instance meeting every condition for every arrival stream (inst_forever)
 Domains.lean            linear income: closed-form survival conditions (lin_survival); one inequality decides between adapt-or-fail (lin_fixed_fails, lin_adapt_needed) and nothing-to-detect (lin_no_adapt_needed); readings for a cell, a firm and a public agency (interpretations, no data)
+TwoStageSense.lean      observation-adaptive sensing: randomized adaptive sensing-and-switching lower bound ρ^(2k)/2 across two worlds (rand_sense_lower, two_world_rand_lower, two_world_rand_max); two-stage patrol + burst sensing with anytime exponential supermartingale reserve solvency (solvency_anytime, patrol_bound, two_stage_world1, two_stage_physical); strict separation proving adaptive sensing beats every fixed sensing period (adaptive_beats_all_fixed: ≤ 1/256 vs ≥ 1/64 or bankruptcy)
+OpenWorldUnified.lean   unknown post-change laws via mixture Shiryaev–Roberts detection (mix_fa_anytime, mix_bad_anytime, mix_agent_forever, mix_windows_exist); multi-step observation-inferred hidden newcomer types via belief sets (belief_ok, polB_blind, multistep_beats_onestep); adaptive state-reacting arrival adversary and regime-dependent component retirement (retire_necessary) joined in one indefinite-viability theorem (unified_open_world) with non-vacuous boom/bust instance (inst_open_world, inst_open_world_satisfiable, inst_no_retire_fails)
 AnytimeChain.lean       several changes, anytime detector restarting at each alarm, dependent observations across epochs: failure ≤ ∑ per-epoch bounds (post_le, pre_le, idle_le, chain_le); agent with certificate through all epochs (agent_chain)
 NoveltyTransition.lean  demand jumps and is detected after w steps: earlier detection never hurts (survives_mono); a finite deadline exists (deadline); holding at the band edge tolerates no delay (edge_no_delay); without decay the tolerable delay is margin over new demand (deadline_zero); exact transition when buying is free (transition_iff_free)
 SharedReserve.lean      two agents, one reserve: viable iff κ(d₁ + d₂) ≤ g (shared_necessary, shared_sufficient); each agent's own condition is not enough (each_not_enough)
@@ -595,6 +656,22 @@ Hurwitz.lean            Hurwitz: every irrational ξ has p/q arbitrarily close w
 Liouville.lean          det(exp A) = exp(trace A); linear flows scale volume by exp(t·trace A); negative trace ⇒ invariant sets have volume 0
 FastSlowFlow.lean       continuous time: ε x′ = y − x with |y′| ≤ L ⇒ |x − y| ≤ e^{−t/ε}|x₀ − y₀| + εL
 SlackHover.lean         income above upkeep: more income never shrinks the kernel; the error can be held below the edge; strict enlargement example
+TwoStageSense.lean      randomized adaptive sensing lower bound; two-stage patrol/burst sensing with anytime supermartingale solvency; strict separation over all fixed sensing periods
+OpenWorldUnified.lean   mixture SR detector for unknown post-change laws; multi-step belief-set hidden-type learning; state-reacting arrival adversary; component retirement; unified boom/bust instance
+AdaptiveForever.lean    anytime two-stage sensing with logarithmic burst schedule, unaligned change times, drift-tracking reserve solvency, and indefinite multi-change bound
+CompositeNoisy.lean     general Chernoff exponent s ∈ (0,1) strictly beating Bhattacharyya; unknown uncountable pre-change laws via dominating envelopes μ ≤ q; noisy stochastic hidden-type inference
+ChernoffLower.lean      tight Chernoff–Stein converse for batch tests and arbitrary randomized sequential stopping rules
+AdaptiveIdentify.lean   optional-stopping Bayesian identification; exact finite-time impossibility on uncountable [0,1]; finite-sample ε-net identification
+UpkeepConvexFormula.lean exact greedy viability kernel for arbitrary convex non-decreasing upkeep at η = 0; sharp counterexamples for concave upkeep and convex upkeep with decay
+GrandUnified.lean       multi-attempt patrol confirmation + Stage-2 Envelope-Mixture-SR; grand unified open-world theorem; endogenous optimal cap and sensing-period design
+InfiniteSurvival.lean   Ionescu–Tulcea probability measure trajLaw on infinite trajectories ℕ → Ω; finite-prefix bridge; limiting infinite-horizon reactive-environment survival theorem ∃ π, ∀ E ∈ ℰ, P(SurviveForever) ≥ 1 − ε
+BrakeDelayDiverge.lean  explicit divergence for every d ≥ 1 and k > kEdge d from impulse, basis and nonzero constant starts; decaying nonzero starts for d ≥ 2
+McMillan.lean           Karush–McMillan inequality for arbitrary uniquely decodable codes over finite alphabets
+NoisyCapacityGeneral.lean general non-uniform prior Fano–Shannon converse and BSC(ε) random-coding achievability with Gallager cutoff factor
+StochasticLimits.lean   exact TwoSpeed EMA stationary variance η σ²/(2−η) and GrowthValue weak law of large numbers via Chebyshev
+WaldUnbounded.lean      general measure-theoretic unbounded Wald's identity and unbounded-horizon sequential Watcher limits
+InternalModelFeedback.lean closed-loop Francis–Wonham internal model necessity via plant minimal-polynomial elimination; constructive deadbeat and structurally stable tracking
+ClassicalKernelBridges.lean 2×2 and 3×3 Routh–Hurwitz criteria; direct viability-kernel bridges for Kuramoto, Turing, Liouville, FreeEnergy, FastSlow, EntropyProduction and Autocatalytic RAF
 Audit.lean        #print axioms for every theorem
 ```
 
@@ -875,6 +952,16 @@ and bounds total failure over infinitely many changes by `ε` (`agent_forever`, 
 together with periodic sensing and the reserve, under that bound (`unified`, `inst_forever`); the conditions are
 each needed (`deficit_fails`, `sparse_fails`, `fixed_window_sum`) (1775 statements, 0 `sorryAx`; the earlier 1736
 lines unchanged).
+Then two modules addressing adaptive sensing and open-world uncertainty: `TwoStageSense` proves the randomized
+adaptive sensing-and-switching lower bound (`rand_sense_lower`, `two_world_rand_max`), formalises observation-adaptive
+two-stage sensing with an anytime supermartingale solvency bound (`solvency_anytime`, `two_stage_world1`), and proves
+a strict separation beating every fixed sensing period (`adaptive_beats_all_fixed`); `OpenWorldUnified` adds a
+mixture Shiryaev–Roberts detector for unknown post-change laws (`mix_fa_anytime`, `mix_bad_anytime`,
+`mix_agent_forever`), multi-step observation-inferred hidden newcomer types (`belief_ok`, `multistep_beats_onestep`),
+an adaptive state-reacting arrival adversary, and component retirement (`retire_necessary`) in one unified
+indefinite-viability theorem (`unified_open_world`, `inst_open_world`, `inst_open_world_satisfiable`) (1832
+statements, 0 `sorryAx`; the earlier 1775 lines unchanged).
+On 2026-12-06, 14 further modules (207 statements) closed the remaining theoretical items across Open Questions 1, 4, 5, 6, 7 and 8 and lifted finite-prefix risk bounds to a genuine infinite-horizon probability space: `AdaptiveForever` (anytime two-stage sensing with unaligned changes across indefinitely many changes), `CompositeNoisy` (general Chernoff exponents `s ∈ (0, 1)`, uncountable pre-change dominating envelopes `μ ≤ q`, and noisy stochastic hidden-type inference), `ChernoffLower` (tight Chernoff–Stein converse for batch and arbitrary randomized sequential stopping rules), `AdaptiveIdentify` (optional-stopping Bayesian identification and uncountable `[0, 1]` impossibility / `ε`-net identification), `UpkeepConvexFormula` (exact greedy viability kernel for arbitrary convex non-decreasing upkeep at `η = 0`, plus counterexamples for concave upkeep and convex upkeep with decay), `GrandUnified` (multi-attempt patrol confirmation + Stage-2 Envelope-Mixture-SR and endogenous optimal cap/period design), `InfiniteSurvival` (Ionescu–Tulcea probability measure `trajLaw` on `ℕ → Ω` and the limiting theorem `exists_policy_forall_env_infinite_survival`), `BrakeDelayDiverge` (explicit divergence from impulse, basis and constant starts for all `d ≥ 1, k > kEdge d`), `McMillan` (Karush–McMillan inequality for uniquely decodable codes), `NoisyCapacityGeneral` (non-uniform prior Fano converse and BSC random-coding achievability), `StochasticLimits` (exact `TwoSpeed` EMA stationary variance and `GrowthValue` weak LLN), `WaldUnbounded` (measure-theoretic unbounded Wald's identity and unbounded sequential Watcher limits), `InternalModelFeedback` (closed-loop Francis–Wonham necessity and constructive robust tracking), and `ClassicalKernelBridges` (2×2 and 3×3 Routh–Hurwitz criteria plus direct `Kern` bridges for seven classical systems) (2039 statements, 0 `sorryAx`; the earlier 1832 lines unchanged).
 
 Experiments:
 
