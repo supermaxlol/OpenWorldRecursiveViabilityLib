@@ -1,18 +1,50 @@
-# Local release audit — disposition of every dirty/untracked entry (2026-12-16)
+# OWRV release audit — updated 2026-12-16
+
+## Verified release state
+
+- Baseline: tag `baseline-2039` at `adacdd4`, with 2,039 audit
+  entries and green CI run `47635390411`.
+- Expansion code: commit `60820eb` (403 files) tagged
+  `expansion-3473`. The local Lean build completed 9,312 jobs;
+  its audit emitted 3,473 rows, no `sorryAx`, and only the
+  standard Lean axioms. The paper compiled to 14 pages and its
+  cross-references were checked.
+- CI on `60820eb` initially failed at the axiom-audit comparison:
+  the checked-in `AXIOM_AUDIT.txt` still contained 2,039 rows,
+  while `Audit.lean` emitted 3,473. Both CI build/analysis work
+  completed; the failed check identified the stale snapshot.
+- Corrective commit `9bfbd06` refreshed only
+  `AXIOM_AUDIT.txt`. [CI run `49812168443`](https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib/actions/runs/49812168443)
+  passed both the Lean and analysis workflows. Use `9bfbd06` as
+  the CI-verified head.
+- Tag `expansion-3473` remains on `60820eb`; it is not itself
+  the CI-green reference. The 3,473 rows are audit entries, not
+  a count of novel results. The 380 `Upstream/` ports landed in
+  the same commit as the core expansion, rather than the
+  originally planned separate commit; source notices and
+  attribution are present. No reviewer invitation has been sent.
+
+## Pre-freeze snapshot (historical)
+
+The following working-tree inventory and pending-build notes were
+written before commit `60820eb`; current verification is recorded
+above. The detailed dispositions are retained as an audit trail.
 
 Baseline (remote, frozen): `adacdd4`, tag `baseline-2039`,
 2,039 audited statements, CI green (run 47635390411).
-Recoverable snapshot of the dirty tree (402 files, excl.
-yeast data): `Full Formula Research/sources/owrv-local-expansion-snapshot-2026-12-16.tar.gz`.
+Recoverable snapshot of the original candidate tree (402 files,
+excluding yeast data):
+`sources/owrv-local-expansion-snapshot-2026-12-16.tar.gz`.
 Local expansion: 17 status entries (3 modified, 14 untracked
 incl. `CENTRAL_THEOREMS.md` added 2026-12-16). No submodules.
 Dependencies: `.lake/packages` is a symlink to the backup
 volume (`repro_cybernetics`) — build requires that volume
 mounted; CI clones fresh and is the reproducibility path.
 Secret scan over all entries below: **clean** (no keys/tokens).
-Build: `lake build` relaunched 2026-12-16 after remount;
-still running at audit time (near-zero CPU — IO-bound on the
-external volume). Lean dispositions are conditional on it.
+Build: at snapshot time, `lake build` had been relaunched
+2026-12-16 after remount and was still running (near-zero CPU —
+IO-bound on the external volume). Lean dispositions were
+conditional then; the final result is recorded above.
 
 | # | Entry | What it is | Disposition |
 |---|---|---|---|

@@ -12,9 +12,11 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**3473 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
-(see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
-`OpenWorldRecursiveViability/Audit.lean`).
+**3,473 axiom-audit entries, 0 `sorryAx`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+(see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every
+declaration listed in `OpenWorldRecursiveViability/Audit.lean`;
+the count includes supporting and imported results, not just
+novel theorems).
 
 **Start here (new readers and reviewers):**
 * [`CORE_MAP.md`](CORE_MAP.md) — distills the 690+ file tree down to the **8 core Lean modules**, explains the exact quantifiers and assumptions, and gives a 15-minute verification walkthrough.
