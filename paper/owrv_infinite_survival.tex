@@ -6,6 +6,8 @@
 \usepackage{booktabs}
 \usepackage{hyperref}
 \usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
 
 \hypersetup{
   colorlinks=true,
@@ -96,6 +98,42 @@ Section~\ref{sec:model} defines the observation process, the Ionescu--Tulcea tra
 \section{Formal Model}\label{sec:model}
 
 We combine two layers: an observation-and-detection layer running on infinite streams $\N \to \Omega$, and a physical open-world agent whose regime switches are triggered by the detector's alarms.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\scriptsize,
+  box/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt,
+    align=center, text width=4.1cm, minimum height=1.2cm, inner sep=5pt},
+  result/.style={draw=green!45!black, fill=green!5, rounded corners=2pt,
+    align=center, text width=4.1cm, minimum height=1.2cm, inner sep=5pt},
+  arrow/.style={->, thick, draw=black!70}
+]
+\node[box] (env) at (0,2.15) {Reactive environment $E=(\mu,\mathrm{advPost},\mathrm{adv})$\\[2pt]
+  $\mu_i\le q_i$ before change; at change, choose $\theta$ from realized history; $\mathrm{adv}(s_t)$ selects newcomers};
+\node[box] (obs) at (5.1,2.15) {Observation stream $\omega\in\Omega^{\N}$\\[2pt]
+  history-dependent laws before and after each change};
+\node[box] (det) at (10.2,2.15) {Envelope-mixture detector\\[2pt]
+  one schedule $\pi=(A_i,W_i)$ fixed before $E$};
+\node[box] (agent) at (0,0) {Physical agent state $s_t=(e_t,r_t,xs_t,t)$\\[2pt]
+  hidden-type beliefs, policy, retirement, and newcomer arrivals};
+\node[box] (cert) at (5.1,0) {Detection-delay and physical certificate premises\\[2pt]
+  demand-jump, reserve, component, and safe-set bounds};
+\node[result] (claim) at (10.2,0) {Uniform guarantee\\[2pt]
+  $\forall E:\;\mathbb P_{\pi,E}(\mathrm{SurviveForever})\ge 1-\varepsilon$\\
+  survival implies pathwise safety in $K_o$};
+
+\draw[arrow] (env) -- node[above,align=center] {$\mu_i$, $\nu_i$} (obs);
+\draw[arrow] (obs) -- node[above] {history} (det);
+\draw[arrow] (det.south) -- ++(0,-0.4) -| (cert.north east);
+\draw[arrow] (env.south) -- (agent.north);
+\draw[arrow] (agent) -- (cert);
+\draw[arrow] (cert) -- (claim);
+\end{tikzpicture}
+\caption{The two coupled layers in the survival theorem. The observation guarantee is uniform over the stated reactive environment class; physical safety follows conditionally from the separate certificate premises.}
+\label{fig:model-overview}
+\end{figure}
 
 \subsection{History-Dependent Trajectory Laws via Ionescu--Tulcea}
 
@@ -290,6 +328,35 @@ Set $A_i = 2^{i+2} / \varepsilon$. Because $\beta < 1$, for each $i$ we can choo
 \]
 Note that $(A_i, W_i)$ depends only on $(\varepsilon, p_{\min}, s, \beta, T_i)$. For any dominated $E$, Theorem~\ref{thm:per-epoch} bounds each epoch's failure probability by $\varepsilon \cdot 2^{-(i+1)}$. Summing over $i < N$ bounds $\Prob_{P_E}(\bigcup_{i < N} \mathrm{epochDetFail}_i) \le \varepsilon$ for every $N$. Lemma~\ref{lem:cont} gives part~(1). For part~(2), every $\omega \in \mathrm{SurviveForever}(\pi)$ satisfies $d_i(\omega) \le W_i + 1$ for all $i$, so the deterministic variable-window certificate \id{certO} and \id{runV\_safe} keep every step of every epoch inside $K_o$.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\scriptsize,
+  proofnode/.style={draw=blue!55!black, fill=blue!4, rounded corners=2pt,
+    align=center, text width=1.85cm, minimum height=1.35cm, inner sep=3pt},
+  final/.style={draw=green!45!black, fill=green!5, rounded corners=2pt,
+    align=center, text width=1.85cm, minimum height=1.35cm, inner sep=3pt},
+  arrow/.style={->, thick, draw=black!70}
+]
+\node[proofnode] (kernel) at (0,0) {History-dependent\\one-step law $P_E$};
+\node[proofnode] (measure) at (2.37,0) {Ionescu--Tulcea\\measure on $\Omega^{\N}$};
+\node[proofnode] (bridge) at (4.74,0) {Prefix bridge\\recursion $=$ integral};
+\node[proofnode] (epoch) at (7.11,0) {Per-epoch\\failure bound};
+\node[proofnode] (union) at (9.48,0) {Finite union\\risk $\le\varepsilon$};
+\node[proofnode] (limit) at (11.85,0) {Continuity\\$N\to\infty$};
+\node[final] (safe) at (14.22,0) {Survive forever\\probability $\ge1-\varepsilon$;\\safe pathwise};
+\draw[arrow] (kernel) -- (measure);
+\draw[arrow] (measure) -- (bridge);
+\draw[arrow] (bridge) -- (epoch);
+\draw[arrow] (epoch) -- (union);
+\draw[arrow] (union) -- (limit);
+\draw[arrow] (limit) -- (safe);
+\end{tikzpicture}
+\caption{Proof architecture: finite-prefix estimates are connected to a genuine infinite-trajectory measure, then extended to infinite survival and composed with the physical safety certificate.}
+\label{fig:proof-architecture}
+\end{figure}
 
 \section{Non-Vacuity: An Explicit Numerical Instance}\label{sec:nonvac}
 

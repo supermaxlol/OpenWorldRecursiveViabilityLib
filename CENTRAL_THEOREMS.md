@@ -7,12 +7,14 @@ snapshot was corrected in `9bfbd06`; CI run `49812168443` passed
 both workflows on that head. Later checkpoints `cc066dd` and
 `1e9d691` also passed CI runs `49814607697` and `49827161620`.
 The `1e9d691` run passed the fresh Lean build, exact axiom-audit
-comparison, and analysis/hash/reproduction job. Use `1e9d691` as
-the latest verified code/reference checkpoint; `expansion-3473`
-remains on `60820eb`. The paper was subsequently checked with a
-15-page, three-pass LaTeX build; its appendix has 23 theorem entries
-in `Audit.lean` and one source definition (`trajLaw`) not printed
-as a separate audit entry. The
+comparison, and analysis/hash/reproduction job. The current docs head
+is `ab62480`; CI run `49828690698` passed both workflows there. Use
+`1e9d691` as the latest verified code/reference checkpoint;
+`expansion-3473` remains on `60820eb`. The paper now includes two
+diagrams (the coupled model layers and proof architecture) and builds
+to 16 pages in three LaTeX passes without unresolved references. Its
+appendix has 23 theorem entries in `Audit.lean` and one source
+definition (`trajLaw`) not printed as a separate audit entry. The
 3,473 audit rows include supporting and imported results; they
 are not a count of novel theorems. The next phase is independent
 review and generality assessment, not another theorem-count

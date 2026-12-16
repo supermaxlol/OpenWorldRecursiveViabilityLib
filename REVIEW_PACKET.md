@@ -17,7 +17,11 @@ passed the fresh Lean build and audit comparison, plus the analysis,
 hash, and reproduction checks. The paper at that checkpoint compiled
 to 15 pages in three LaTeX passes; 17 labels, 16 citation keys, and
 24 appendix entries were checked (23 audited theorems and the
-`trajLaw` source definition). `expansion-3473` still points to
+`trajLaw` source definition). Two TikZ diagrams have since been added:
+the coupled model layers and the infinite-survival proof path. The
+current document head is `ab62480`, with [CI run `49828690698`](https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib/actions/runs/49828690698)
+passing both workflows; the paper compiles to 16 pages in three passes
+with no unresolved references. `expansion-3473` still points to
 `60820eb`. The 3,473 audit rows are not a count of new or novel
 theorems. No reviewer invitation has been sent.
 

@@ -7,8 +7,9 @@
 - Expansion code: commit `60820eb` (403 files) tagged
   `expansion-3473`. The local Lean build completed 9,312 jobs;
   its audit emitted 3,473 rows, no `sorryAx`, and only the
-  standard Lean axioms. The paper compiled to 14 pages and its
-  cross-references were checked.
+  standard Lean axioms. The paper now has two explanatory diagrams,
+  compiles to 16 pages in three passes, and has no unresolved
+  cross-references.
 - CI on `60820eb` initially failed at the axiom-audit comparison:
   the checked-in `AXIOM_AUDIT.txt` still contained 2,039 rows,
   while `Audit.lean` emitted 3,473. Both CI build/analysis work
@@ -64,7 +65,7 @@ conditional then; the final result is recorded above.
 | 14 | `Upstream/` (380 Lean files, 7.8 MB) | Apache-2.0 ports (PaperLib/TauCeti), headers preserved, paths remapped | **Isolate as its own commit** after core build passes; verify notices table covers every file; never mix upstream failures with OWRV failures in one count |
 | 15 | `analysis/prospective_banks/` (1 draft md) | **Prospective** bank-failure prereg draft (FDIC 2026-10→2029-09, buffer-coverage × adaptation; prior B1 inversion disclosed) | **Include as DRAFT** (rename-freeze only on owner approval + SHA lock) — rare genuinely prospective test in this repo |
 | 16 | `analysis/real_yeast_pairs/` (12 files; `data/` = 1.5 GB public SGA txt) | Pair-knockout study docs + bulk data | **Split**: include docs/prereg/lit-review/hash files; **isolate `data/` out of git** (add ignore rule or DATA-source note; hashes already in `FROZEN_*.sha256`) |
-| 17 | `paper/` (tex 46 KB + README) | Foundational paper draft | **Include**: compiles clean (pdflatex exit 0, 14 pp, 0 errors, verified in /tmp copy 2026-12-16); cross-refs verified (111/117 `\id{}` present in Lean sources; misses are `sorryAx` mentions/repo strings; all 11 module files exist). Exclude build artifacts (*.aux/*.log/*.out) from the commit |
+| 17 | `paper/` (tex + README) | Foundational paper draft | **Include**: compiles clean in three passes (16 pp, no unresolved references, two diagrams); cross-refs verified (111/117 `\id{}` present in Lean sources; misses are `sorryAx` mentions/repo strings; all 11 module files exist). Exclude build artifacts (*.aux/*.log/*.out) from the commit |
 
 ## Release gate (separate verified from incomplete)
 
