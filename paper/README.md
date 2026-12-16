@@ -10,11 +10,12 @@ This directory holds a self-contained mathematical manuscript built around the c
 2. **Main results:**
    * Exact agreement between finite-horizon recursions and the Ionescu–Tulcea measure (`trajLaw_prefix_integral`).
    * Uniform infinite-horizon survival (`∃ π, ∀ E ∈ ℰ, P_{π, E}(SurviveForever) ≥ 1 - ε`) against history-reactive pre-change laws, history-reactive post-change adversaries, and state-reacting arrival adversaries (`exists_policy_forall_fully_reactive_env_infinite_survival`).
+   * Physical viability on every surviving trajectory, conditional on the separate physical-model, invariant-set, retirement/input/arrival, resource, jump, and initial-state certificate premises in the theorem.
    * Explicit non-vacuous instantiation with concrete numbers (`concrete_infinite_survival_instance`).
    * Tight finite-sample and asymptotic Chernoff–Stein converse for randomized batch and sequential tests (`chernoff_lower_seq`, `chernoff_exponent_tight`).
    * Multi-attempt two-stage adaptive sensing and endogenous optimal design of component cap and sensing period (`grand_unified_open_world`, `optimal_design`), plus the exact convex-upkeep viability kernel (`UpkeepConvexFormula.convex_iff`).
-3. **Sharp failure boundaries:** Zero and vanishing separation (`β → 1⁻`), disappearing prior floor on countable `Θ = ℕ`, resource and jump-tolerance shortfalls, and countable observation alphabets (`ℕ`) via finite binning versus blind fibers.
-4. **Cross-reference appendix:** Maps every definition and theorem in the manuscript directly to its machine-checked Lean 4 identifier.
+3. **Selected sharp failure boundaries:** Zero and vanishing separation (`β → 1⁻`), disappearing prior floor on countable `Θ = ℕ`, resource and jump-tolerance shortfalls, and countable observation alphabets (`ℕ`) via finite binning versus blind fibers. These are specific obstructions and lower bounds, not a complete converse for every theorem hypothesis or policy.
+4. **Cross-reference appendix:** Maps the manuscript's main formal results directly to their Lean 4 identifiers. The manuscript's source-level LaTeX labels and citation keys were checked during review; a LaTeX build and full audit of all reported 117 Lean cross-references remain outstanding.
 
 ## Compiling the LaTeX Source
 

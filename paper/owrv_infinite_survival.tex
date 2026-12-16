@@ -43,13 +43,13 @@
 \begin{abstract}
 When can an adaptive agent stay inside a safe region forever while its world changes, new components arrive, resources run tight, and observations remain noisy? Previous results in the Open-World Recursive Viability (OWRV) framework bounded the probability of failure over any finite number of regime changes. A family of finite-horizon bounds does not, by itself, construct a probability space over infinite trajectories or establish an infinite-horizon survival law.
 
-This paper closes that gap and maps the exact boundaries of the resulting guarantee. We build the Ionescu--Tulcea probability measure on infinite observation streams $\N \to \Omega$ for arbitrary history-dependent transition laws. We prove that finite-horizon backward recursions agree exactly with expectations under this infinite-trajectory measure. Using that bridge, we construct a single policy $\pi$---fixed before the run begins---that achieves
+This paper closes that gap and proves several quantitative obstructions to the resulting guarantee. We build the Ionescu--Tulcea probability measure on infinite observation streams $\N \to \Omega$ for arbitrary history-dependent transition laws. We prove that finite-horizon backward recursions agree exactly with expectations under this infinite-trajectory measure. Using that bridge, we construct a single detector schedule $\pi$---fixed before the run begins---that achieves
 \[
   \exists \pi,\quad \forall E \in \cE,\quad \Prob_{\pi, E}(\text{survive forever}) \ge 1 - \varepsilon
 \]
-across a class $\cE$ of reactive open-world environments. Each environment $E \in \cE$ has three distinct degrees of freedom. Before each change, it picks any history-dependent observation law below a known envelope. At the exact moment of change, it reads the entire past trajectory and picks any candidate post-change regime. At every physical step, it reads the agent's current state and clock and decides which hidden-type component arrives. On every surviving trajectory, the agent stays inside its safe set forever. It tracks hidden types through belief updates alone, and it retires components when income drops.
+across a class $\cE$ of reactive open-world environments. Each environment $E \in \cE$ has three distinct degrees of freedom. Before each change, it picks any history-dependent observation law below a known envelope. At the exact moment of change, it reads the entire past trajectory and picks any candidate post-change regime; that regime stays fixed for the epoch, while its observation channel may continue to depend on history. At every physical step, it reads the agent's current state and clock and decides which hidden-type component arrives. Under the separately stated physical-safety certificate assumptions, every surviving trajectory stays inside the agent's safe set forever, tracks hidden types through belief updates, and retires components when income drops.
 
-Four companion results sharpen this theorem. First, an explicit numerical example satisfies every hypothesis at once, proving non-vacuity. Second, tight Chernoff--Stein lower bounds match the upper-bound rate for every randomized batch or sequential rule. Third, sharp failure theorems map exactly where survival breaks: when separation vanishes, when prior floors disappear on countable hypothesis sets, when reserves or jump tolerances fall short, or when countable observation streams are compressed through fixed finite bins. Fourth, companion resource-allocation theorems cover optimal cap and sensing-period design as well as exact viability kernels for convex upkeep without decay. Every result in this paper is machine-checked in Lean~4 with Mathlib, using zero \id{sorry} and only the three standard axioms (\id{propext}, \id{Classical.choice}, \id{Quot.sound}).
+Four groups of companion results sharpen and delimit the theorem. First, an explicit numerical example satisfies the hypotheses over a restricted, nonempty environment class, proving non-vacuity. Second, Chernoff--Stein lower bounds match the upper-bound rate for the stated i.i.d. testing problem. Third, selected lower bounds and failure examples cover vanishing separation, loss of a uniform prior floor on countable hypothesis sets, resource or jump shortfalls, and information lost through fixed finite binning. They are not a complete converse for every premise or every alternative policy. Fourth, companion resource-allocation theorems cover optimal cap and sensing-period design as well as exact viability kernels for convex upkeep without decay. Every theorem in this paper is formalized in Lean~4 with Mathlib, using zero \id{sorry} and only the three standard axioms (\id{propext}, \id{Classical.choice}, \id{Quot.sound}).
 \end{abstract}
 
 \tableofcontents
@@ -74,7 +74,7 @@ Our headline statement has the minimax form
 \end{equation}
 Two features of~\eqref{eq:headline} deserve explicit attention.
 
-First, the policy $\pi$ is chosen \emph{before} the environment $E$ is revealed. It depends only on the public class parameters (the risk budget $\varepsilon$, the dominating pre-change envelope, the candidate post-change family, the prior floor $p_{\min}$, and the separation constant $\beta < 1$). It never reads $E$. By contrast, the probability measure $\Prob_{\pi, E}$ depends on $E$, because each environment induces its own transition law on $\N \to \Omega$.
+First, the detector schedule $\pi$ is chosen \emph{before} the environment $E$ is revealed. It depends only on the public class parameters (the risk budget $\varepsilon$, the epoch lengths, the dominating pre-change envelope, the candidate post-change family, the prior floor $p_{\min}$, and the separation constant $\beta < 1$). It never reads $E$. By contrast, the probability measure $\Prob_{\pi, E}$ depends on $E$, because each environment induces its own transition law on $\N \to \Omega$.
 
 Second, an environment $E \in \cE$ combines three distinct kinds of adversarial freedom. Keeping them separate avoids overstating what is proved:
 \begin{enumerate}
@@ -91,7 +91,7 @@ In particular, the broader repository also studies a specific five-organ archite
 
 \subsection{Organization of the Paper}
 
-Section~\ref{sec:model} defines the observation process, the Ionescu--Tulcea trajectory measure, the envelope-mixture detector, and the coupled physical open-world agent. Section~\ref{sec:main} proves the exact prefix bridge and the infinite-horizon survival theorem against fully history-reactive adversaries. Section~\ref{sec:nonvac} constructs a concrete numerical model proving non-vacuity. Section~\ref{sec:converse} presents the tight Chernoff--Stein converse and the sharp failure boundaries, including countable observation alphabets. Section~\ref{sec:companion} summarizes the companion resource-economics results (multi-attempt adaptive sensing, endogenous optimal design, and exact convex-upkeep viability kernels). Section~\ref{sec:lit} places the work in the literature and states what remains open. Appendix~\ref{app:xref} maps every formal item to its verified Lean~4 identifier.
+Section~\ref{sec:model} defines the observation process, the Ionescu--Tulcea trajectory measure, the envelope-mixture detector, and the coupled physical open-world agent. Section~\ref{sec:main} proves the exact prefix bridge and the infinite-horizon survival theorem against fully history-reactive adversaries. Section~\ref{sec:nonvac} constructs a concrete numerical model proving non-vacuity. Section~\ref{sec:converse} presents the tight Chernoff--Stein converse and selected failure boundaries, including countable observation alphabets. Section~\ref{sec:companion} summarizes the companion resource-economics results (multi-attempt adaptive sensing, endogenous optimal design, and exact convex-upkeep viability kernels). Section~\ref{sec:lit} places the work in the literature and states what remains open. Appendix~\ref{app:xref} maps every formal item to its verified Lean~4 identifier.
 
 \section{Formal Model}\label{sec:model}
 
@@ -262,7 +262,13 @@ Let $\varepsilon \in (0, 1]$, $s > 0$, $p_{\min} > 0$, $\beta \in [0, 1)$, and q
 \[
   \sum_{\omega \in \Omega} q_i(h, \omega)^s\,\nu_i(\theta, h, \omega)^{1 - s} \le \beta \qquad (\forall i, \theta, h).
 \]
-Then there exists a single policy $\pi = (A_i, W_i)$---independent of the environment---such that for \emph{every} fully reactive environment $E = (\mu, \mathrm{advPost}, \mathrm{adv})$ dominated by $q$, and every physical open-world agent model $M$ driven by $E.\mathrm{adv}$ whose belief-invariant set $C$, retirement rule, tolerance, and reserves satisfy
+Then there exists a single detector schedule $\pi = (A_i, W_i)$---independent of the environment---such that for \emph{every} fully reactive environment $E = (\mu, \mathrm{advPost}, \mathrm{adv})$ dominated by $q$, and every physical open-world agent model $M$ driven by $E.\mathrm{adv}$ satisfying the following certificate premises:
+\begin{itemize}
+  \item $M$'s system, policy, and arrival rule are the belief-system construction, the policy induced by $\mathrm{polB}$, and $E.\mathrm{adv}$, respectively; its set-valued certificate $C$ lies inside each possible hidden-type safe set and is preserved by the belief policy under every admissible component transition;
+  \item retirement keeps only existing components and respects each regime's cap; the shared input is admissible for kept components within that cap; every component offered by the arrival adversary belongs to the certified newcomer set;
+  \item component upkeep is nonnegative, each quiet length is at least one, and the following demand-jump and reserve inequalities hold; the initial state belongs to the stated safe invariant set.
+\end{itemize}
+These are the roles of the physical certificate premises in the Lean theorem (`hK`, `hF`, `hret`, `hinp`, `hadv`, `hc`, `hT`, `hX`, `ha`, `hab`, and `h0`); the probability result is uniform in $E$, while the physical conclusion is conditional on these premises.
 \begin{align*}
   (W_i + 1)(q^{\mathrm{sense}}_i + 1)|v_{i+1} - v_i| &\le X, \\
   a_i \ge 0, \qquad T_i a_i + k b_i &\ge 0 \quad (\forall\, 0 \le k \le W_i + 1),
@@ -289,7 +295,7 @@ Note that $(A_i, W_i)$ depends only on $(\varepsilon, p_{\min}, s, \beta, T_i)$.
 
 A theorem with many hypotheses risks being vacuously true if no concrete system satisfies its detection and physical constraints at the same time. Notice one subtle coupling in Theorem~\ref{thm:main}: the physical reserve condition $T_i a_i + k b_i \ge 0$ often requires $T_i$ to grow with $W_i$, whereas choosing $W_i$ in Theorem~\ref{thm:main} depends on $T_i$.
 
-We resolve that coupling explicitly on a concrete model with zero abstract assumptions left open. Take:
+We resolve that coupling on an explicit model with no unspecified numerical model parameters beyond $\varepsilon$. The environment class is restricted by the displayed observation and arrival conditions, and it is nonempty: for example, take constant pre-change probability $1/2$, constant post-change regime $0$, and no arrivals. Take:
 \begin{itemize}
   \item binary observations $\Omega = \mathrm{Bool}$ and two candidate post-change regimes $\Theta = \mathrm{Fin}\ 2$;
   \item constant pre-change envelope $q(\cdot) = 9/16$, covering the uncountable history-dependent family of pre-change laws with $\mu_i(h, \mathrm{true}) \in [7/16, 9/16]$;
@@ -315,9 +321,9 @@ For every $\varepsilon \in (0, 1]$, there exist explicit schedules $(A_i, W_i, T
 
 By contrast, removing component retirement makes every odd (bust) epoch fatal whenever the agent holds the $3$ components acquired during a boom (\id{inst\_no\_retire\_fails}).
 
-\section{Tight Converses and Sharp Failure Boundaries}\label{sec:converse}
+\section{Tight Converses and Selected Failure Boundaries}\label{sec:converse}
 
-We now show that the core assumptions of Theorem~\ref{thm:main} are not artifacts of the proof technique: removing each one breaks the guarantee in a precise, quantitative way.
+We give selected quantitative obstructions for important assumptions of Theorem~\ref{thm:main}. The results below show that separation, a uniform prior floor for this mixture bound, and sufficient physical resources can be load-bearing in the stated settings; they do not give a complete converse for every hypothesis or every alternative policy.
 
 \subsection{Tight Chernoff--Stein Converse for Batch and Sequential Rules}
 
@@ -411,7 +417,7 @@ In resource-constrained capacity adjustment, \id{UpkeepConvexFormula.lean} chara
 Our framework sits at the intersection of four mature traditions:
 \begin{itemize}
   \item \textbf{Viability theory and controlled invariance.} Aubin's viability theory~\cite{aubin1991,aubin2011} and set-invariance control~\cite{blanchini2008} characterize when a state can stay inside constraints forever under deterministic or bounded-disturbance dynamics. Our \id{RecursiveViability} and \id{OpenWorldViability} modules formalize discrete-time viability kernels and belief kernels, then couple them to sequential statistical detection and component turnover.
-  \item \textbf{Sequential change-point detection and anytime-valid inference.} Our detector builds on Shiryaev--Roberts statistics~\cite{shiryaev1963,roberts1966,pollak1985,tartakovsky2014}, Chernoff bounds~\cite{chernoff1952}, and Ville's inequality for nonnegative supermartingales~\cite{ville1939,howard2021}. Using a dominating envelope $q \ge \mu$ in the denominator preserves the supermartingale property across an uncountable family of history-dependent pre-change laws without knowing $\mu$.
+  \item \textbf{Sequential change-point detection and anytime-valid inference.} Our detector builds on Shiryaev--Roberts statistics~\cite{shiryaev1963,roberts1966,pollak1985,tartakovsky2014}, Chernoff bounds~\cite{chernoff1952}, and Ville's inequality for nonnegative supermartingales~\cite{ville1939,howard2021}. Recent e-detector work gives nonasymptotic average-run-length control for composite, nonparametric change detection, including settings without an i.i.d. assumption~\cite{shin2024}; separate work treats non-stationary post-change observations under a stationary known pre-change law~\cite{liang2022}. Our stated target is different: a summable probability bound on any detector failure across infinitely many epochs, under history-dependent pre-change laws dominated by a known envelope and a regime selected at each change instant, then composed with a physical safety certificate. This distinction narrows the comparison but does not by itself establish novelty. Using a dominating envelope $q \ge \mu$ in the denominator preserves the supermartingale property across an uncountable family of history-dependent pre-change laws without knowing $\mu$.
   \item \textbf{Adaptive control and internal models.} The trade-off between tracking unknown disturbances, paying for sensing, and maintaining capacity parallels adaptive control~\cite{astrom2008} and the Francis--Wonham internal model principle~\cite{francis1976} (formalized in feedback form in \id{InternalModelFeedback.lean}).
   \item \textbf{Stochastic games and adversarial decision theory.} Quantifier ordering $\exists \pi\,\forall E \in \cE$ against history-reactive adversaries connects to zero-sum stochastic games~\cite{shapley1953} and adversarial online learning~\cite{cesabianchi2006}, with survival probability playing the role of the value function.
 \end{itemize}
@@ -420,7 +426,7 @@ Our framework sits at the intersection of four mature traditions:
 
 Four mathematical questions remain open in this framework:
 \begin{enumerate}
-  \item \textbf{Shrinking jumps versus fixed windows.} Because the per-epoch false-alarm thresholds must grow to make failure probabilities summable, detection windows $W_i$ must grow over epochs. Physical viability then requires demand jumps $|v_{i+1} - v_i|$ to shrink or quiet periods $T_i$ to lengthen. Characterizing optimal survival under bounded non-shrinking jumps requires allowing a non-zero long-run hazard rate rather than infinite-horizon survival with probability $1 - \varepsilon$.
+  \item \textbf{Shrinking jumps versus fixed windows.} For the stated anytime-detector risk bound, a fixed window leaves a positive per-epoch risk floor when the quiet length is fixed and the overlap is bounded below by a positive constant (`Forever.bound_floor`, `Forever.fixed_window_sum`). The construction therefore uses growing windows; the physical certificate must then accommodate the resulting blind interval, for example through shrinking demand jumps or longer quiet periods. Whether a different detector or weaker risk criterion can avoid this trade-off remains open. Characterizing optimal survival under bounded non-shrinking jumps may require allowing a non-zero long-run hazard rate rather than infinite-horizon survival with probability $1 - \varepsilon$.
   \item \textbf{Nonparametric and continuous-alphabet detection without fixed binning.} Theorem~\ref{thm:binning} shows both what fixed finite binning achieves and where it fails. Extending the Ionescu--Tulcea construction directly to general Polish or continuous observation spaces with density-ratio envelopes remains open.
   \item \textbf{Nonlinear convex upkeep with positive decay.} \id{UpkeepConvexFormula.lean} closes convex upkeep at $\eta = 0$ and shows greedy fails at $\eta > 0$; an exact characterization for general convex $c$ with $\eta > 0$ remains open (currently bracketed in \id{UpkeepKernel.lean}).
   \item \textbf{Empirical grounding.} None of the theorems here establish that any real biological, economic, or engineered system satisfies the model's assumptions. Bridging formal viability theorems to real-world measurements remains an open empirical problem.
@@ -494,6 +500,12 @@ M.~Pollak, Optimal detection of a change in distribution, \emph{Ann.\ Statist.}\
 
 \bibitem{roberts1966}
 S.~W.~Roberts, A comparison of some control chart procedures, \emph{Technometrics} \textbf{8} (1966), 411--430.
+
+\bibitem{shin2024}
+J.~Shin, A.~Ramdas, and A.~Rinaldo, E-detectors: A nonparametric framework for sequential change detection, \emph{New England Journal of Statistics in Data Science} \textbf{2}(2) (2024), 229--260, doi:10.51387/23-NEJSDS51.
+
+\bibitem{liang2022}
+Y.~Liang, A.~G.~Tartakovsky, and V.~V.~Veeravalli, Quickest change detection with non-stationary post-change observations, arXiv:2110.01581, version 3, 2022.
 
 \bibitem{shapley1953}
 L.~S.~Shapley, Stochastic games, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{39} (1953), 1095--1100.

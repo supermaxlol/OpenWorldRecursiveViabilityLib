@@ -40,9 +40,10 @@ assumptions and quantifiers: `CENTRAL_THEOREMS.md` + `CORE_MAP.md` §4.
    Is the concrete instance genuinely non-vacuous?
 2. **Novelty vs prior art.** Position each core result against:
    Aubin viability theory; robust controlled-invariant/discriminating
-   kernels (Rungger–Tabuada; Mitchell et al.); Wald/Chernoff–Stein
-   classical sequential analysis; Nayebi (2026) average-case
-   selection theorems. Which OWRV statements are new, which are
+   kernels (Rungger–Tabuada; Mitchell et al.); Wald/Chernoff–Stein,
+   nonparametric e-detectors (Shin–Ramdas–Rinaldo), non-stationary
+   post-change detection (Liang–Tartakovsky–Veeravalli); Nayebi's
+   (2026) average-case selection theorems. Which OWRV statements are new, which are
    formalisations, which are bridges?
 3. **Quantifier bridge.** Average-case regret (Nayebi) vs pathwise
    uniform survival (OWRV): is the proposed bridge theorem true as
