@@ -87,13 +87,15 @@ CI workflow is the reference build.
 
 ## Current editorial revision (2026-12-16)
 
-The manuscript now includes a guarantee-by-guarantee comparison with
+The manuscript now includes a premise map translating the physical
+certificate hypotheses into checkable model conditions, plus a
+guarantee-by-guarantee comparison with
 nonparametric and non-partitioned e-detectors, non-stationary and
 distributionally robust change detection, and probabilistic controlled
 invariance. It explicitly identifies the physical safety certificate
 as a hypothesis rather than a synthesized result, and limits claims of
 novelty to the stated model and risk criterion. The updated source
-compiled locally to 17 pages in three `pdflatex` passes, with 20 labels,
+compiled locally to 17 pages in three `pdflatex` passes, with 21 labels,
 19 active citation keys, and 24 appendix entries checked. The current
 related-work section is a focused comparison, not an exhaustive
 priority survey; independent novelty and proof review remain open.

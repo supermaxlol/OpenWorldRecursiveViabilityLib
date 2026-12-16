@@ -16,9 +16,11 @@
   non-stationary change detection, and stochastic controlled
   invariance. It clarifies that the physical safety certificate is
   assumed rather than synthesized and limits novelty claims to the
-  stated model. The revised paper locally compiles to 17 pages in three
-  `pdflatex` passes with no unresolved references or LaTeX warnings;
-  its current manuscript-level CI result is recorded against the pushed
+  stated model. A premise map now translates the physical hypotheses
+  into conditions a modeler can check. The revised paper locally
+  compiles to 17 pages in three `pdflatex` passes with 21 labels, 19
+  active citations, and no unresolved references or LaTeX warnings; its
+  current manuscript-level CI result is recorded against the pushed
   revision, separately from the Lean and analysis results above.
 - CI on `60820eb` initially failed at the axiom-audit comparison:
   the checked-in `AXIOM_AUDIT.txt` still contained 2,039 rows,

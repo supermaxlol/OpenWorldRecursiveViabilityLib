@@ -307,7 +307,7 @@ Then there exists a single detector schedule $\pi = (A_i, W_i)$---independent of
   \item retirement keeps only existing components and respects each regime's cap; the shared input is admissible for kept components within that cap; every component offered by the arrival adversary belongs to the certified newcomer set;
   \item component upkeep is nonnegative, each quiet length is at least one, and the following demand-jump and reserve inequalities hold; the initial state belongs to the stated safe invariant set.
 \end{itemize}
-These are the roles of the physical certificate premises in the Lean theorem (`hK`, `hF`, `hret`, `hinp`, `hadv`, `hc`, `hT`, `hX`, `ha`, `hab`, and `h0`); the probability result is uniform in $E$, while the physical conclusion is conditional on these premises.
+The probability result is uniform in $E$, while the physical conclusion is conditional on the certificate premises. Table~\ref{tab:certificate-premises} translates the Lean hypotheses into the conditions a modeler must establish.
 \begin{align*}
   (W_i + 1)(q^{\mathrm{sense}}_i + 1)|v_{i+1} - v_i| &\le X, \\
   a_i \ge 0, \qquad T_i a_i + k b_i &\ge 0 \quad (\forall\, 0 \le k \le W_i + 1),
@@ -321,6 +321,26 @@ starting from any safe invariant state $s_0 \in Y_o(M, C_b(C))$, we have both:
   \item \textbf{Pathwise physical viability forever:} on every trajectory $\omega \in \mathrm{SurviveForever}(\pi)$ and in every epoch $i \in \N$, the physical agent remains inside $K_o$ at every quiet, blind, and post-alarm step of epoch $i$.
 \end{enumerate}
 \end{theorem}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.75\textwidth}@{}}
+\toprule
+\textbf{Lean premise(s)} & \textbf{Condition required by the physical-safety conclusion} \\
+\midrule
+\id{hS}, \id{hpol}, \id{hadv\_eq} & The agent uses the specified hidden-type belief model and belief-based policy, and its arrival rule is the environment's state-reactive adversary. \\
+\id{hK}, \id{hF} & For each believed type, the certified component states lie in that type's safe set; every admissible component transition under the belief policy remains certified after the observation updates the belief. \\
+\id{hret}, \id{hinp}, \id{hadv} & Retirement keeps only existing components and respects each cap; shared inputs are admissible for active certified components; every offered newcomer is certified. \\
+\id{hc}, \id{hT} & Component upkeep is nonnegative and each quiet period has length at least one. \\
+\id{hX} & The demand jump multiplied by the maximum blind interval stays within the unmet-demand tolerance $X$. \\
+\id{ha}, \id{hab} & Matched-operation surplus is nonnegative, and reserve remains nonnegative through the quiet period and every possible blind step up to the detection window. \\
+\id{h0} & The initial state has unmet demand within $X$, nonnegative reserve, and only certified active components. \\
+\bottomrule
+\end{tabular}
+\caption{Physical certificate premises of Theorem~\ref{thm:main}. These conditions are hypotheses; the theorem does not construct the certificate or verify it for a real plant.}
+\label{tab:certificate-premises}
+\end{table}
 
 \begin{proof}[Proof outline]
 Set $A_i = 2^{i+2} / \varepsilon$. Because $\beta < 1$, for each $i$ we can choose $W_i \in \N$ large enough that
