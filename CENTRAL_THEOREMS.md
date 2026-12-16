@@ -1,0 +1,78 @@
+# OWRV central theorems — consolidation phase (adopted 2026-12-16)
+
+Freeze baseline: tag **`baseline-2039`** at commit `adacdd4`
+(2026-12-06, 2,039 audited statements, CI green). The local
+working tree carries a further expansion (audit file lists
+3,473 statements; new modules incl. `InfiniteSurvivalSharp`,
+bridges, `Upstream/`) — **not** part of the frozen baseline
+until build+audit passes and it is committed as the next
+release. No theorem-count expansion until that freeze lands.
+
+## Canonical theorem (the one-sentence theory)
+
+> **There exists a single policy \(\pi=(\mathrm{As},W)\) such that for
+> every environment \(E\) in the envelope class \(\mathcal E\) —
+> history-dependent pre-change laws dominated by envelopes
+> \(q_s\), a history-reactive post-change adversary choosing
+> regimes at change instants, and a state-reacting component
+> arrival adversary — 
+> \(\Pr_{\pi,E}(\text{SurviveForever}) \ge 1-\varepsilon\),
+> and every surviving trajectory keeps the physical agent
+> viable forever (error within band, reserve nonnegative,
+> components safe, hidden types tracked by belief).
+> (`InfiniteSurvivalSharp.exists_policy_forall_fully_reactive_env_infinite_survival`;
+> concrete non-vacuous instance:
+> `concrete_infinite_survival_instance`.)
+
+Assumptions are load-bearing and sharp (each has a proved
+breakage counterpart): positive separation, finite candidate
+set with prior floor, resource/jump budgets, growing windows
+( demand jumps shrink or quiet periods lengthen). See
+`CORE_MAP.md` §4 for the assumption-by-assumption map.
+
+## The 8 core modules (dependency order)
+
+| # | Module | Headline results |
+|---|---|---|
+| 1 | `Core/RecursiveViability.lean` | `recursive_iff`, `feedback_suffices`, `leave_doomed` — kernel = controlled invariant set |
+| 2 | `Core/OpenWorldViability.lean` | `uviable_iff`, `sandwich`/`gaps_strict`, `necessary_up`/`sufficient_down`, `fiveOrgan_refuted` |
+| 3 | `Resources/AnytimeDetect.lean` | `fa_anytime`, `bad_anytime` — weighted Shiryaev–Roberts, anytime false-alarm ≤1/A |
+| 4 | `Resources/OpenWorldUnified.lean` | `multistep_beats_onestep`, `retire_necessary`, `unified_open_world`, `inst_open_world` |
+| 5 | `Resources/GrandUnified.lean` | `multiPost_bound`, `srAttempt_bound`, `grand_unified_open_world`, `optimal_design` |
+| 6 | `Resources/ChernoffLower.lean` | `chernoff_lower_batch/seq`, `chernoff_exponent_tight` — matching converse |
+| 7 | `Resources/InfiniteSurvival.lean` | `trajLaw_prefix_integral`, `exists_policy_forall_env_infinite_survival` |
+| 8 | `Resources/InfiniteSurvivalSharp.lean` | fully reactive adversary, concrete instance, `zero_separation_floor`, `finite_binning_blind_pair` |
+
+Companion (resource economics): `UpkeepConvexFormula.convex_iff`
+(exact kernel, convex upkeep without decay; greedy optimal iff
+convex — sharp counterexamples otherwise).
+Dependency chain: 1→2; 3→4→(CompositeNoisy)→5→7→8; 2 (TwoStageSense)
+→ChernoffLower→8. Full quantifier-level reading: `CORE_MAP.md`.
+
+## Generality boundaries (closed vs open, per README)
+
+Closed: capacity kernels (zero slack; slack with/without decay;
+affine/convex upkeep cases), delayed-Brake exact windows and
+divergence, sequential-detection delay bounds (unbounded
+horizon), internal-model feedback necessity (SISO), McMillan,
+Routh–Hurwitz 2×2/3×3, EMA variance identity.
+Open: nonlinear convex upkeep *with* decay (bracketed);
+general Tikhonov–Fenichel; nonlinear Liouville; MIMO internal
+model; strong converse for noisy probing; Kuramoto N>2 stability;
+continuous-state/nonparametric viability without finite binning;
+unbounded new component kinds. Exactly-five: refuted universally
+(`fiveOrgan_refuted`); relative necessity only, per world class.
+
+## Connection to TEER and the Shehzad Equation
+
+- **OWRV** = viability kernel for agents: which policies keep a
+  system reproducing itself under unknown, changing worlds.
+- **TEER** (Theory of Endogenous Economic Reproduction,
+  formula repo `ECONOMY.md`) = reproductive viability for
+  economies: which states let productive capacity, ownership,
+  claims and institutions reproduce themselves.
+- **Shehzad Equation** \(S_{t+1}=T(S_t,\Gamma(S_t))\) (formula
+  repo `Formula.lean`) = the shared skeleton both instantiate.
+Consolidation milestone: instantiate OWRV machinery (kernel,
+detection, capacity economics) *inside* the TEER/economic
+state — shared theorems, not shared vocabulary (plan T12/M4).

@@ -12,9 +12,13 @@ spotlight (limited attention), and how these combine. A second half asks when a 
 macro-level model can stand in for a fine, micro-level one (the cross-scale map φ), and gives
 statistical tests of that, with their error rates proved.
 
-**2039 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
+**3473 audited theorems, 0 `sorry`, axioms used: only `propext`, `Classical.choice`, `Quot.sound`**
 (see `AXIOM_AUDIT.txt`, produced by `#print axioms` on every theorem listed in
 `OpenWorldRecursiveViability/Audit.lean`).
+
+**Start here (new readers and reviewers):**
+* [`CORE_MAP.md`](CORE_MAP.md) — distills the 690+ file tree down to the **8 core Lean modules**, explains the exact quantifiers and assumptions, and gives a 15-minute verification walkthrough.
+* [`paper/owrv_infinite_survival.tex`](paper/owrv_infinite_survival.tex) ([`paper/README.md`](paper/README.md)) — standalone mathematical paper built around `InfiniteSurvival.lean`, `InfiniteSurvivalSharp.lean`, `GrandUnified.lean`, `ChernoffLower.lean`, and `UpkeepConvexFormula.lean`, with a full cross-reference table to Lean identifiers.
 
 ## What the proofs show, and what they do not
 
@@ -131,10 +135,10 @@ Further modules extend the framework:
 
 Adaptive (optional-stopping) Bayesian identification and uncountable `[0,1]` world classes (exact impossibility and `ε`-net identification) are covered in `AdaptiveIdentify.lean`. The capacity kernel with income slack is exact for fixed upkeep: without decay by a closed formula (`SlackFormula.lean`), with decay by an explicit optimal plan and dual certificate (`DecayValue.lean`; the greedy plan alone is not optimal, `DecayGreedy.lean`). With upkeep that grows with capacity, the kernel is exact for free buying or capacity at or above the drift (`UpkeepKernel.lean`), for affine upkeep without decay (`UpkeepFormula.lean`), and for arbitrary convex non-decreasing upkeep without decay via greedy optimality (`UpkeepConvexFormula.lean`, which also gives sharp counterexamples for concave upkeep and for convex upkeep with positive decay; nonlinear convex upkeep with positive decay remains bracketed). Below the edge at zero slack the kernel is exact (`ClimbKernel.lean`). See "Open questions" below.
 
-## What can be claimed (status 2026-12-06)
+## What can be claimed (status 2026-12-08)
 
 **Proved or reproduced (statements about the model):**
-1. A coupled five-capacity viability model with 2039 Lean-checked statements, 0 `sorry`, covering worst-case
+1. A coupled five-capacity viability model with 3473 Lean-checked statements, 0 `sorry`, covering worst-case
    necessity in all 32 configurations, probabilistic survival and confidence bounds, information limits, the cost
    of identifying the world, exact capacity kernels at zero income slack, over-adaptation, the
    five-features/five-functions design principle in one model, monotonicity in world features, the energy budget,
@@ -238,16 +242,32 @@ Adaptive (optional-stopping) Bayesian identification and uncountable `[0,1]` wor
    `chernoff_exponent_tight`). `GrandUnified.lean` adds multi-attempt patrol confirmation with Stage-2
    Envelope-Mixture-SR (`multiPost_bound`, `srAttempt_bound`, `grand_unified_open_world`) and endogenous
    optimal cap and sensing-period design (`optimal_cap_formula`, `optimal_period`, `optimal_design`).
-   Whereas the earlier indefinite-change theorems (`Forever`, `IntegratedGrow`, `OpenWorldUnified`,
-   `AdaptiveForever`, `CompositeNoisy`, `GrandUnified`) bound failure on every finite prefix of `N` changes,
-   `InfiniteSurvival.lean` constructs the genuine Ionescu–Tulcea probability measure `trajLaw` on infinite
-   trajectories `ℕ → Ω` for history-dependent reactive laws (`trajLaw_prefix_integral`,
-   `infinite_survival_of_prefix_bound`) and proves the limiting infinite-horizon survival theorem
-   `exists_policy_forall_env_infinite_survival`: there exists a single adaptive policy `π = (As, Wf)` such that
-   for every reactive environment `E` in the uncountable envelope class (history-dependent `E.μ i ≤ qs i`,
-   unknown post-change regimes `E.θ₀ i`, and state-reacting component arrival adversary `E.adv`),
-   `(trajLaw (epochLaw E) (SurviveForever π)).toReal ≥ 1 - ε` and every surviving trajectory keeps the full
-   open-world agent viable at every step of every epoch forever.
+   Earlier indefinite-change modules (`Forever`, `IntegratedGrow`, `OpenWorldUnified`, `AdaptiveForever`,
+   `CompositeNoisy`, `GrandUnified`) bounded failure over every finite prefix of `N` changes.
+   `InfiniteSurvival.lean` closes the infinite-horizon gap. It builds the Ionescu–Tulcea probability measure
+   `trajLaw` on infinite observation streams `ℕ → Ω` and proves that finite-horizon recursions agree with
+   it (`trajLaw_prefix_integral`, `infinite_survival_of_prefix_bound`). Its main theorem
+   (`exists_policy_forall_env_infinite_survival`) fixes one policy `π = (As, Wf)` before the run starts.
+   Across every environment `E` in the envelope class—with history-dependent pre-change laws `E.μ i ≤ qs i`,
+   epoch-indexed post-change regimes `E.θ₀ i`, and a state-reacting arrival adversary `E.adv`—the event
+   `SurviveForever π` has probability at least `1 − ε`, and every surviving trajectory keeps the physical
+   agent viable forever.
+
+   `InfiniteSurvivalSharp.lean` sharpens that theorem and maps its failure boundaries.
+   First, it replaces the epoch-indexed sequence `E.θ₀ i` with a full history-reactive adversary
+   `E.advPost i h_chg` that reads the entire trajectory up to the change instant before choosing `θ₀ ∈ Θ`
+   (`exists_policy_forall_fully_reactive_env_infinite_survival`).
+   Second, it builds a concrete numerical model with no abstract assumptions left beyond `ε ∈ (0, 1]`
+   (`concrete_infinite_survival_instance`: binary observations, envelope `9/16`, separation `15/16`, and the
+   boom/bust agent with 2-step belief inference and cap shrinking `3 → 1`).
+   Third, it proves where survival breaks: zero or vanishing separation (`zero_separation_floor`,
+   `vanishing_separation_window_lower`, `vanishing_separation_blowup`), vanishing prior floors on countable
+   `Θ = ℕ` (`countable_prior_floor_vanishes`, `countable_prior_window_unbounded`), and shortfalls in reserve
+   or jump tolerance (`reserve_deficit_breaks_viability`, `jump_exceeds_tolerance_breaks_viability`).
+   Fourth, it treats countable observation alphabets `ℕ`: any finite binning `φ : ℕ → Fin K` preserves
+   domination and lifts infinite survival whenever binned separation stays below `1`
+   (`binned_infinite_survival`), while every fixed finite binning collapses some distinct positive pair
+   `μ ≠ ν` on `ℕ` into identical binned laws (`finite_binning_blind_pair`).
    Six further modules close mathematical open questions across the library: `UpkeepConvexFormula.lean` proves
    exact greedy optimality for arbitrary convex non-decreasing upkeep at `η = 0` (`convex_iff`, `convex_cheap_iff`)
    with sharp counterexamples for concave upkeep (`concave_greedy_fails`) and convex upkeep with decay
@@ -345,14 +365,18 @@ Not proved, or not tested, anywhere in this repository:
    post-change laws are drawn from a finite family using general Chernoff exponents `s ∈ (0, 1)`; observation-adaptive
    two-stage sensing with multi-attempt patrol confirmation and anytime logarithmic burst schedules works across
    indefinitely many unaligned changes (`AdaptiveForever`, `GrandUnified`); component caps and sensing periods are
-   endogenously optimised (`optimal_cap_formula`, `optimal_period`, `optimal_design`); and `InfiniteSurvival`
-   lifts finite-prefix risk bounds to a genuine Ionescu–Tulcea probability measure on `ℕ → Ω`
-   (`exists_policy_forall_env_infinite_survival`: `∃ π, ∀ E ∈ ℰ, P_{π,E}(SurviveForever) ≥ 1 − ε`).
+   endogenously optimised (`optimal_cap_formula`, `optimal_period`, `optimal_design`); and `InfiniteSurvival` /
+   `InfiniteSurvivalSharp` lift finite-prefix risk bounds to a genuine Ionescu–Tulcea probability measure on
+   `ℕ → Ω`, achieving `∃ π, ∀ E ∈ ℰ, P_{π,E}(SurviveForever) ≥ 1 − ε` even against a history-reactive post-change
+   adversary (`exists_policy_forall_fully_reactive_env_infinite_survival`), with a concrete non-vacuous numerical
+   instance (`concrete_infinite_survival_instance`) and sharp boundaries for vanishing separation, countable
+   `Θ = ℕ` priors, resource deficits, and countable `ℕ` observation alphabets.
    What remains open: indefinitely many changes with growing windows still require demand jumps to shrink or quiet
    periods to lengthen (with a fixed window and `β > 0` each per-change term is bounded below by a positive
-   constant, `Forever.bound_floor`); post-change candidate families remain finite (with positive prior floor); and
-   general open-ended novelty (unbounded new component kinds, unidentifiable/non-separable types, or real-world
-   instantiation) is not solved.
+   constant, `Forever.bound_floor`); uniform windows still require finite post-change candidate sets with a
+   positive prior floor (`countable_prior_window_unbounded`); fixed finite binning on `ℕ` has blind fibers
+   (`finite_binning_blind_pair`); and general open-ended novelty (unbounded new component kinds, unidentifiable
+   types, or real-world instantiation) is not solved.
 5. **Identification (closed 2026-12-06 on the stated model targets).** `AdaptiveIdentify.lean` proves
    optional-stopping Bayesian identification (`bayes_opt_stop_error`, `opt_stop_timeout_bound`), impossibility of
    exact finite-time identification on uncountable `[0, 1]` (`uncountable_exact_impossible`), and finite-sample
@@ -403,25 +427,29 @@ Not proved, or not tested, anywhere in this repository:
      the optimal Chernoff exponent is tight;
    * `GrandUnified.lean` adds multi-attempt patrol confirmation + Stage-2 Envelope-Mixture-SR
      (`grand_unified_open_world`) and endogenous optimal cap and sensing-period selection (`optimal_design`);
-   * `InfiniteSurvival.lean` removes the finite-prefix-only probability limit by constructing the Ionescu–Tulcea
-     infinite-trajectory probability measure `trajLaw` on `ℕ → Ω` and proving
-     `exists_policy_forall_env_infinite_survival` (`∃ π, ∀ E ∈ ℰ, P_{π,E}(SurviveForever) ≥ 1 − ε`).
+   * `InfiniteSurvival.lean` and `InfiniteSurvivalSharp.lean` remove the finite-prefix-only probability limit
+     by constructing the Ionescu–Tulcea infinite-trajectory probability measure `trajLaw` on `ℕ → Ω`, proving
+     `∃ π, ∀ E ∈ ℰ, P_{π,E}(SurviveForever) ≥ 1 − ε` against history-reactive pre-change laws, history-reactive
+     post-change adversaries (`exists_policy_forall_fully_reactive_env_infinite_survival`), and state-reacting
+     arrival adversaries, verifying non-vacuity on concrete numbers (`concrete_infinite_survival_instance`), and
+     mapping exact failure boundaries for `β → 1⁻`, countable `Θ = ℕ` priors, reserve/jump deficits, and
+     countable `ℕ` alphabets (`binned_infinite_survival`, `finite_binning_blind_pair`).
    Still open in detection and survival: exact viability kernels for general nonlinear multi-component interaction,
-   continuous-state / infinite-alphabet observation laws without finite-alphabet reductions, and empirical
+   continuous-state / nonparametric infinite-alphabet observation laws without fixed finite binning, and empirical
    validation on real systems.
 
-## Classification of results (2026-12-06)
+## Classification of results (2026-12-08)
 
-The statement count (2039) measures formalisation, not discovery: it includes supporting lemmas,
+The statement count (3473) measures formalisation, not discovery: it includes supporting lemmas,
 intermediate steps and textbook mathematics. Every module falls into one of four kinds. The assignment
 is the author's judgement and has not been checked against the literature exhaustively; "known" below
 means the mathematics is published, and the contribution is only the Lean proof.
 
 | Kind | What it establishes | Modules |
 |---|---|---|
-| **1. Known mathematics, formalised** | Published results, proved in Lean | `Statistics/*` (Hoeffding, Bennett, Chernoff–KL, Poisson bounds, Ville); `Classical/` Consensus, Homeostasis, Variety, ErrorThreshold, PriceFisher, TuringInstability, BarrierPricing (discrete), KuramotoTwo, KuramotoN, KuramotoLock, GoldenApprox, GoldenSharp, Hurwitz, Phyllotaxis, PowerLaw, EntropyProduction, Autocatalytic; `Dynamics/` LinearStability, VolumeContraction, JacobianContraction, Liouville, Bifurcation1D, HopfLinear, GrowthRate, SlowFast, SlowTracking, FastSlowFlow, InternalModel, ShiftAnnihilator, ControllerModel, InternalModelFeedback; `Information/` FiniteEntropy, MaxEntropy, CompressionCode, NoisyCapacity, NoisyCapacityGeneral, StochasticLimits, FreeEnergy, GoodRegulator, ControlEntropy, DataRate; `Resources/` MurrayLaw, MurrayGeneral, DivisionArea; `World/` IdentifyShannon, McMillan; `Architectures/FiveOrgan/` BrakeDelay* (including BrakeDelayDiverge), GoldenEdge, WaldUnbounded (general Wald identity) |
+| **1. Known mathematics, formalised** | Published results, proved in Lean | `Statistics/*` (Hoeffding, Bennett, Chernoff–KL, Poisson bounds, Ville); `Upstream/*` (379 modules ported from `PaperLib` and `TauCeti` under Apache-2.0; see `THIRD_PARTY_NOTICES.md`); `Classical/` Consensus, Homeostasis, Variety, ErrorThreshold, PriceFisher, TuringInstability, BarrierPricing (discrete), KuramotoTwo, KuramotoN, KuramotoLock, GoldenApprox, GoldenSharp, Hurwitz, Phyllotaxis, PowerLaw, EntropyProduction, Autocatalytic; `Dynamics/` LinearStability, VolumeContraction, JacobianContraction, Liouville, Bifurcation1D, HopfLinear, GrowthRate, SlowFast, SlowTracking, FastSlowFlow, InternalModel, ShiftAnnihilator, ControllerModel, InternalModelFeedback; `Information/` FiniteEntropy, MaxEntropy, CompressionCode, NoisyCapacity, NoisyCapacityGeneral, StochasticLimits, FreeEnergy, GoodRegulator, ControlEntropy, DataRate; `Resources/` MurrayLaw, MurrayGeneral, DivisionArea; `World/` IdentifyShannon, McMillan; `Architectures/FiveOrgan/` BrakeDelay* (including BrakeDelayDiverge), GoldenEdge, WaldUnbounded (general Wald identity) |
 | **2. Known tools, new statements** | Standard techniques applied to the project's own questions | `Core/ViabilityUndecidable` (halting reduction); `Classical/` SystemsMath, EscapeKernel, SurvivalSelection, ClassicalKernelBridges (Routh–Hurwitz + classical results bridged to viability kernels); `Information/` SensingRate, KnownStart, Scrambling, NoisyProbe, NoisyProbeBound, GrowthValue, Witness; `CrossScale/` DiffContrast, BlockConcentration, MarkovOrder, MarkovOrderK, FadingMemory; `Statistics/VilleTwoArm`; `Architectures/FiveOrgan/` WatcherKL, WatcherTest, WatcherSequential, WaldUnbounded (unbounded Watcher limits) |
-| **3. OWRV results** | Statements specific to open-world recursive viability | `Core/*` (except ViabilityUndecidable); `World/*` (except IdentifyShannon, McMillan): probabilistic sandwich, hazard mixtures, value and cost of identification, countable worlds; `Resources/*` (except Murray, DivisionArea): capacity cost, edge kernels, ClimbKernel, OverAdaptation, SlackHover, SlackKernel, SlackDecay, SlackFormula, DriftSigns, DecayGreedy, DecayValue, UpkeepConvex, UpkeepKernel, UpkeepFormula, UpkeepConvexFormula, shared reserves, DetectSurvive, ExpTail, ChangePoint, MultiChange, AgentChain, DetectNecessary, AnytimeDetect, ValueOfInfo, GrowState, AnytimeChain, Integrated, AdaptiveSense, Domains, Forever, IntegratedGrow, TwoStageSense, OpenWorldUnified, AdaptiveForever, CompositeNoisy, ChernoffLower, AdaptiveIdentify, GrandUnified, InfiniteSurvival; `CrossScale/` CrossScale, CrossScaleApprox, CrossScaleContract, CrossScaleHazard, CrossScaleLongRun, CrossScaleMarkov, CrossScaleTest, CrossScaleContrast; `Dynamics/` CoupledEndogenous, ModelRevision, MultiAgentEvolution, EvolutionaryTrap, AdaptiveCompression; `Information/` Compression, CompressionInfo, UsefulCompression; `Architectures/FiveOrgan/*` not listed above (the five-capacity agent as one architecture, including OpenWorld, OrganCount, JointViability, MaxSpend, Stacking, Nesting) |
+| **3. OWRV results** | Statements specific to open-world recursive viability | `Core/*` (except ViabilityUndecidable); `World/*` (except IdentifyShannon, McMillan): probabilistic sandwich, hazard mixtures, value and cost of identification, countable worlds; `Resources/*` (except Murray, DivisionArea): capacity cost, edge kernels, ClimbKernel, OverAdaptation, SlackHover, SlackKernel, SlackDecay, SlackFormula, DriftSigns, DecayGreedy, DecayValue, UpkeepConvex, UpkeepKernel, UpkeepFormula, UpkeepConvexFormula, shared reserves, DetectSurvive, ExpTail, ChangePoint, MultiChange, AgentChain, DetectNecessary, AnytimeDetect, ValueOfInfo, GrowState, AnytimeChain, Integrated, AdaptiveSense, Domains, Forever, IntegratedGrow, TwoStageSense, OpenWorldUnified, AdaptiveForever, CompositeNoisy, ChernoffLower, AdaptiveIdentify, GrandUnified, InfiniteSurvival, InfiniteSurvivalSharp; `CrossScale/` CrossScale, CrossScaleApprox, CrossScaleContract, CrossScaleHazard, CrossScaleLongRun, CrossScaleMarkov, CrossScaleTest, CrossScaleContrast; `Dynamics/` CoupledEndogenous, ModelRevision, MultiAgentEvolution, EvolutionaryTrap, AdaptiveCompression; `Information/` Compression, CompressionInfo, UsefulCompression; `Architectures/FiveOrgan/*` not listed above (the five-capacity agent as one architecture, including OpenWorld, OrganCount, JointViability, MaxSpend, Stacking, Nesting) |
 | **4. Empirical findings** | Pre-registered tests, not Lean | `analysis/` (see "Tests on real systems": most non-trivial real-system predictions failed) |
 
 **How the known mathematics connects to OWRV.** Only some kind-1 modules are used by an OWRV module. By
@@ -665,6 +693,7 @@ AdaptiveIdentify.lean   optional-stopping Bayesian identification; exact finite-
 UpkeepConvexFormula.lean exact greedy viability kernel for arbitrary convex non-decreasing upkeep at η = 0; sharp counterexamples for concave upkeep and convex upkeep with decay
 GrandUnified.lean       multi-attempt patrol confirmation + Stage-2 Envelope-Mixture-SR; grand unified open-world theorem; endogenous optimal cap and sensing-period design
 InfiniteSurvival.lean   Ionescu–Tulcea probability measure trajLaw on infinite trajectories ℕ → Ω; finite-prefix bridge; limiting infinite-horizon reactive-environment survival theorem ∃ π, ∀ E ∈ ℰ, P(SurviveForever) ≥ 1 − ε
+InfiniteSurvivalSharp.lean history-reactive post-change adversary upgrade; concrete non-vacuous numerical instance; sharp failure boundaries (β → 1⁻, countable Θ = ℕ prior, reserve/jump shortfalls); countable ℕ alphabet finite binning and blind-fiber obstruction
 BrakeDelayDiverge.lean  explicit divergence for every d ≥ 1 and k > kEdge d from impulse, basis and nonzero constant starts; decaying nonzero starts for d ≥ 2
 McMillan.lean           Karush–McMillan inequality for arbitrary uniquely decodable codes over finite alphabets
 NoisyCapacityGeneral.lean general non-uniform prior Fano–Shannon converse and BSC(ε) random-coding achievability with Gallager cutoff factor
@@ -962,6 +991,7 @@ an adaptive state-reacting arrival adversary, and component retirement (`retire_
 indefinite-viability theorem (`unified_open_world`, `inst_open_world`, `inst_open_world_satisfiable`) (1832
 statements, 0 `sorryAx`; the earlier 1775 lines unchanged).
 On 2026-12-06, 14 further modules (207 statements) closed the remaining theoretical items across Open Questions 1, 4, 5, 6, 7 and 8 and lifted finite-prefix risk bounds to a genuine infinite-horizon probability space: `AdaptiveForever` (anytime two-stage sensing with unaligned changes across indefinitely many changes), `CompositeNoisy` (general Chernoff exponents `s ∈ (0, 1)`, uncountable pre-change dominating envelopes `μ ≤ q`, and noisy stochastic hidden-type inference), `ChernoffLower` (tight Chernoff–Stein converse for batch and arbitrary randomized sequential stopping rules), `AdaptiveIdentify` (optional-stopping Bayesian identification and uncountable `[0, 1]` impossibility / `ε`-net identification), `UpkeepConvexFormula` (exact greedy viability kernel for arbitrary convex non-decreasing upkeep at `η = 0`, plus counterexamples for concave upkeep and convex upkeep with decay), `GrandUnified` (multi-attempt patrol confirmation + Stage-2 Envelope-Mixture-SR and endogenous optimal cap/period design), `InfiniteSurvival` (Ionescu–Tulcea probability measure `trajLaw` on `ℕ → Ω` and the limiting theorem `exists_policy_forall_env_infinite_survival`), `BrakeDelayDiverge` (explicit divergence from impulse, basis and constant starts for all `d ≥ 1, k > kEdge d`), `McMillan` (Karush–McMillan inequality for uniquely decodable codes), `NoisyCapacityGeneral` (non-uniform prior Fano converse and BSC random-coding achievability), `StochasticLimits` (exact `TwoSpeed` EMA stationary variance and `GrowthValue` weak LLN), `WaldUnbounded` (measure-theoretic unbounded Wald's identity and unbounded sequential Watcher limits), `InternalModelFeedback` (closed-loop Francis–Wonham necessity and constructive robust tracking), and `ClassicalKernelBridges` (2×2 and 3×3 Routh–Hurwitz criteria plus direct `Kern` bridges for seven classical systems) (2039 statements, 0 `sorryAx`; the earlier 1832 lines unchanged).
+On 2026-12-08, `InfiniteSurvivalSharp` (18 statements) upgraded the infinite-horizon theorem to a fully history-reactive post-change adversary, added a concrete non-vacuous instance, and sharpened the failure boundaries (vanishing separation, countable `Θ = ℕ` priors, reserve and jump shortfalls, finite binning on `ℕ`) (2057 statements, 0 `sorryAx`; the earlier 2039 lines unchanged). Then 47 modules ported from `google-deepmind/formal-papers` (`PaperLib`) and `TauCetiProject/TauCeti` under Apache-2.0, plus four OWRV bridge modules, were added: the 1,369 ported statements cover measure-theoretic martingales and path laws, Ville/e-process sequential statistics and change-point detection, viability and control-barrier theory, Fenichel slow-manifold theory, Kuramoto continuum locking, and finite Markov-game/Blackwell-optimality theory; the 47 bridge statements connect those results to the `OWRV.*` viability kernels, classical systems, infinite-survival agent, and Markov-game viability world (3473 statements, 0 `sorryAx`; the earlier 2057 lines unchanged). Attribution and the exact source mapping for every ported file are in `THIRD_PARTY_NOTICES.md`.
 
 Experiments:
 

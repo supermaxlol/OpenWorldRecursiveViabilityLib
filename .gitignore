@@ -3,3 +3,6 @@ build/
 *.olean
 .DS_Store
 __pycache__/
+
+# Large public datasets (hashes/sources in DATA.md)
+analysis/real_yeast_pairs/data/

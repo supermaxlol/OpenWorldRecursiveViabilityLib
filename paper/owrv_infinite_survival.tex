@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\id}[1]{\texttt{#1}}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\emergencystretch=1.5em
+
+\title{Infinite-Horizon Stochastic Viability Against\\Reactive Open-World Environments}
+\author{Shehzad Ahmed}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When can an adaptive agent stay inside a safe region forever while its world changes, new components arrive, resources run tight, and observations remain noisy? Previous results in the Open-World Recursive Viability (OWRV) framework bounded the probability of failure over any finite number of regime changes. A family of finite-horizon bounds does not, by itself, construct a probability space over infinite trajectories or establish an infinite-horizon survival law.
+
+This paper closes that gap and maps the exact boundaries of the resulting guarantee. We build the Ionescu--Tulcea probability measure on infinite observation streams $\N \to \Omega$ for arbitrary history-dependent transition laws. We prove that finite-horizon backward recursions agree exactly with expectations under this infinite-trajectory measure. Using that bridge, we construct a single policy $\pi$---fixed before the run begins---that achieves
+\[
+  \exists \pi,\quad \forall E \in \cE,\quad \Prob_{\pi, E}(\text{survive forever}) \ge 1 - \varepsilon
+\]
+across a class $\cE$ of reactive open-world environments. Each environment $E \in \cE$ has three distinct degrees of freedom. Before each change, it picks any history-dependent observation law below a known envelope. At the exact moment of change, it reads the entire past trajectory and picks any candidate post-change regime. At every physical step, it reads the agent's current state and clock and decides which hidden-type component arrives. On every surviving trajectory, the agent stays inside its safe set forever. It tracks hidden types through belief updates alone, and it retires components when income drops.
+
+Four companion results sharpen this theorem. First, an explicit numerical example satisfies every hypothesis at once, proving non-vacuity. Second, tight Chernoff--Stein lower bounds match the upper-bound rate for every randomized batch or sequential rule. Third, sharp failure theorems map exactly where survival breaks: when separation vanishes, when prior floors disappear on countable hypothesis sets, when reserves or jump tolerances fall short, or when countable observation streams are compressed through fixed finite bins. Fourth, companion resource-allocation theorems cover optimal cap and sensing-period design as well as exact viability kernels for convex upkeep without decay. Every result in this paper is machine-checked in Lean~4 with Mathlib, using zero \id{sorry} and only the three standard axioms (\id{propext}, \id{Classical.choice}, \id{Quot.sound}).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+An adaptive agent rarely operates in a fixed, fully known world. Demand shifts at unpredictable times. Sensing costs scarce resources. Keeping internal capabilities alive also costs resources. New components can arrive during operation, carry hidden internal types, interact with existing components, and become unaffordable when conditions tighten.
+
+This paper studies one mathematical question inside that setting: \emph{under what conditions does there exist a single policy that keeps an agent viable forever with probability at least $1 - \varepsilon$, uniformly across a broad class of reactive environments?}
+
+\subsection{From Finite-Horizon Bounds to Infinite Trajectories}
+
+Earlier modules in the \id{OpenWorldRecursiveViabilityLib} library proved failure bounds over every finite prefix of $N$ regime changes. That is already useful, because a uniform bound over $N$ rules out blow-up on any fixed horizon. Still, it leaves a mathematical gap. Showing that failure over the first $N$ epochs is at most $\varepsilon$ for each $N$ does not build a single probability measure on the space $\N \to \Omega$ of infinite observation trajectories, nor does it show that the countable intersection of survival events has probability at least $1 - \varepsilon$.
+
+Here we close that gap directly. For any history-dependent transition kernel on a finite alphabet $\Omega$, we apply the Ionescu--Tulcea theorem to construct the genuine probability measure $\Prob_P$ on $\N \to \Omega$. We prove that expectations of prefix functions under $\Prob_P$ equal the finite-horizon backward recursion step for step (Theorem~\ref{thm:bridge}). Monotone continuity of probability then turns uniform finite-prefix bounds into an infinite-horizon survival theorem on $\N \to \Omega$ (Lemma~\ref{lem:cont} and Theorem~\ref{thm:main}).
+
+\subsection{Reading the Quantifiers Carefully}
+
+Our headline statement has the minimax form
+\begin{equation}\label{eq:headline}
+  \exists \pi,\quad \forall E \in \cE,\quad \Prob_{\pi, E}\!\left(\text{survive forever}\right) \ge 1 - \varepsilon.
+\end{equation}
+Two features of~\eqref{eq:headline} deserve explicit attention.
+
+First, the policy $\pi$ is chosen \emph{before} the environment $E$ is revealed. It depends only on the public class parameters (the risk budget $\varepsilon$, the dominating pre-change envelope, the candidate post-change family, the prior floor $p_{\min}$, and the separation constant $\beta < 1$). It never reads $E$. By contrast, the probability measure $\Prob_{\pi, E}$ depends on $E$, because each environment induces its own transition law on $\N \to \Omega$.
+
+Second, an environment $E \in \cE$ combines three distinct kinds of adversarial freedom. Keeping them separate avoids overstating what is proved:
+\begin{enumerate}
+  \item \textbf{History-reactive pre-change law.} Before change $i$, the environment draws each observation from a law $\mu_i(h, \cdot)$ that may depend on the entire past history $h$. The only constraint is a pointwise upper envelope $\mu_i(h, \omega) \le q_i(h, \omega)$, which covers an uncountable continuum of non-stationary laws.
+  \item \textbf{History-reactive post-change adversary.} At the exact instant of change $i$, the adversary $\mathrm{advPost}_i$ reads the full realized observation history up to that step and picks any candidate regime $\theta_0 \in \Theta$. This strictly strengthens the epoch-indexed sequence $\theta_0 : \N \to \Theta$ used in the earlier file \id{InfiniteSurvival.lean}.
+  \item \textbf{State- and clock-reacting component arrivals.} At every physical step, an arrival adversary $\mathrm{adv}$ reads the agent's current physical state and step clock and decides whether to offer a new component with a hidden type.
+\end{enumerate}
+
+\subsection{What These Theorems Do and Do Not Claim}
+
+Every result in this paper is a theorem about a mathematical model under stated assumptions. A machine-checked proof guarantees that the conclusion follows logically from the hypotheses. It does \emph{not} prove that a biological organism, a company, a bank, or an artificial system satisfies those hypotheses.
+
+In particular, the broader repository also studies a specific five-organ architecture (Memory, Watcher, Brake, Skin, Spotlight). That five-organ model is one testable hypothesis \emph{inside} the open-world recursive viability framework, not an assumption of the framework itself. In pre-registered empirical tests reported in the repository's \id{analysis/} directory, most real-system predictions of the five-organ hypothesis were falsified. Keeping the general viability mathematics separate from any particular biological or organizational architecture is essential.
+
+\subsection{Organization of the Paper}
+
+Section~\ref{sec:model} defines the observation process, the Ionescu--Tulcea trajectory measure, the envelope-mixture detector, and the coupled physical open-world agent. Section~\ref{sec:main} proves the exact prefix bridge and the infinite-horizon survival theorem against fully history-reactive adversaries. Section~\ref{sec:nonvac} constructs a concrete numerical model proving non-vacuity. Section~\ref{sec:converse} presents the tight Chernoff--Stein converse and the sharp failure boundaries, including countable observation alphabets. Section~\ref{sec:companion} summarizes the companion resource-economics results (multi-attempt adaptive sensing, endogenous optimal design, and exact convex-upkeep viability kernels). Section~\ref{sec:lit} places the work in the literature and states what remains open. Appendix~\ref{app:xref} maps every formal item to its verified Lean~4 identifier.
+
+\section{Formal Model}\label{sec:model}
+
+We combine two layers: an observation-and-detection layer running on infinite streams $\N \to \Omega$, and a physical open-world agent whose regime switches are triggered by the detector's alarms.
+
+\subsection{History-Dependent Trajectory Laws via Ionescu--Tulcea}
+
+Let $\Omega$ be a finite observation alphabet equipped with its discrete $\sigma$-algebra. We store finite observation histories in reverse chronological order as lists $h = [\omega_{n-1}, \dots, \omega_0] \in \Omega^*$. For any infinite stream $\omega : \N \to \Omega$ and any length $n \in \N$, write $\mathrm{prefix}_n(\omega) = [\omega(n-1), \dots, \omega(0)]$.
+
+A \emph{history-dependent transition law} is a map $P : \Omega^* \times \Omega \to \R$ satisfying $P(h, a) \ge 0$ and $\sum_{a \in \Omega} P(h, a) = 1$ for every history $h \in \Omega^*$. Each history $h$ defines a discrete probability measure on $\Omega$,
+\[
+  \kappa_P(h) = \sum_{a \in \Omega} P(h, a)\,\delta_a.
+\]
+Reading the coordinate prefix $(\omega(0), \dots, \omega(n))$ as a history list of length $n+1$ turns $\kappa_P$ into a Markov kernel $K_P(n)$ from $\Omega^{\{0, \dots, n\}}$ to $\Omega$. Applying the Ionescu--Tulcea theorem (\id{ProbabilityTheory.Kernel.trajMeasure} in Mathlib) to the initial law $\kappa_P([])$ and the kernel family $\{K_P(n)\}_{n \ge 0}$ produces a unique probability measure $\Prob_P$ on $(\N \to \Omega, \mathcal{F}_{\otimes})$.
+
+Alongside the measure $\Prob_P$, define the elementary finite-horizon backward expectation recursion $\mathrm{evalHist}_P(f, n, h)$ for any $f : \Omega^* \to \R$:
+\begin{align*}
+  \mathrm{evalHist}_P(f, 0, h) &= f(h), \\
+  \mathrm{evalHist}_P(f, n+1, h) &= \sum_{a \in \Omega} P(h, a)\,\mathrm{evalHist}_P(f, n, a :: h).
+\end{align*}
+
+\subsection{Epochs and Fully Reactive Environments}
+
+Time is partitioned into consecutive epochs $i = 0, 1, 2, \dots$. Epoch $i$ consists of $T_i \ge 1$ quiet pre-change sensing blocks followed by a post-change detection window of $W_i + 1$ sensing blocks. Its global starting step is
+\[
+  t_0 = 0, \qquad t_{i+1} = t_i + T_i + W_i + 1.
+\]
+Each global step $t \in \N$ has a unique coordinate $(i, k)$ with $t = t_i + k$ and $0 \le k < T_i + W_i + 1$.
+
+Let $\Theta$ be a finite set of candidate post-change regimes. For each epoch $i$, the model specifies:
+\begin{itemize}
+  \item a positive pre-change envelope $q_i : \Omega^* \times \Omega \to (0, \infty)$ (not required to sum to $1$; typically $\sum_\omega q_i(h, \omega) \ge 1$ so it can sit above many laws at once);
+  \item a family of positive candidate post-change laws $\nu_i : \Theta \times \Omega^* \times \Omega \to (0, \infty)$ with $\sum_\omega \nu_i(\theta, h, \omega) = 1$;
+  \item prior weights $\mathrm{pr}_i : \Theta \to [0, 1]$ with $\sum_{\theta \in \Theta} \mathrm{pr}_i(\theta) \le 1$ and a uniform floor $\mathrm{pr}_i(\theta) \ge p_{\min} > 0$.
+\end{itemize}
+
+\begin{definition}[Fully Reactive Environment]\label{def:env}
+A \emph{fully reactive environment} $E = (\mu, \mathrm{advPost}, \mathrm{adv})$ consists of:
+\begin{enumerate}
+  \item history-dependent pre-change laws $\mu_i : \Omega^* \times \Omega \to [0, 1]$ summing to $1$ and dominated by the envelope: $\mu_i(h, \omega) \le q_i(h, \omega)$ for all $i, h, \omega$;
+  \item a history-reactive post-change adversary $\mathrm{advPost} : \N \times \Omega^* \to \Theta$;
+  \item a state- and clock-reacting component arrival adversary $\mathrm{adv} : \mathrm{OSt}(Z) \to \mathrm{Option}(Z)$.
+\end{enumerate}
+Given $E$, the induced global step law $P_E = \mathrm{epochLawReactive}(T, W, \mu, \nu, \mathrm{advPost})$ sets, at any history $h$ of length $t_i + k$ ($0 \le k < T_i + W_i + 1$),
+\[
+  P_E(h, a) =
+  \begin{cases}
+    \mu_i(h, a), & \text{if } k < T_i, \\
+    \nu_i\!\left(\mathrm{advPost}_i(h_{\mathrm{chg}}),\, h,\, a\right), & \text{if } T_i \le k < T_i + W_i + 1,
+  \end{cases}
+\]
+where $h_{\mathrm{chg}}$ is the prefix of $h$ up to the exact change instant $t_i + T_i$.
+\end{definition}
+
+Notice how strong $\mathrm{advPost}$ is. During the quiet phase of epoch $i$, observations accumulate and drive the detector's internal statistic. At step $t_i + T_i$, $\mathrm{advPost}_i$ inspects the entire past stream---including all earlier epochs and every quiet observation of epoch $i$---and selects whichever post-change regime $\theta_0 \in \Theta$ it wishes. Because the agent's policy is deterministic given past observations and its initial state, $h_{\mathrm{chg}}$ also determines the agent's exact physical state at the change instant.
+
+\subsection{Envelope-Mixture Shiryaev--Roberts Detector}
+
+Inside epoch $i$, starting from the history $g$ before epoch $i$ and local state $M_0(\theta) = 0$, the detector maintains one Shiryaev--Roberts statistic $M(\theta)$ for every candidate $\theta \in \Theta$. With alarm scale $A_i > 0$ and decaying injection weights
+\[
+  w(A, t) = \frac{1}{A(t+1)(t+2)}, \qquad \mathrm{tail}(A, t) = \frac{1}{A(t+1)} = \sum_{u \ge t} w(A, u),
+\]
+observing $a \in \Omega$ after local epoch history $h$ updates every coordinate via the envelope denominator $q_i$:
+\[
+  M'(\theta) = \bigl(M(\theta) + w(A_i, |h|)\bigr)\,\frac{\nu_i(\theta, h \mathbin{+\!+} g, a)}{q_i(h \mathbin{+\!+} g, a)}.
+\]
+The detector fires an alarm as soon as the mixture statistic crosses $1$:
+\[
+  \mathrm{mixStat}(\mathrm{pr}_i, M) := \sum_{\theta \in \Theta} \mathrm{pr}_i(\theta)\, M(\theta) \ge 1.
+\]
+Epoch $i$ fails along trajectory $\omega$ (written $\mathrm{epochDetFail}_i(\omega)$) if the detector alarms early during the $T_i$ quiet steps (false alarm) or fails to alarm within the $W_i + 1$ post-change steps (miss). Otherwise, the detector returns a realized delay $d_i(\omega) \le W_i + 1$. The infinite-horizon survival event is
+\[
+  \mathrm{SurviveForever}(\pi) := \bigcap_{i=0}^\infty \bigl\{\omega \in \Omega^\N : \neg\,\mathrm{epochDetFail}_i(\omega)\bigr\}.
+\]
+
+\subsection{The Physical Open-World Agent}
+
+The physical agent carries state $s = (e, r, xs, t) \in \mathrm{OSt}(Z_c)$: unmet demand $e \in \R$, financial or energy reserve $r \in \R$, active component list $xs \in Z_c^*$, and step clock $t \in \N$. Its model $M$ specifies regime demands $v_i$, sensing periods $q^{\mathrm{sense}}_i + 1$, component caps $m_i$, income $G$, capacity upkeep $\kappa$, component upkeep $c \ge 0$, sensing cost $\sigma$, error tolerance $X$, a retirement rule $\mathrm{retire}_i$ enforcing $|\mathrm{retire}_i(xs)| \le m_i$, and component dynamics with hidden types.
+
+Each component state is a triple $(z, \theta_c, B)$ where $z$ is physical state, $\theta_c \in \Theta_c$ is a hidden type, and $B \subseteq \Theta_c$ is the agent's belief set. After taking action $a$ and seeing output $y = \mathrm{obs}(\theta_c, z, a)$, the belief updates strictly from $y$ by eliminating inconsistent types:
+\[
+  B' = \{\theta' \in B : \mathrm{obs}(\theta', z, a) = y\}.
+\]
+The component policy $\mathrm{polB}(B, z)$ reads only $(B, z)$ and is formally blind to $\theta_c$ (\id{polB\_blind}). On a three-type family with binary observations, a two-step belief policy stabilizes all three types, whereas no one-step binary rule can (\id{multistep\_beats\_onestep}).
+
+At every physical step, the agent retires components down to $\mathrm{kept} = \mathrm{retire}_{\mathrm{idx}}(xs)$, updates unmet demand and reserve, advances every kept component under coupling input $\mathrm{inp}(\mathrm{kept})$, and admits a newcomer from $\mathrm{adv}(s)$ if $|\mathrm{kept}| < m_{\mathrm{idx}}$. A sensing block runs $q^{\mathrm{sense}}_i$ non-sensing steps followed by one sensing step (costing $\sigma$). Let $B_0(\mathrm{idx}, k, v) = G(v) - \kappa k - c\, m_{\mathrm{idx}}$ be step surplus at full cap, and let
+\[
+  a_i = (q^{\mathrm{sense}}_i + 1)\,B_0(i, v_i, v_i) - \sigma, \qquad
+  b_i = (q^{\mathrm{sense}}_i + 1)\,B_0(i, v_i, v_{i+1}) - \sigma
+\]
+be the matched and blind block surpluses. The safe set is
+\[
+  K_o = \bigl\{s \in \mathrm{OSt} : |s.e| \le X,\; s.r \ge 0,\; \forall x \in s.xs,\; x \in S.K\bigr\}.
+\]
+
+\section{Main Infinite-Horizon Survival Theorems}\label{sec:main}
+
+\subsection{Exact Bridge Between Infinite Measure and Finite Recursion}
+
+Our first theorem verifies that integrals over the Ionescu--Tulcea probability space agree identically with finite-horizon backward expectations.
+
+\begin{theorem}[Prefix-Integral Bridge; \id{trajLaw\_prefix\_integral}, \id{trajLaw\_prefix\_set}]\label{thm:bridge}
+Let $P : \Omega^* \times \Omega \to \R$ be any history-dependent transition law on finite $\Omega$. For every $n \in \N$ and every $f : \Omega^* \to \R$,
+\[
+  \int_{\Omega^\N} f(\mathrm{prefix}_n(\omega))\,d\Prob_P(\omega) = \mathrm{evalHist}_P(f, n, []).
+\]
+In particular, for every decidable prefix event $\mathrm{Bad} : \Omega^* \to \mathrm{Prop}$,
+\[
+  \Prob_P\bigl(\{\omega : \mathrm{Bad}(\mathrm{prefix}_n(\omega))\}\bigr)
+    = \mathrm{evalHist}_P(\mathbf{1}_{\mathrm{Bad}}, n, []).
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+We induct on $n$. For $n = 0$, both sides equal $f([])$. For $n = 1$, pushing $\Prob_P$ forward by $\omega \mapsto \omega(0)$ recovers $\kappa_P([])$ (\id{trajLaw\_map\_zero}). For $n = m + 2$, the law of $(\mathrm{frestrictLe}_m(\omega), \omega(m+1))$ equals the composition product $(\Prob_P \circ \mathrm{frestrictLe}_m^{-1}) \otimes K_P(m)$ by Mathlib's Ionescu--Tulcea marginal property. Disintegrating the integral over the last coordinate reduces the $(m+2)$-step integral to the $(m+1)$-step integral of $h' \mapsto \sum_a P(h', a) f(a :: h')$, which equals $\mathrm{evalHist}_P(f, m+2, [])$ by the induction hypothesis and \id{evalHist\_step}.
+\end{proof}
+
+Monotone continuity of probability measures then lifts uniform finite-prefix bounds directly to countable intersections.
+
+\begin{lemma}[Continuity from Below; \id{infinite\_survival\_of\_prefix\_bound}]\label{lem:cont}
+Let $\mu$ be a probability measure on any measurable space, and let $\{\mathrm{FailUpTo}_N\}_{N \ge 0}$ be a monotone increasing sequence of measurable sets with $\mu(\mathrm{FailUpTo}_N) \le \varepsilon \in [0, 1]$ for all $N$. Then
+\[
+  \mu\!\left(\bigcap_{N=0}^\infty \mathrm{FailUpTo}_N^c\right) \ge 1 - \varepsilon.
+\]
+\end{lemma}
+
+\subsection{Per-Epoch Risk Under a History-Reactive Post-Change Adversary}
+
+The key technical step is bounding $\Prob_{P_E}(\mathrm{epochDetFail}_i)$ when $\mathrm{advPost}_i$ chooses $\theta_0$ after observing the entire quiet phase.
+
+\begin{theorem}[Per-Epoch Bound; \id{trajLaw\_epochDetFail\_reactive\_le}]\label{thm:per-epoch}
+Fix epoch $i$, alarm threshold $A_i > 0$, Chernoff exponent $s_i > 0$, prior floor $p_{\min} > 0$, and separation constant $\beta_i \ge 0$. Suppose that for all $h, \omega, \theta$, $\mu_i(h, \omega) \le q_i(h, \omega)$, $\mathrm{pr}_i(\theta) \ge p_{\min}$, $\sum_\theta \mathrm{pr}_i(\theta) \le 1$, and
+\[
+  \sum_{\omega \in \Omega} q_i(h, \omega)^{s_i}\,\nu_i(\theta, h, \omega)^{1 - s_i} \le \beta_i.
+\]
+Then for every history-reactive post-change adversary $\mathrm{advPost}$,
+\[
+  \Prob_{P_E}\bigl(\mathrm{epochDetFail}_i\bigr)
+    \le \frac{1}{A_i}
+      + \beta_i^{W_i + 1}\!\left(\frac{A_i}{p_{\min}}(T_i + 1)(T_i + 2)\right)^{s_i}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Because $\mathrm{epochDetFail}_i$ depends only on $\mathrm{prefix}_{t_{i+1}}(\omega)$, Theorem~\ref{thm:bridge} expresses its probability as $\mathrm{evalHist}_{P_E}$ over $t_i + T_i + W_i + 1$ steps. Splitting off the first $t_i$ steps reduces the goal to a uniform bound conditional on any pre-epoch history $g$ of length $t_i$.
+
+Inside epoch $i$, we prove by backward induction on the remaining quiet steps $T \in \{0, \dots, T_i\}$ that the conditional failure probability from local state $(h, M)$ with $|h| + T = T_i$ is at most
+\[
+  \mathrm{mixStat}(\mathrm{pr}_i, M) + \mathrm{tail}(A_i, |h|)
+    + \frac{\beta_i^{W_i + 1}}{\bigl(p_{\min}\,w(A_i, |h| + T)\bigr)^{s_i}}.
+\]
+At $T = 0$ (the change instant), the history $h_{\mathrm{chg}} = h \mathbin{+\!+} g$ has length $t_i + T_i$. Throughout the next $W_i + 1$ steps, taking the prefix of length $t_i + T_i$ stays fixed at $h_{\mathrm{chg}}$, so $\theta_0 := \mathrm{advPost}_i(h_{\mathrm{chg}})$ stays constant across the entire post-change window. Applying the Chernoff miss bound (\id{env\_miss\_first}) to this fixed $\theta_0$ gives at most $\beta_i^{W_i + 1} / (\mathrm{pr}_i(\theta_0)\,w(A_i, |h|))^{s_i}$, which is bounded by replacing $\mathrm{pr}_i(\theta_0)$ with $p_{\min}$---eliminating all dependence on $\mathrm{advPost}_i$.
+
+For the quiet step $T + 1$, the additive miss term does not depend on the next observation $a$. Under any dominated pre-change law $\mu_i \le q_i$, the envelope-mixture supermartingale inequality (\id{envStat\_step}) yields
+\[
+  \sum_{a \in \Omega} \mu_i(h \mathbin{+\!+} g, a)\,\mathrm{mixStat}(\mathrm{pr}_i, M'_a)
+    \le \mathrm{mixStat}(\mathrm{pr}_i, M) + w(A_i, |h|),
+\]
+and the telescoping identity $w(A_i, |h|) + \mathrm{tail}(A_i, |h| + 1) = \mathrm{tail}(A_i, |h|)$ closes the induction. Evaluating at $h = []$ and $M = 0$ gives the stated bound.
+\end{proof}
+
+\subsection{Uniform Infinite-Horizon Survival}
+
+Combining Theorem~\ref{thm:per-epoch}, Lemma~\ref{lem:cont}, and the physical certificate \id{certO} yields the main theorem.
+
+\begin{theorem}[Infinite-Horizon Survival Against Fully Reactive Adversaries; \id{exists\_policy\_forall\_fully\_reactive\_env\_infinite\_survival}]\label{thm:main}
+Let $\varepsilon \in (0, 1]$, $s > 0$, $p_{\min} > 0$, $\beta \in [0, 1)$, and quiet lengths $T_i \ge 1$ be given. Suppose the envelopes $q_i > 0$, candidate laws $\nu_i > 0$, and priors $\mathrm{pr}_i$ satisfy $\mathrm{pr}_i(\theta) \ge p_{\min}$, $\sum_\theta \mathrm{pr}_i(\theta) \le 1$, and uniform Chernoff separation
+\[
+  \sum_{\omega \in \Omega} q_i(h, \omega)^s\,\nu_i(\theta, h, \omega)^{1 - s} \le \beta \qquad (\forall i, \theta, h).
+\]
+Then there exists a single policy $\pi = (A_i, W_i)$---independent of the environment---such that for \emph{every} fully reactive environment $E = (\mu, \mathrm{advPost}, \mathrm{adv})$ dominated by $q$, and every physical open-world agent model $M$ driven by $E.\mathrm{adv}$ whose belief-invariant set $C$, retirement rule, tolerance, and reserves satisfy
+\begin{align*}
+  (W_i + 1)(q^{\mathrm{sense}}_i + 1)|v_{i+1} - v_i| &\le X, \\
+  a_i \ge 0, \qquad T_i a_i + k b_i &\ge 0 \quad (\forall\, 0 \le k \le W_i + 1),
+\end{align*}
+starting from any safe invariant state $s_0 \in Y_o(M, C_b(C))$, we have both:
+\begin{enumerate}
+  \item \textbf{Infinite-horizon survival probability:}
+  \[
+    \Prob_{P_E}\bigl(\mathrm{SurviveForever}(\pi)\bigr) \ge 1 - \varepsilon;
+  \]
+  \item \textbf{Pathwise physical viability forever:} on every trajectory $\omega \in \mathrm{SurviveForever}(\pi)$ and in every epoch $i \in \N$, the physical agent remains inside $K_o$ at every quiet, blind, and post-alarm step of epoch $i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Set $A_i = 2^{i+2} / \varepsilon$. Because $\beta < 1$, for each $i$ we can choose $W_i \in \N$ large enough that
+\[
+  \beta^{W_i + 1}\!\left(\frac{A_i}{p_{\min}}(T_i + 1)(T_i + 2)\right)^s \le \frac{\varepsilon}{2^{i+2}}.
+\]
+Note that $(A_i, W_i)$ depends only on $(\varepsilon, p_{\min}, s, \beta, T_i)$. For any dominated $E$, Theorem~\ref{thm:per-epoch} bounds each epoch's failure probability by $\varepsilon \cdot 2^{-(i+1)}$. Summing over $i < N$ bounds $\Prob_{P_E}(\bigcup_{i < N} \mathrm{epochDetFail}_i) \le \varepsilon$ for every $N$. Lemma~\ref{lem:cont} gives part~(1). For part~(2), every $\omega \in \mathrm{SurviveForever}(\pi)$ satisfies $d_i(\omega) \le W_i + 1$ for all $i$, so the deterministic variable-window certificate \id{certO} and \id{runV\_safe} keep every step of every epoch inside $K_o$.
+\end{proof}
+
+\section{Non-Vacuity: An Explicit Numerical Instance}\label{sec:nonvac}
+
+A theorem with many hypotheses risks being vacuously true if no concrete system satisfies its detection and physical constraints at the same time. Notice one subtle coupling in Theorem~\ref{thm:main}: the physical reserve condition $T_i a_i + k b_i \ge 0$ often requires $T_i$ to grow with $W_i$, whereas choosing $W_i$ in Theorem~\ref{thm:main} depends on $T_i$.
+
+We resolve that coupling explicitly on a concrete model with zero abstract assumptions left open. Take:
+\begin{itemize}
+  \item binary observations $\Omega = \mathrm{Bool}$ and two candidate post-change regimes $\Theta = \mathrm{Fin}\ 2$;
+  \item constant pre-change envelope $q(\cdot) = 9/16$, covering the uncountable history-dependent family of pre-change laws with $\mu_i(h, \mathrm{true}) \in [7/16, 9/16]$;
+  \item post-change laws $\nu(0) = (1/16, 15/16)$ and $\nu(1) = (15/16, 1/16)$, with uniform prior $\mathrm{pr} = (1/2, 1/2)$ ($p_{\min} = 1/2$);
+  \item boom/bust physical agent \id{instO} oscillating around the exact $3$-component breakeven demand $3/20$: $v_i = 3/20 + \delta_i$ in even epochs (cap $m_i = 3$) and $v_i = 3/20 - \delta_i$ in odd epochs (cap $m_i = 1$), with income $G(w) = 1/2 + 2w$, $\kappa = 1$, $c = 1/5$, $\sigma = 1/10$, $X = 1$, sensing every second step ($q^{\mathrm{sense}} = 1$), retirement $\mathrm{take}(m_i)$, and $3$-type hidden components requiring $2$-step binary belief inference.
+\end{itemize}
+
+At $s = 1/2$, both candidate regimes satisfy the elementary bound
+\[
+  \sum_{b \in \mathrm{Bool}} \sqrt{q(b)\,\nu(\theta, b)}
+    = \frac{3}{4}\cdot\frac{1}{4} + \frac{3}{4}\sqrt{\frac{15}{16}}
+    \le \frac{3}{16} + \frac{3}{4} = \frac{15}{16} < 1.
+\]
+Setting $T_i = 3(W_i + 1)$ gives a square-root penalty that grows only linearly in $k = W_i + 1$, while $(15/16)^k$ decays exponentially: by Bernoulli's inequality, $k \le 31 (32/31)^k$, hence $(15/16)^k k \le 31 (30/31)^k$. Picking $W_i$ monotonically non-decreasing so that $(30/31)^{W_i + 1}$ absorbs the linear factor and setting $\delta_i = \frac{1}{10(W_i + 1)}$ simultaneously discharges every detection and physical condition.
+
+\begin{theorem}[Concrete Non-Vacuous Instance; \id{concrete\_infinite\_survival\_instance}]\label{thm:concrete}
+For every $\varepsilon \in (0, 1]$, there exist explicit schedules $(A_i, W_i, T_i, \delta_i)$ with $A_i > 0$ and $\delta_i > 0$ such that for \emph{every} fully reactive environment $E$ with $\mu_i(h, \mathrm{true}) \in [7/16, 9/16]$, arbitrary history-reactive $\mathrm{advPost} : \N \times \mathrm{Bool}^* \to \mathrm{Fin}\ 2$, and arbitrary state-reacting arrival adversary offering $3$-type newcomers $((0, \mathrm{true}), \theta_c, \mathrm{univ})$:
+\begin{enumerate}
+  \item $\Prob_{P_E}(\mathrm{SurviveForever}) \ge 1 - \varepsilon$ on $\N \to \mathrm{Bool}$; and
+  \item every surviving trajectory keeps the boom/bust open-world agent starting from $(0, 0, [], 0)$ inside $K_o$ at every step of every epoch forever.
+\end{enumerate}
+\end{theorem}
+
+By contrast, removing component retirement makes every odd (bust) epoch fatal whenever the agent holds the $3$ components acquired during a boom (\id{inst\_no\_retire\_fails}).
+
+\section{Tight Converses and Sharp Failure Boundaries}\label{sec:converse}
+
+We now show that the core assumptions of Theorem~\ref{thm:main} are not artifacts of the proof technique: removing each one breaks the guarantee in a precise, quantitative way.
+
+\subsection{Tight Chernoff--Stein Converse for Batch and Sequential Rules}
+
+For two distinct positive i.i.d.\ distributions $\mu \ne \nu$ on finite $\Omega$, define the Chernoff function $Z(s) = \sum_\omega \mu(\omega)^{1-s}\nu(\omega)^s$ and the exponentially tilted law $Q_s(\omega) = \mu(\omega)^{1-s}\nu(\omega)^s / Z(s)$.
+
+\begin{theorem}[Optimal Chernoff Exponent and Sequential Converse; \id{chernoff\_opt\_exists}, \id{chernoff\_lower\_batch}, \id{chernoff\_lower\_seq}, \id{chernoff\_exponent\_tight}]\label{thm:chernoff}
+Let $\mu \ne \nu$ be strictly positive probability distributions on finite $\Omega$.
+\begin{enumerate}
+  \item There exists $s^* \in (0, 1)$ such that $\E_{Q_{s^*}}[\log(\nu/\mu)] = 0$ and $Z(s^*) \le Z(s)$ for all $s \in \R$.
+  \item Let $V = \mathrm{Var}_{Q_{s^*}}(\log(\nu/\mu)) > 0$. For every $n \ge 1$ and every randomized sequential stopping rule $\mathrm{stop} : \Omega^* \to [0, 1]$ (as well as every randomized batch test $f : \Omega^* \to [0, 1]$),
+  \[
+    \frac{1}{2}\exp\!\left(-\sqrt{2 n V}\right) Z(s^*)^n
+      \le \Prob_{\mu^n}(\text{alarm}) + \Prob_{\nu^n}(\text{no alarm}).
+  \]
+  \item Consequently, for every $\eta > 0$ and all sufficiently large $n$, every randomized sequential rule has total error at least $(Z(s^*) e^{-\eta})^n$, matching the upper-bound rate $Z(s^*)^n$ of \id{CompositeNoisy.lean} up to arbitrarily small $\eta$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Zero and Vanishing Separation (\texorpdfstring{$\beta \to 1^-$}{beta -> 1-})}
+
+When pre- and post-change laws coincide ($\mu = \nu$), $Z(s) = 1$ for every $s$, and every sequential stopping rule suffers total error $1$ and worst-case error at least $1/2$ at every horizon $n$ (\id{zero\_separation\_floor}). More quantitatively, for arbitrary history-dependent laws with per-step Bhattacharyya overlap $\sum_\omega \sqrt{\mu(h, \omega)\nu(h, \omega)} \ge \rho \in (0, 1)$, any randomized adaptive sensing-and-switching policy using at most $W$ observations to achieve total error at most $\varepsilon \in (0, 1/2)$ must obey (\id{vanishing\_separation\_window\_lower})
+\[
+  W \ge \frac{\log\bigl(1 / (2\varepsilon)\bigr)}{2\log(1/\rho)}.
+\]
+As $\rho \to 1^-$, no fixed observation budget $M$ suffices: for every $M \in \N$ and $\varepsilon \in (0, 1/2)$, setting $\rho_0 = (2\varepsilon)^{1/(2(M+1))} \in (0, 1)$ ensures that whenever $\rho \in (\rho_0, 1)$, every valid adaptive policy using at most $M$ observations has total error strictly above $\varepsilon$ (\id{vanishing\_separation\_blowup}).
+
+\subsection{Disappearing Prior Floor on Countable \texorpdfstring{$\Theta = \N$}{Theta = N}}
+
+Theorem~\ref{thm:main} requires a uniform positive prior floor $\mathrm{pr}_i(\theta) \ge p_{\min} > 0$, which forces $\Theta$ to be finite. On $\Theta = \N$, every non-negative prior with partial sums at most $1$ satisfies $\exists \theta < N,\; \mathrm{pr}(\theta) \le 1/N$ for every $N \ge 1$ (\id{countable\_prior\_floor\_vanishes}). Therefore, for any fixed window $W$, threshold $A > 0$, separation $\beta > 0$, exponent $s > 0$, and target $\delta > 0$, there exists a hypothesis $\theta_0 \in \N$ whose miss-bound penalty exceeds $\delta$:
+\[
+  \beta^{W+1}\!\left(\frac{A}{\mathrm{pr}(\theta_0)}\right)^s > \delta \qquad (\text{\id{countable\_prior\_window\_unbounded}}).
+\]
+Without a finite candidate set or extra structural assumptions tying window length to hypothesis index, a uniform window bound across all $\theta \in \N$ is impossible.
+
+\subsection{Physical Resource and Jump-Tolerance Thresholds}
+
+Detection guarantees cannot rescue a physically under-resourced agent:
+\begin{itemize}
+  \item \textbf{Reserve deficit (\id{reserve\_deficit\_breaks\_viability}):} If matched block surplus is negative ($a_i < 0$) and the agent holds $m_i$ components without retirement, then even with \emph{zero} detection delay ($d = 0$), holding regime $i$ eventually exhausts the reserve and exits $K_o$.
+  \item \textbf{Excessive jump (\id{jump\_exceeds\_tolerance\_breaks\_viability}):} If $v_{i+1} > v_i$, $s.e \ge 0$, and $d(q^{\mathrm{sense}}_i + 1)(v_{i+1} - v_i) > X$, then $d$ blind sensing blocks push unmet demand strictly past $X$, exiting $K_o$ regardless of detector accuracy or reserve.
+\end{itemize}
+
+\subsection{Countable Observation Alphabets (\texorpdfstring{$\N$}{N}): Finite Binning vs.\ Blind Fibers}
+
+How restrictive is the finite-alphabet assumption on $\Omega$? We prove both sides of the answer for countable raw observations $n \in \N$.
+
+Given any finite quantizer (binning) $\varphi : \N \to \mathrm{Fin}\ K$, push a summable weight function $P : \N \to [0, \infty)$ forward by
+\[
+  (\varphi_* P)(k) = \sum_{n \in \N} \mathbf{1}_{\varphi(n) = k}\, P(n).
+\]
+This pushforward preserves non-negativity, total mass $1$, and pointwise envelope domination $P \le Q \implies \varphi_* P \le \varphi_* Q$ (\id{pushLaw\_nonneg}, \id{pushLaw\_sum}, \id{pushLaw\_mono}).
+
+\begin{theorem}[Countable Alphabet Reduction and Exact Binning Obstruction; \id{binned\_infinite\_survival}, \id{finite\_binning\_blind\_pair}]\label{thm:binning}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Positive reduction:} Whenever raw $\N$-valued envelopes $q_{\mathrm{raw}}$ and candidate laws $\nu_{\mathrm{raw}}$ push forward under $\varphi : \N \to \mathrm{Fin}\ K$ to positive binned laws with uniform Chernoff separation $\beta < 1$, there exists a single policy on $\mathrm{Fin}\ K$ achieving infinite-horizon survival probability at least $1 - \varepsilon$ and eternal physical viability across every dominated reactive $\N$-alphabet environment.
+  \item \textbf{Exact obstruction:} Conversely, for \emph{every} $K \in \N$ and \emph{every} finite binning $\varphi : \N \to \mathrm{Fin}\ K$, there exist two strictly positive, distinct probability distributions $\mu \ne \nu$ on $\N$ such that $\varphi_* \mu = \varphi_* \nu$. Hence for every $s \in (0, 1)$, $Z_{\varphi_*\mu, \varphi_*\nu}(s) = 1$, and every sequential stopping rule reading through $\varphi$ suffers worst-case error at least $1/2$ at every horizon $n$.
+\end{enumerate}
+\end{theorem}
+
+The proof of part~(2) is short and sharp: by the pigeonhole principle on $\mathrm{Fin}(K+1) \to \mathrm{Fin}\ K$, some distinct pair $a \ne b$ shares a bin $\varphi(a) = \varphi(b)$. Starting from the geometric law $\mu(n) = 2^{-(n+1)}$, shifting mass $\frac{1}{2}\mu(a)$ from $a$ to $b$ produces a strictly positive law $\nu \ne \mu$ that is completely invisible to $\varphi$.
+
+\section{Companion Results on Adaptive Sensing and Resource Economics}\label{sec:companion}
+
+Three companion modules in \id{OpenWorldRecursiveViabilityLib} round out the mathematical architecture around Theorem~\ref{thm:main}.
+
+\subsection{Observation-Adaptive Sensing and Multi-Attempt Confirmation}
+
+Fixed periodic sensing faces a rigid trade-off: sensing frequently drains reserves during long quiet spells, while sensing rarely leaves too few post-change observations before the error deadline. \id{TwoStageSense.lean} proves that a two-stage adaptive policy---patrolling slowly and escalating to burst checks upon an alert observation---strictly beats \emph{every} fixed sensing period on a concrete model (\id{adaptive\_beats\_all\_fixed}).
+
+\id{GrandUnified.lean} upgrades this design to $K$ consecutive post-change confirmation attempts (\id{multiPost\_bound}), driving miss probability down exponentially as $(\mathrm{len} \cdot q_m)^K$ even at constant per-attempt miss rate $q_m < 1$, and links Stage-2 confirmation to the envelope-mixture Shiryaev--Roberts detector (\id{srAttempt\_bound}). Its capstone \id{grand\_unified\_open\_world} combines multi-attempt two-stage sensing, envelope-mixture change detection, physical open-world retirement with belief-inferred types, and noisy stochastic newcomer identification inside one unified $\le \varepsilon$ risk budget.
+
+\subsection{Endogenous Optimal Design}
+
+Rather than fixing the component cap $m$ and patrol period $q$ exogenously, \id{GrandUnified.lean} solves the net-surplus design problem
+\[
+  (m^*, q^*) = \arg\max_{m,\, q} \Bigl[\,\underbrace{(b - c)m - \gamma m^2}_{\mathrm{compSurplus}(m)} + \underbrace{g_0 - \frac{\sigma}{q + 1}}_{\mathrm{patrolNet}(q)}\,\Bigr]
+\]
+subject to $m \le m_{\max}$ and the error-deadline constraint $(q + 1) K_{\mathrm{need}} \Delta \le X$ (\id{optimal\_cap\_formula}, \id{optimal\_period}, \id{optimal\_design}). The discrete optimal cap $m^*$ is the nearest integer to $(b - c)/(2\gamma)$ clipped at $m_{\max}$, and the unique optimal period $q^*$ is the largest integer satisfying the error deadline. This optimality result holds strictly for these specified surplus and constraint forms; it is not claimed as a universal law of biological or economic organizations.
+
+\subsection{Exact Viability Kernel for Convex Upkeep Without Decay}
+
+In resource-constrained capacity adjustment, \id{UpkeepConvexFormula.lean} characterizes the exact viability kernel for arbitrary convex, non-decreasing upkeep functions $c$ on $[0, v]$ when error decay $\eta = 0$ (\id{convex\_iff}, \id{convex\_cheap\_iff}): a state $(e, R, \rho)$ lies in the viability kernel if and only if $|e| \le X$, $R \ge 0$, and the greedy climb stays within $X$ at every step. Crucially, the file also proves that both hypotheses are individually necessary:
+\begin{itemize}
+  \item \textbf{Concave upkeep breaks greedy optimality at $\eta = 0$} (\id{concave\_greedy\_fails}): under $c(r) = \min(4r, 1)$, waiting one step and buying in a lump keeps $(0, 0, 0)$ viable, while the greedy policy stalls and exits $|e| \le 2$ at step~$4$.
+  \item \textbf{Positive decay breaks greedy optimality even for strictly convex upkeep} (\id{convex\_decay\_greedy\_fails}): under $c(r) = r^2$ and $\eta = 2/3$, postponing purchase keeps $(-3, 0, 1/2)$ viable in $2$ steps, while the greedy policy exits $|e| \le 3$ at step~$3$.
+\end{itemize}
+
+\section{Related Work and Open Problems}\label{sec:lit}
+
+Our framework sits at the intersection of four mature traditions:
+\begin{itemize}
+  \item \textbf{Viability theory and controlled invariance.} Aubin's viability theory~\cite{aubin1991,aubin2011} and set-invariance control~\cite{blanchini2008} characterize when a state can stay inside constraints forever under deterministic or bounded-disturbance dynamics. Our \id{RecursiveViability} and \id{OpenWorldViability} modules formalize discrete-time viability kernels and belief kernels, then couple them to sequential statistical detection and component turnover.
+  \item \textbf{Sequential change-point detection and anytime-valid inference.} Our detector builds on Shiryaev--Roberts statistics~\cite{shiryaev1963,roberts1966,pollak1985,tartakovsky2014}, Chernoff bounds~\cite{chernoff1952}, and Ville's inequality for nonnegative supermartingales~\cite{ville1939,howard2021}. Using a dominating envelope $q \ge \mu$ in the denominator preserves the supermartingale property across an uncountable family of history-dependent pre-change laws without knowing $\mu$.
+  \item \textbf{Adaptive control and internal models.} The trade-off between tracking unknown disturbances, paying for sensing, and maintaining capacity parallels adaptive control~\cite{astrom2008} and the Francis--Wonham internal model principle~\cite{francis1976} (formalized in feedback form in \id{InternalModelFeedback.lean}).
+  \item \textbf{Stochastic games and adversarial decision theory.} Quantifier ordering $\exists \pi\,\forall E \in \cE$ against history-reactive adversaries connects to zero-sum stochastic games~\cite{shapley1953} and adversarial online learning~\cite{cesabianchi2006}, with survival probability playing the role of the value function.
+\end{itemize}
+
+\subsection{What Remains Open}
+
+Four mathematical questions remain open in this framework:
+\begin{enumerate}
+  \item \textbf{Shrinking jumps versus fixed windows.} Because the per-epoch false-alarm thresholds must grow to make failure probabilities summable, detection windows $W_i$ must grow over epochs. Physical viability then requires demand jumps $|v_{i+1} - v_i|$ to shrink or quiet periods $T_i$ to lengthen. Characterizing optimal survival under bounded non-shrinking jumps requires allowing a non-zero long-run hazard rate rather than infinite-horizon survival with probability $1 - \varepsilon$.
+  \item \textbf{Nonparametric and continuous-alphabet detection without fixed binning.} Theorem~\ref{thm:binning} shows both what fixed finite binning achieves and where it fails. Extending the Ionescu--Tulcea construction directly to general Polish or continuous observation spaces with density-ratio envelopes remains open.
+  \item \textbf{Nonlinear convex upkeep with positive decay.} \id{UpkeepConvexFormula.lean} closes convex upkeep at $\eta = 0$ and shows greedy fails at $\eta > 0$; an exact characterization for general convex $c$ with $\eta > 0$ remains open (currently bracketed in \id{UpkeepKernel.lean}).
+  \item \textbf{Empirical grounding.} None of the theorems here establish that any real biological, economic, or engineered system satisfies the model's assumptions. Bridging formal viability theorems to real-world measurements remains an open empirical problem.
+\end{enumerate}
+
+\appendix
+
+\section{Lean 4 Verification Cross-Reference}\label{app:xref}
+
+Every definition and theorem in this manuscript is formalized and type-checked in Lean~4 + Mathlib inside the \id{OpenWorldRecursiveViabilityLib} repository. The audit script (\id{Audit.lean} under \id{OpenWorldRecursiveViability/}) verifies zero \id{sorryAx} and confirms that every statement uses only the three standard axioms \id{propext}, \id{Classical.choice}, and \id{Quot.sound}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.26\textwidth}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean Module} & \textbf{Lean Identifier (\id{OWRV.*})} \\
+\midrule
+Ionescu--Tulcea measure $\Prob_P$ & \id{InfiniteSurvival.lean} & \id{InfiniteSurvival.trajLaw} \\
+Theorem~\ref{thm:bridge} (Prefix bridge) & \id{InfiniteSurvival.lean} & \id{InfiniteSurvival.trajLaw\_prefix\_integral} \\
+Lemma~\ref{lem:cont} (Continuity limit) & \id{InfiniteSurvival.lean} & \id{InfiniteSurvival.infinite\_survival\_of\_prefix\_bound} \\
+Epoch-indexed survival & \id{InfiniteSurvival.lean} & \id{InfiniteSurvival.exists\_policy\_forall\_env\_infinite\_survival} \\
+Theorem~\ref{thm:per-epoch} (Reactive per-epoch) & \id{InfiniteSurvivalSharp.lean} & \id{InfiniteSurvivalSharp.trajLaw\_epochDetFail\_reactive\_le} \\
+Theorem~\ref{thm:main} (Fully reactive survival) & \id{InfiniteSurvivalSharp.lean} & \id{InfiniteSurvivalSharp.exists\_policy\_forall\_fully\_reactive\_env\_infinite\_survival} \\
+Theorem~\ref{thm:concrete} (Non-vacuous instance) & \id{InfiniteSurvivalSharp.lean} & \id{InfiniteSurvivalSharp.concrete\_infinite\_survival\_instance} \\
+Theorem~\ref{thm:chernoff} (Chernoff converse) & \id{ChernoffLower.lean} & \id{ChernoffLower.chernoff\_lower\_seq}, \id{chernoff\_exponent\_tight} \\
+Zero / vanishing separation & \id{InfiniteSurvivalSharp.lean} & \id{zero\_separation\_floor}, \id{vanishing\_separation\_blowup} \\
+Countable prior vanishes & \id{InfiniteSurvivalSharp.lean} & \id{countable\_prior\_floor\_vanishes}, \id{countable\_prior\_window\_unbounded} \\
+Reserve \& jump limits & \id{InfiniteSurvivalSharp.lean} & \id{reserve\_deficit\_breaks\_viability}, \id{jump\_exceeds\_tolerance\_breaks\_viability} \\
+Theorem~\ref{thm:binning} (Countable binning) & \id{InfiniteSurvivalSharp.lean} & \id{binned\_infinite\_survival}, \id{finite\_binning\_blind\_pair} \\
+2-step belief beats 1-step & \id{OpenWorldUnified.lean} & \id{OpenWorldUnified.multistep\_beats\_onestep} \\
+Retirement necessary & \id{OpenWorldUnified.lean} & \id{OpenWorldUnified.retire\_necessary}, \id{inst\_no\_retire\_fails} \\
+Adaptive beats fixed periods & \id{TwoStageSense.lean} & \id{TwoStageSense.adaptive\_beats\_all\_fixed} \\
+Multi-attempt \& unified & \id{GrandUnified.lean} & \id{GrandUnified.multiPost\_bound}, \id{grand\_unified\_open\_world} \\
+Endogenous optimal design & \id{GrandUnified.lean} & \id{GrandUnified.optimal\_cap\_formula}, \id{optimal\_design} \\
+Convex upkeep kernel & \id{UpkeepConvexFormula.lean} & \id{convex\_iff}, \id{concave\_greedy\_fails}, \id{convex\_decay\_greedy\_fails} \\
+\bottomrule
+\end{tabular}
+\caption{Exact correspondence between manuscript results and machine-checked Lean~4 declarations.}
+\label{tab:xref}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{astrom2008}
+K.~J.~{\AA}str{\"o}m and B.~Wittenmark, \emph{Adaptive Control}, 2nd ed., Dover, 2008.
+
+\bibitem{aubin1991}
+J.-P.~Aubin, \emph{Viability Theory}, Birkh{\"a}user, 1991.
+
+\bibitem{aubin2011}
+J.-P.~Aubin, A.~M.~Bayen, and P.~Saint-Pierre, \emph{Viability Theory: New Directions}, Springer, 2011.
+
+\bibitem{blanchini2008}
+F.~Blanchini and S.~Miani, \emph{Set-Theoretic Methods in Control}, Birkh{\"a}user, 2008.
+
+\bibitem{cesabianchi2006}
+N.~Cesa-Bianchi and G.~Lugosi, \emph{Prediction, Learning, and Games}, Cambridge University Press, 2006.
+
+\bibitem{chernoff1952}
+H.~Chernoff, A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations, \emph{Ann.\ Math.\ Statist.}\ \textbf{23} (1952), 493--507.
+
+\bibitem{francis1976}
+B.~A.~Francis and W.~M.~Wonham, The internal model principle of control theory, \emph{Automatica} \textbf{12} (1976), 457--465.
+
+\bibitem{howard2021}
+S.~R.~Howard, A.~Ramdas, J.~McAuliffe, and J.~Sekhon, Time-uniform, nonparametric, nonasymptotic confidence sequences, \emph{Ann.\ Statist.}\ \textbf{49} (2021), 1055--1080.
+
+\bibitem{pollak1985}
+M.~Pollak, Optimal detection of a change in distribution, \emph{Ann.\ Statist.}\ \textbf{13} (1985), 206--227.
+
+\bibitem{roberts1966}
+S.~W.~Roberts, A comparison of some control chart procedures, \emph{Technometrics} \textbf{8} (1966), 411--430.
+
+\bibitem{shapley1953}
+L.~S.~Shapley, Stochastic games, \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{39} (1953), 1095--1100.
+
+\bibitem{shiryaev1963}
+A.~N.~Shiryaev, On optimum methods in quickest detection problems, \emph{Theory Probab.\ Appl.}\ \textbf{8} (1963), 22--46.
+
+\bibitem{tartakovsky2014}
+A.~Tartakovsky, I.~Nikiforov, and M.~Basseville, \emph{Sequential Analysis: Hypothesis Testing and Changepoint Detection}, Chapman \& Hall/CRC, 2014.
+
+\bibitem{ville1939}
+J.~Ville, \emph{{\'E}tude critique de la notion de collectif}, Gauthier-Villars, 1939.
+
+\end{thebibliography}
+
+\end{document}
