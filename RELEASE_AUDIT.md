@@ -11,6 +11,15 @@
   compiles to 16 pages in three passes, and has no unresolved
   cross-references. Paper revision `cfddfe9` passed both CI workflows
   in run `49838937220`.
+- Subsequent editorial refinement adds a guarantee-by-guarantee
+  literature comparison covering recent e-detectors, robust and
+  non-stationary change detection, and stochastic controlled
+  invariance. It clarifies that the physical safety certificate is
+  assumed rather than synthesized and limits novelty claims to the
+  stated model. The revised paper locally compiles to 17 pages in three
+  `pdflatex` passes with no unresolved references or LaTeX warnings;
+  its current manuscript-level CI result is recorded against the pushed
+  revision, separately from the Lean and analysis results above.
 - CI on `60820eb` initially failed at the axiom-audit comparison:
   the checked-in `AXIOM_AUDIT.txt` still contained 2,039 rows,
   while `Audit.lean` emitted 3,473. Both CI build/analysis work

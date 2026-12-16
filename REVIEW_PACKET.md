@@ -85,6 +85,19 @@ Provide `CENTRAL_THEOREMS.md`, `CORE_MAP.md`,
 Local build requires Lean v4.35.0 + Mathlib (lake-manifest pinned);
 CI workflow is the reference build.
 
+## Current editorial revision (2026-12-16)
+
+The manuscript now includes a guarantee-by-guarantee comparison with
+nonparametric and non-partitioned e-detectors, non-stationary and
+distributionally robust change detection, and probabilistic controlled
+invariance. It explicitly identifies the physical safety certificate
+as a hypothesis rather than a synthesized result, and limits claims of
+novelty to the stated model and risk criterion. The updated source
+compiled locally to 17 pages in three `pdflatex` passes, with 20 labels,
+19 active citation keys, and 24 appendix entries checked. The current
+related-work section is a focused comparison, not an exhaustive
+priority survey; independent novelty and proof review remain open.
+
 ## Success criterion
 
 Reviewer report that either (a) confirms a coherent, novel,

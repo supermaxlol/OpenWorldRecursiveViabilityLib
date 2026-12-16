@@ -7,6 +7,7 @@
 \usepackage{hyperref}
 \usepackage{microtype}
 \usepackage{tikz}
+\usepackage{float}
 \usetikzlibrary{arrows.meta, positioning}
 
 \hypersetup{
@@ -481,13 +482,33 @@ In resource-constrained capacity adjustment, \id{UpkeepConvexFormula.lean} chara
 
 \section{Related Work and Open Problems}\label{sec:lit}
 
-Our framework sits at the intersection of four mature traditions:
-\begin{itemize}
-  \item \textbf{Viability theory and controlled invariance.} Aubin's viability theory~\cite{aubin1991,aubin2011} and set-invariance control~\cite{blanchini2008} characterize when a state can stay inside constraints forever under deterministic or bounded-disturbance dynamics. Our \id{RecursiveViability} and \id{OpenWorldViability} modules formalize discrete-time viability kernels and belief kernels, then couple them to sequential statistical detection and component turnover.
-  \item \textbf{Sequential change-point detection and anytime-valid inference.} Our detector builds on Shiryaev--Roberts statistics~\cite{shiryaev1963,roberts1966,pollak1985,tartakovsky2014}, Chernoff bounds~\cite{chernoff1952}, and Ville's inequality for nonnegative supermartingales~\cite{ville1939,howard2021}. Recent e-detector work gives nonasymptotic average-run-length control for composite, nonparametric change detection, including settings without an i.i.d. assumption~\cite{shin2024}; separate work treats non-stationary post-change observations under a stationary known pre-change law~\cite{liang2022}. Our stated target is different: a summable probability bound on any detector failure across infinitely many epochs, under history-dependent pre-change laws dominated by a known envelope and a regime selected at each change instant, then composed with a physical safety certificate. This distinction narrows the comparison but does not by itself establish novelty. Using a dominating envelope $q \ge \mu$ in the denominator preserves the supermartingale property across an uncountable family of history-dependent pre-change laws without knowing $\mu$.
-  \item \textbf{Adaptive control and internal models.} The trade-off between tracking unknown disturbances, paying for sensing, and maintaining capacity parallels adaptive control~\cite{astrom2008} and the Francis--Wonham internal model principle~\cite{francis1976} (formalized in feedback form in \id{InternalModelFeedback.lean}).
-  \item \textbf{Stochastic games and adversarial decision theory.} Quantifier ordering $\exists \pi\,\forall E \in \cE$ against history-reactive adversaries connects to zero-sum stochastic games~\cite{shapley1953} and adversarial online learning~\cite{cesabianchi2006}, with survival probability playing the role of the value function.
-\end{itemize}
+The results combine ideas from viability theory, sequential detection, anytime-valid inference, adaptive control, and adversarial decision theory. These neighboring literatures use different uncertainty models and performance criteria, so the comparison below focuses on the guarantee each one establishes rather than treating the methods as interchangeable.
+
+Classical viability theory~\cite{aubin1991,aubin2011} and set-theoretic control~\cite{blanchini2008} ask whether admissible controls can keep a state in a constraint set under deterministic or bounded disturbances. Stochastic controlled invariance extends this question to probabilistic dynamics, including computation of finite- and infinite-horizon probabilistic invariant sets~\cite{gao2021}. This paper uses viability as its physical layer, but its main probabilistic argument concerns a different interface: whether repeated, uncertain change detection can keep the process inside a separately certified safe set.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+\textbf{Literature} & \textbf{Representative guarantee} & \textbf{Relation to this paper} \\
+\midrule
+E-detectors~\cite{shin2024} & Nonparametric change detection with nonasymptotic average-run-length control and, in specified settings, delay guarantees; some results do not require i.i.d. observations. & OWRV instead assumes a known envelope, a uniformly separated candidate regime family, and a prior floor. Its target is a summable failure probability over repeated epochs, followed by conditional physical safety. It does not claim a better general-purpose detector. \\
+Non-partitioned e-detectors~\cite{saha2026} & A 2026 preprint studies general distribution classes and gives average-run-length or false-alarm control with first-order asymptotic delay guarantees under its assumptions. & Its asymptotic delay objective differs from OWRV's all-epochs survival criterion. A direct comparison under shared assumptions remains future work. \\
+Non-stationary post-change detection~\cite{liang2022} & Quickest detection with independent observations, a known stationary pre-change law, and a non-stationary post-change law, with asymptotic delay guarantees. & OWRV permits history-dependent pre-change laws dominated by an envelope, while retaining a uniform separation condition. The uncertainty classes and criteria differ; neither result subsumes the other as stated. \\
+Distributionally robust QCD~\cite{xie2024} & A data-driven minimax CuSum method uses labeled post-change data to form Wasserstein uncertainty sets and obtains asymptotic robustness when the pre-change distribution is known. & This is a close robust-detection comparison, but it uses independent observations and a known pre-change distribution. OWRV instead assumes history-dependent pre-change laws dominated by an envelope and targets repeated-epoch survival. \\
+Probabilistic controlled invariance~\cite{gao2021} & Computes finite- and infinite-horizon probabilistic controlled invariant sets for stochastic control systems. & OWRV assumes a physical certificate and its preservation premises. It does not compute a general stochastic viability kernel or synthesize a controller for an arbitrary plant. \\
+\bottomrule
+\end{tabular}
+\caption{The closest methodological comparisons use different models and criteria. The OWRV guarantee is conditional on its displayed detector and physical-certificate assumptions.}
+\label{tab:related-work}
+\end{table}
+
+The detector uses Shiryaev--Roberts statistics~\cite{shiryaev1963,roberts1966,pollak1985,tartakovsky2014}, Chernoff bounds~\cite{chernoff1952}, and Ville's inequality for nonnegative supermartingales~\cite{ville1939,howard2021}. For each pre-change history, domination by the known envelope $q$ makes the envelope-denominated mixture statistic a supermartingale for every admissible pre-change law, without requiring the law itself to be known. The distinctive target studied here is the composition of that epoch-wise risk control with a history-selected post-change regime and a separately supplied physical-safety certificate. The certificate premises are substantive: the main theorem does not establish that a given plant admits such a certificate.
+
+The paper's contributions are therefore model-specific. It gives (i) a formal bridge from finite-history recursions to probabilities on infinite trajectories, (ii) a single detector schedule with an infinite-horizon risk guarantee over the stated envelope class, and (iii) a conditional pathwise safety conclusion, together with one non-vacuous instance and selected failure boundaries. The component methods are established ideas, and machine-checking verifies the Lean formalization rather than establishing priority or real-world validity. The theorem's novelty should be judged against the exact assumptions and risk criterion in Table~\ref{tab:related-work}; formalization alone is not presented as a new statistical or control method.
+
+The model also connects to adaptive control~\cite{astrom2008} and the Francis--Wonham internal model principle~\cite{francis1976} (formalized in feedback form in \id{InternalModelFeedback.lean}), and the quantifier order $\exists \pi\,\forall E \in \cE$ connects to zero-sum stochastic games~\cite{shapley1953} and adversarial online learning~\cite{cesabianchi2006}. Those connections motivate broader future work but do not add assumptions to, or strengthen, the theorem proved here.
 
 \subsection{What Remains Open}
 
@@ -562,8 +583,14 @@ B.~A.~Francis and W.~M.~Wonham, The internal model principle of control theory, 
 \bibitem{howard2021}
 S.~R.~Howard, A.~Ramdas, J.~McAuliffe, and J.~Sekhon, Time-uniform, nonparametric, nonasymptotic confidence sequences, \emph{Ann.\ Statist.}\ \textbf{49} (2021), 1055--1080.
 
+\bibitem{gao2021}
+Y.~Gao, K.~H.~Johansson, and L.~Xie, Computing probabilistic controlled invariant sets, \emph{IEEE Trans. Autom. Control} \textbf{66}(7) (2021), 3138--3151, doi:10.1109/TAC.2020.3018438.
+
 \bibitem{pollak1985}
 M.~Pollak, Optimal detection of a change in distribution, \emph{Ann.\ Statist.}\ \textbf{13} (1985), 206--227.
+
+\bibitem{saha2026}
+A.~Saha and A.~Ramdas, Non-partitioned e-detectors for nonparametric sequential change detection, arXiv:2607.28322 [stat.ME], 2026.
 
 \bibitem{roberts1966}
 S.~W.~Roberts, A comparison of some control chart procedures, \emph{Technometrics} \textbf{8} (1966), 411--430.
@@ -585,6 +612,9 @@ A.~Tartakovsky, I.~Nikiforov, and M.~Basseville, \emph{Sequential Analysis: Hypo
 
 \bibitem{ville1939}
 J.~Ville, \emph{{\'E}tude critique de la notion de collectif}, Gauthier-Villars, 1939.
+
+\bibitem{xie2024}
+L.~Xie, Y.~Liang, and V.~V.~Veeravalli, Distributionally robust quickest change detection using Wasserstein uncertainty sets, in \emph{Proceedings of the 27th International Conference on Artificial Intelligence and Statistics}, Proceedings of Machine Learning Research, vol.~238 (2024), 1063--1071.
 
 \end{thebibliography}
 
