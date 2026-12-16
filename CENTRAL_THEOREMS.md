@@ -4,8 +4,11 @@ Frozen baseline: tag **`baseline-2039`** at commit `adacdd4`
 (2026-12-06, 2,039 audit entries, CI green). The expanded code
 landed in `60820eb` and is tagged `expansion-3473`. Its audit
 snapshot was corrected in `9bfbd06`; CI run `49812168443` passed
-both workflows on that head. Use `9bfbd06` as the verified
-reference because `expansion-3473` remains on `60820eb`. The
+both workflows on that head. The subsequent documentation commit
+`cc066dd` also passed CI run `49814607697`. Use `cc066dd` as the
+latest verified code/reference head because `expansion-3473` remains
+on `60820eb`. This document has since received review clarifications
+in `af5580b`; those text changes were not run through CI. The
 3,473 audit rows include supporting and imported results; they
 are not a count of novel theorems. The next phase is independent
 review and generality assessment, not another theorem-count
