@@ -9,7 +9,8 @@
   its audit emitted 3,473 rows, no `sorryAx`, and only the
   standard Lean axioms. The paper now has two explanatory diagrams,
   compiles to 16 pages in three passes, and has no unresolved
-  cross-references.
+  cross-references. Paper revision `cfddfe9` passed both CI workflows
+  in run `49838937220`.
 - CI on `60820eb` initially failed at the axiom-audit comparison:
   the checked-in `AXIOM_AUDIT.txt` still contained 2,039 rows,
   while `Audit.lean` emitted 3,473. Both CI build/analysis work

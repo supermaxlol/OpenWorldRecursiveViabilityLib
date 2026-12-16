@@ -8,11 +8,11 @@ both workflows on that head. Later checkpoints `cc066dd` and
 `1e9d691` also passed CI runs `49814607697` and `49827161620`.
 The `1e9d691` run passed the fresh Lean build, exact axiom-audit
 comparison, and analysis/hash/reproduction job. The current docs head
-is `ab62480`; CI run `49828690698` passed both workflows there. Use
-`1e9d691` as the latest verified code/reference checkpoint;
-`expansion-3473` remains on `60820eb`. The paper now includes two
-diagrams (the coupled model layers and proof architecture) and builds
-to 16 pages in three LaTeX passes without unresolved references. Its
+was `ab62480`; the subsequent paper revision `cfddfe9` adds two
+diagrams and passed [CI run `49838937220`](https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib/actions/runs/49838937220).
+Use `1e9d691` as the latest verified code/reference checkpoint;
+`expansion-3473` remains on `60820eb`. The paper now builds to 16 pages
+in three LaTeX passes without unresolved references. Its
 appendix has 23 theorem entries in `Audit.lean` and one source
 definition (`trajLaw`) not printed as a separate audit entry. The
 3,473 audit rows include supporting and imported results; they
