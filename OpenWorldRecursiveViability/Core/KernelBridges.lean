@@ -46,7 +46,7 @@ theorem kern_iff_run [Nonempty A] (S : Sys X A Unit) (hadm : ∀ x, () ∈ S.adm
       | succ k ih =>
         rw [hz k]
         have h := hstep _ ih
-        simp only [sel, dite_cond_eq_true (eq_true h)]
+        simp only [sel, dite_eq_left_of_eq_true (eq_true h)]
         exact h.choose_spec
     exact ⟨z, fun n => sel (z n), rfl, hz, fun n => (kern_inv S).1 (hk n)⟩
   · rintro ⟨z, a, h0, hz, hK⟩
@@ -84,7 +84,7 @@ theorem drift_kern_iff {η v r X e0 : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (
 /-- Faster drift than response plus shaping: the kernel is empty. -/
 theorem drift_kern_empty {η v r X : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hv0 : 0 ≤ v) (hr : 0 ≤ r)
     (hv : r + η * X < v) : Kern (driftSys η v r X) = ∅ :=
-  Set.eq_empty_of_forall_notMem fun e he =>
+  Set.eq_empty_of_forall_notMem fun _e he =>
     absurd ((drift_kern_iff hη0 hη1 hv0 hr).mp he).2 (not_le.mpr hv)
 
 /-! ## Resource stock and regeneration -/

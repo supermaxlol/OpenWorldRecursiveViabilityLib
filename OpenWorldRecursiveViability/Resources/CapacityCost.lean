@@ -125,7 +125,7 @@ theorem upkeep_shrinks :
     norm_num at this
 
 /-- **More income never hurts.** -/
-theorem income_enlarges {η v r X κ g g' : ℝ} (hg : g ≤ g') (hκ : 0 ≤ κ) :
+theorem income_enlarges {η v r X κ g g' : ℝ} (hg : g ≤ g') (_hκ : 0 ≤ κ) :
     Kern (costSys η v r X κ g) ⊆ Kern (costSys η v r X κ g') := by
   rintro s ⟨C, ⟨hCK, hC⟩, hs⟩
   -- enlarge the reserve coordinate upward: states with at least the reserve of some state in C
@@ -279,7 +279,7 @@ needed now. If upkeep is covered (`κ·d ≤ g`), the current capacity covers th
 and this step's income plus the reserve, after paying for that response, buys the missing capacity
 `(d − ρ)⁺`, the state is viable: respond lazily and buy the missing capacity at once. -/
 theorem reconf_viable {η v X κ g p e R ρ : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (hv : η * X ≤ v)
-    (hX : 0 ≤ X) (hκ : 0 ≤ κ) (hp : 0 ≤ p) (hup : κ * (v - η * X) ≤ g) (he : |e| ≤ X) (hR0 : 0 ≤ R)
+    (hX : 0 ≤ X) (hκ : 0 ≤ κ) (_hp : 0 ≤ p) (hup : κ * (v - η * X) ≤ g) (he : |e| ≤ X) (hR0 : 0 ≤ R)
     (hρ : max 0 ((1 - η) * e + v - X) ≤ ρ)
     (hR : p * max 0 (v - η * X - ρ) ≤ R + g - κ * max 0 ((1 - η) * e + v - X)) :
     (e, R, ρ) ∈ Kern (reconfSys η v X κ g p) := by
