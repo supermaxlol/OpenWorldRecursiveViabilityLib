@@ -11,11 +11,15 @@ and analysis checks passed. Corrective commit `9bfbd06` refreshed
 that file, and [CI run `49812168443`](https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib/actions/runs/49812168443)
 passed both workflows. The subsequent documentation commit
 `cc066dd` also passed [CI run `49814607697`](https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib/actions/runs/49814607697).
-Use `cc066dd` as the latest verified code/reference head;
-`expansion-3473` still points to `60820eb`. This packet has since
-received documentation-only review clarifications; no CI run was
-started for those text changes. The 3,473 audit rows are not a
-count of new or novel theorems. No reviewer invitation has been sent.
+The latest proof/code checkpoint is `1e9d691`; [CI run
+`49827161620`](https://github.com/supermaxlol/OpenWorldRecursiveViabilityLib/actions/runs/49827161620)
+passed the fresh Lean build and audit comparison, plus the analysis,
+hash, and reproduction checks. The paper at that checkpoint compiled
+to 15 pages in three LaTeX passes; 17 labels, 16 citation keys, and
+24 appendix entries were checked (23 audited theorems and the
+`trajLaw` source definition). `expansion-3473` still points to
+`60820eb`. The 3,473 audit rows are not a count of new or novel
+theorems. No reviewer invitation has been sent.
 
 ## Canonical claim to review
 
@@ -45,11 +49,12 @@ assumptions and quantifiers: `CENTRAL_THEOREMS.md` + `CORE_MAP.md` §4.
    post-change detection (Liang–Tartakovsky–Veeravalli); Nayebi's
    (2026) average-case selection theorems. Which OWRV statements are new, which are
    formalisations, which are bridges?
-3. **Quantifier bridge.** Average-case regret (Nayebi) vs pathwise
-   uniform survival (OWRV): is the proposed bridge theorem true as
-   stated, and what extra hypotheses does it need? The exact proposed
-   statement must be attached before external review; it is not in the
-   current packet or OWRV repository.
+3. **Average-case results are separate.** OWRV does not claim that
+   Nayebi-style average-case regret implies uniform survival over the
+   OWRV environment class. The quantifiers and guarantees differ.
+   Do not assess a regret-to-survival bridge as a result of this paper.
+   If a future project proposes such a theorem, what support,
+   continuity, margin, and summability conditions would it need?
 4. **Five-organ status.** Is the distinction among
    `OpenWorld.open_world_incomplete` (adding an unmet novel demand),
    the generic witness characterization `fiveOrgan_refuted`, and
@@ -67,7 +72,9 @@ assumptions and quantifiers: `CENTRAL_THEOREMS.md` + `CORE_MAP.md` §4.
 
 ## What reviewers receive
 
-Repo at commit `9bfbd06` (verified CI head), `CENTRAL_THEOREMS.md`, `CORE_MAP.md`,
+Repository at the current `main` head when the invitation is sent;
+the proof/code checkpoint `1e9d691` passed the CI run linked above.
+Provide `CENTRAL_THEOREMS.md`, `CORE_MAP.md`,
 `paper/owrv_infinite_survival.tex`, `RELEASE_AUDIT.md`,
 `FAILED_PREDICTIONS.md`, axiom audit (`Audit.lean` +
 `AXIOM_AUDIT.txt` regeneration instructions in README).
