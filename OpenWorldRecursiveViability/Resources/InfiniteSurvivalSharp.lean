@@ -6,7 +6,7 @@ import OpenWorldRecursiveViability.Resources.ChernoffLower
 
 `InfiniteSurvival.lean` proved an infinite-horizon survival theorem on the Ionescu–Tulcea
 measure space `ℕ → Ω` for environments whose post-change regime `θs i : Θ` is fixed by epoch.
-This file strengthens that theorem and maps the exact boundaries where its guarantees fail:
+This file strengthens that theorem and proves selected sharp boundaries where its guarantees fail:
 
 1. **History-reactive post-change adversary (`exists_policy_forall_fully_reactive_env_infinite_survival`):**
    At the exact moment each change occurs, the environment inspects the full observation history
@@ -20,7 +20,9 @@ This file strengthens that theorem and maps the exact boundaries where its guara
    envelope `q = 9/16` covering `μ h true ∈ [7/16, 9/16]`, separation `β = 15/16` at `s = 1/2`,
    coupled to the boom/bust physical agent `instO` with 2-step hidden-type inference and
    component retirement). For every `ε ∈ (0, 1]`, the theorem produces a concrete policy and
-   physical schedule with zero remaining abstract assumptions.
+   physical schedule without any unspecified model parameters. The environment class remains
+   restricted by the displayed observation and arrival conditions; it is nonempty (for example,
+   constant pre-change probability `1/2`, constant post-change regime `0`, and no arrivals).
 3. **Sharp failure boundaries:**
    * *Zero or vanishing separation (`β → 1⁻`)*: `zero_separation_floor`,
      `vanishing_separation_window_lower`, `vanishing_separation_blowup`.
@@ -663,14 +665,15 @@ private theorem pow_mul_le_decay (n : ℕ) :
     rw [← h1, mul_pow]; ring
   linarith
 
-/-- **Non-vacuity witness with zero abstract assumptions (only `ε ∈ (0, 1]`):**
+/-- **Explicit restricted-class non-vacuity witness (only free scalar parameter `ε ∈ (0, 1]`):**
 there exists a concrete policy `(As, Wf)` and boom/bust schedule `(Tf, δ)` such that for **every**
 fully reactive environment `E` whose:
 1. history-dependent pre-change law stays anywhere in `[7/16, 9/16]` (`uncountable family`),
 2. history-reactive post-change adversary picks `advPost i h_chg ∈ Fin 2` at each change instant,
 3. state- and clock-reacting arrival adversary offers 3-type hidden newcomers `((0, true), θ, univ)`:
 
-the Ionescu–Tulcea measure on `ℕ → Bool` gives `SurviveForever` probability at least `1 - ε`,
+the class is nonempty (e.g. constant pre-change probability `1/2`, constant post-change regime `0`,
+and no arrivals), and the Ionescu–Tulcea measure on `ℕ → Bool` gives `SurviveForever` probability at least `1 - ε`,
 and every surviving trajectory keeps the full boom/bust open-world agent (2-step belief inference,
 cap shrinking `3 → 1` with retirement, reserve, unmet demand) viable at every step forever. -/
 theorem concrete_infinite_survival_instance {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :

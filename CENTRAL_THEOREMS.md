@@ -13,25 +13,29 @@ expansion.
 
 ## Canonical theorem (the one-sentence theory)
 
-> **There exists a single policy \(\pi=(\mathrm{As},W)\) such that for
+> **There exists a single detector schedule \(\pi=(\mathrm{As},Wf)\) such that for
 > every environment \(E\) in the envelope class \(\mathcal E\) —
 > history-dependent pre-change laws dominated by envelopes
 > \(q_s\), a history-reactive post-change adversary choosing
 > regimes at change instants, and a state-reacting component
 > arrival adversary — 
-> \(\Pr_{\pi,E}(\text{SurviveForever}) \ge 1-\varepsilon\),
-> and every surviving trajectory keeps the physical agent
-> viable forever (error within band, reserve nonnegative,
-> components safe, hidden types tracked by belief).
+> \(\Pr_{\pi,E}(\text{SurviveForever}) \ge 1-\varepsilon\).
+> Under the theorem's separately supplied physical-model and
+> safety-certificate hypotheses, every trajectory in that event
+> keeps the physical agent viable forever (error within band,
+> reserve nonnegative, components safe, hidden types tracked by belief).
 > (`InfiniteSurvivalSharp.exists_policy_forall_fully_reactive_env_infinite_survival`;
 > concrete non-vacuous instance:
 > `concrete_infinite_survival_instance`.)
 
-Assumptions are load-bearing and sharp (each has a proved
-breakage counterpart): positive separation, finite candidate
-set with prior floor, resource/jump budgets, growing windows
-( demand jumps shrink or quiet periods lengthen). See
-`CORE_MAP.md` §4 for the assumption-by-assumption map.
+Several load-bearing assumptions have explicit obstruction results:
+zero or vanishing separation, loss of a uniform prior floor on a
+countable candidate set, and selected resource/jump shortfalls. These
+are proved failure examples and lower bounds, not a complete boundary
+classification for every premise or every alternative policy. The
+physical-safety conclusion is conditional on the separately supplied
+model and certificate hypotheses in the Lean theorem. See
+`CORE_MAP.md` §4 for the quantifiers and assumption map.
 
 ## The 8 core modules (dependency order)
 
