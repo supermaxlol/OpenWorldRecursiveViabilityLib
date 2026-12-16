@@ -426,7 +426,7 @@ Our framework sits at the intersection of four mature traditions:
 
 Four mathematical questions remain open in this framework:
 \begin{enumerate}
-  \item \textbf{Shrinking jumps versus fixed windows.} For the stated anytime-detector risk bound, a fixed window leaves a positive per-epoch risk floor when the quiet length is fixed and the overlap is bounded below by a positive constant (`Forever.bound_floor`, `Forever.fixed_window_sum`). The construction therefore uses growing windows; the physical certificate must then accommodate the resulting blind interval, for example through shrinking demand jumps or longer quiet periods. Whether a different detector or weaker risk criterion can avoid this trade-off remains open. Characterizing optimal survival under bounded non-shrinking jumps may require allowing a non-zero long-run hazard rate rather than infinite-horizon survival with probability $1 - \varepsilon$.
+  \item \textbf{Shrinking jumps versus fixed windows.} For the stated anytime-detector risk bound, a fixed window leaves a positive per-epoch risk floor when the quiet length is fixed and the overlap is bounded below by a positive constant (\id{OWRV.Forever.bound\_floor}, \id{OWRV.Forever.fixed\_window\_sum}). The construction therefore uses growing windows; the physical certificate must then accommodate the resulting blind interval, for example through shrinking demand jumps or longer quiet periods. Whether a different detector or weaker risk criterion can avoid this trade-off remains open. Characterizing optimal survival under bounded non-shrinking jumps may require allowing a non-zero long-run hazard rate rather than infinite-horizon survival with probability $1 - \varepsilon$.
   \item \textbf{Nonparametric and continuous-alphabet detection without fixed binning.} Theorem~\ref{thm:binning} shows both what fixed finite binning achieves and where it fails. Extending the Ionescu--Tulcea construction directly to general Polish or continuous observation spaces with density-ratio envelopes remains open.
   \item \textbf{Nonlinear convex upkeep with positive decay.} \id{UpkeepConvexFormula.lean} closes convex upkeep at $\eta = 0$ and shows greedy fails at $\eta > 0$; an exact characterization for general convex $c$ with $\eta > 0$ remains open (currently bracketed in \id{UpkeepKernel.lean}).
   \item \textbf{Empirical grounding.} None of the theorems here establish that any real biological, economic, or engineered system satisfies the model's assumptions. Bridging formal viability theorems to real-world measurements remains an open empirical problem.
@@ -443,7 +443,7 @@ Every definition and theorem in this manuscript is formalized and type-checked i
 \footnotesize
 \begin{tabular}{@{}p{0.26\textwidth}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
 \toprule
-\textbf{Paper Result} & \textbf{Lean Module} & \textbf{Lean Identifier (\id{OWRV.*})} \\
+\textbf{Paper Result} & \textbf{Lean Module} & \textbf{Lean Identifier (namespace prefix \id{OWRV.} omitted)} \\
 \midrule
 Ionescu--Tulcea measure $\Prob_P$ & \id{InfiniteSurvival.lean} & \id{InfiniteSurvival.trajLaw} \\
 Theorem~\ref{thm:bridge} (Prefix bridge) & \id{InfiniteSurvival.lean} & \id{InfiniteSurvival.trajLaw\_prefix\_integral} \\
